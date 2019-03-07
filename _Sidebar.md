@@ -6,4 +6,4 @@
  [[Meeting Minutes]] 
 
 ## Analyses
-[[Manuscript: Analysis Evaluation Plan]]
+[[PheKnowVec Manuscript: Analysis and Evaluation Plan]]
