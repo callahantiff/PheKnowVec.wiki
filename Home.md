@@ -14,4 +14,4 @@ PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org
 
 
 #### Publications  
-- We recently submitted an abstract to The National Library of Medicine's [Bioinformatics Training Conference](https://nlminformatics2019.iu.edu/), which will be held June 24-25, 2019 at Indiana University and the Regenstrief Institute.
+- We recently submitted an [abstract](https://docs.google.com/document/d/1cJfGMCvjelRLUK7ZwG0Jwf1kY0GUIkrhoVLYK7kpWKI/edit) to The National Library of Medicine's [Bioinformatics Training Conference](https://nlminformatics2019.iu.edu/), which will be held June 24-25, 2019 at Indiana University and the Regenstrief Institute.
