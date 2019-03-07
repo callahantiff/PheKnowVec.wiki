@@ -1,4 +1,4 @@
-## Project Description
+## PheKnowVec Description
 Computational phenotyping (CP) approaches have great potential to aid in diagnosis, prognosis, therapeutic decision-making, and identification of mechanisms or novel biomarkers. Current CP methods are unable to solve three CP barriers:  
 1. CP definitions may have limited _generalizability_ because they are tailored to specific source vocabularies or hospital systems.
 2. CP definitions may lack _translational relevance_ because they primarily rely on clinical data requiring additional mapping to incorporate, for example, molecular or physiologic data.
