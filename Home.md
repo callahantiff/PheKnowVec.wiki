@@ -4,7 +4,11 @@ Computational phenotyping (CP) approaches have great potential to aid in diagnos
 2. CP definitions may lack _translational relevance_ because they primarily rely on clinical data requiring additional mapping to incorporate, for example, molecular or physiologic data.
 3. CP definitions may lack _scalability_ because the current process for creating definitions is a time-consuming, iterative process requiring both domain expertise and external validation. 
 
-We developed PheKnowVec as a solution to these barriers. PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org/data-standardization/the-common-data-model/) and [open biomedical ontologies](http://www.obofoundry.org/) to derive, implement, and validate CP definitions in a scalable embedded structure. The scalability of PheKnowVec CP definition embeddings improve the process of implementing and validating existing and/or novel CPs. The use of biomedical ontologies significantly facilitates the integration of relevant external data.
+PheKnowVec is a novel method for deriving, implementing, and validating CPs that addresses these barriers by:
+- Mapping standardized clinical terminology concepts to linked open data.
+- Using embedding methods, which convert large complex heterogeneous data into scalable compressed vectors without semantic information loss.
+
+PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org/data-standardization/the-common-data-model/) and [open biomedical ontologies](http://www.obofoundry.org/) to derive, implement, and validate CP definitions in a scalable embedded structure. The scalability of PheKnowVec CP definition embeddings improve the process of implementing and validating existing and/or novel CPs. The use of biomedical ontologies significantly facilitates the integration of relevant external data.
 
 [_ADD FIGURE_]
 
