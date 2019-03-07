@@ -1,4 +1,4 @@
-# PheKnowVec: A Novel Approach to Computational Phenotyping
+## PheKnowVec: A Novel Approach to Computational Phenotyping
 
 ### Proposed Journal:  
 - [JAMIA](https://academic.oup.com/jamia)  
