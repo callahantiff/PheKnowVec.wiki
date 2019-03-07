@@ -1,9 +1,12 @@
 ## Project Description
-Computational phenotyping (CP) approaches have great potential to aid in diagnosis, prognosis, therapeutic decision-making, and identification of mechanisms or novel biomarkers. Current CP methods are unable to solve three CP barriers: generalizability, translatability, and scalability. We developed PheKnowVec as a solution to these barriers.
+Computational phenotyping (CP) approaches have great potential to aid in diagnosis, prognosis, therapeutic decision-making, and identification of mechanisms or novel biomarkers. Current CP methods are unable to solve three CP barriers:  
+1. CP definitions may have limited _generalizability_ because they are tailored to specific source vocabularies or hospital systems.
+2. CP definitions may lack _translational relevance_ because they primarily rely on clinical data requiring additional mapping to incorporate, for example, molecular or physiologic data.
+3. CP definitions may lack _scalability_ because the current process for creating definitions is a time-consuming, iterative process requiring both domain expertise and external validation. 
+
+We developed PheKnowVec as a solution to these barriers. PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org/data-standardization/the-common-data-model/) and [open biomedical ontologies](http://www.obofoundry.org/) to derive, implement, and validate CP definitions in a scalable embedded structure. The scalability of PheKnowVec CP definition embeddings improve the process of implementing and validating existing and/or novel CPs. The use of biomedical ontologies significantly facilitates the integration of relevant external data.
 
 [_ADD FIGURE_]
-
-PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org/data-standardization/the-common-data-model/) and [open biomedical ontologies](http://www.obofoundry.org/) to derive, implement, and validate CP definitions in a scalable embedded structure. The scalability of PheKnowVec CP definition embeddings improve the process of implementing and validating existing and/or novel CPs. The use of biomedical ontologies significantly facilitates the integration of relevant external data.
 
 
 #### Publications  
