@@ -1,4 +1,4 @@
-# Project Meetings  
+# Meeting Minutes  
 This page provides a record of project-related meetings and discussions. The goal of this page is to help keep collaborators informed about key-ideas and important discussion points related to this project.
 
 ***
