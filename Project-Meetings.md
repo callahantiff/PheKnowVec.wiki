@@ -1,8 +1,13 @@
 # Meeting Minutes  
 This page provides a record of project-related meetings and discussions. The goal of this page is to help keep collaborators informed about key-ideas and important discussion points related to this project.
 
+## Meeting Menu
+  * [Meeting 1 - 03/07/2019](#meeting-1)  
+  * [Meeting 2 - 03/12/2019](#meeting-2)
+
 ___
-### Thursday, March 7th, 2019
+### Meeting 1
+**Date:** Thursday, March 7th, 2019  
 **Topic:** PheKnowVec Evaluation  
 **Attendees:** [tdbennett](https://github.com/tdbennett)
  
@@ -16,17 +21,40 @@ Dr. Bennett and I met today to discuss the first PheKnowVec manuscript. The goal
 
 **Other topics discussed:** Add co-authors from NLM abstract as collaborators to project and list on Wiki homepage; see [issue #10](https://github.com/callahantiff/PheKnowVec/issues/10)
 
-**TODOs:**  
-- [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes[mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
-- [X] Generate figure to help explain experimental evaluation; see [Issue #8](https://github.com/callahantiff/PheKnowVec/issues/8)  
-- [ ] Finalize phenotypes and run any questions by [tdbennett](https://github.com/tdbennett); see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)  
-___
+<br>
 
-### Tuesday, March 12th, 2019
+**Tasks:**  
+- [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes with [mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
+- [X] Generate figure to help explain experimental evaluation; see [Issue #8](https://github.com/callahantiff/PheKnowVec/issues/8)  
+- [ ] Finalize phenotypes; see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)  
+
+<br>
+
+Return to [Meeting Menu](#meeting-menu)
+______
+
+### Meeting 2
+**Date:** Tuesday, March 12th, 2019  
 **Topic:** PheKnowVec Evaluation  
 **Attendees:** [mgkahn](https://github.com/mgkahn)
 
-**TODOs:**  
-- [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes[mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)
-- [ ] Finalize phenotypes and run any questions by [tdbennett](https://github.com/tdbennett); see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)    
-___
+The goal of this week's meeting with [Dr. Kahn](https://github.com/mgkahn) is to discuss the following:
+1. Review repository:
+    - [ ] Projects, issues, Wiki
+    - [ ] Review phenotype documentation 
+    - [ ] Go over experimental design plan
+
+2. Get feedback on two important tasks:
+    - [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes with [mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
+    - [ ] Discuss running CHCO DEID and MIMIC 3 OMOP on GCP VPNs; see [Issue #6](https://github.com/callahantiff/PheKnowVec/issues/6)
+
+<br>
+
+**Tasks:**  
+- [ ] Finalize phenotypes; see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)    
+
+<br>
+
+Return to [Meeting Menu](#meeting-menu)
+______
+
