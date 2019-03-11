@@ -40,9 +40,9 @@ ______
 
 The goal of this week's meeting with [Dr. Kahn](https://github.com/mgkahn) is to discuss the following:
 1. Review repository:
-    - [ ] Projects, issues, Wiki
-    - [ ] Review phenotype documentation 
-    - [ ] Go over experimental design plan
+    - [ ] [Projects](https://github.com/callahantiff/PheKnowVec/projects), [issues](https://github.com/callahantiff/PheKnowVec/issues), [Wiki](https://github.com/callahantiff/PheKnowVec/wiki)
+    - [ ] Review [phenotype documentation](https://docs.google.com/document/d/149YB8GXt1Vro6Nm_2hrAfaDVQ9KQ-Lv644FKNEdzDAA/edit#heading=h.ak3fjyt5k4lu) 
+    - [ ] Go over [experimental design plan](https://github.com/callahantiff/PheKnowVec/wiki/PheKnowVec-Manuscript:-Analysis-and-Evaluation-Plan)
 
 2. Get feedback on two important tasks:
     - [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes with [mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
