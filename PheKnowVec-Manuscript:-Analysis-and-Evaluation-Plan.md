@@ -180,7 +180,7 @@ Phenotype Definitions | X | X | ST Children | All Clinical Domains
  
 <br> 
 
-**Translatability** 
+**Translatability**  
 For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts when ST clinical code sets are mapped to ontology code sets (Figure). For all comparisons, the ST clinical code set will be used as the _gold standard_.  
 
 For each phenotype, the comparisons listed in Table 4 (shown below) will be performed and evaluated using:
@@ -260,26 +260,3 @@ Phenotype Definitions | X | X | OBO-EM+MM Children | All Clinical Domains | All 
 <br>
 
 ______
-
-**Questions that Need to be Addressed:**  
-- Phenotype Definitions
-  - When a string is provided instead of a code in the phenotype definition, how do we evaluate mapping to OMOP?
-  - Can we treat problem sets the same as conditions? 
-  - If an SV concept is not present in the OMOP CONCEPT table, should it be excluded from the SV and ST sets?
-  - Should we map procedures?
-- Patient Cohorts
-  - What do we do if a phenotype does not include a control group?
-- Evaluation
-  - Is it possible to have a clinician review a few of the patient’s notes (using our mapping table)? If this is done by someone in SDD’s group and we don’t interact with the process, would it require an amendment to the IRB?
-  - Can we process our NHSR CHCO and the OMOP MIMIC data on a GCP VPN?
-  - Do we need to include non-eMERGE phenotypes to provide an example of a phenotype that is not well-defined?
-
-
-<!---
-OTHER QUESTIONS:
--Send Tell a list of specific questions by phenotype
--Email Jordan about verifying code mappings for conditions + finalize file
--Finalize labs with Nicole
--Finalize meds with Jessica
--Verify code sets
---->
