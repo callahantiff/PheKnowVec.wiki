@@ -19,8 +19,6 @@ PheKnowVec is a novel method for deriving, implementing, and validating CPs that
 
 PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org/data-standardization/the-common-data-model/) and [open biomedical ontologies](http://www.obofoundry.org/) to derive, implement, and validate CP definitions in a scalable embedded structure. The scalability of PheKnowVec CP definition embeddings improve the process of implementing and validating existing and/or novel CPs. The use of biomedical ontologies significantly facilitates the integration of relevant external data.
 
-[_ADD FIGURE_]
-
 
 ***
 
