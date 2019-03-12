@@ -24,9 +24,8 @@ Dr. Bennett and I met today to discuss the first PheKnowVec manuscript. The goal
 <br>
 
 **Tasks:**  
-- [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes with [mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
 - [X] Generate figure to help explain experimental evaluation; see [Issue #8](https://github.com/callahantiff/PheKnowVec/issues/8)  
-- [ ] Finalize phenotype documentation and code sets; see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)  
+ 
 
 <br>
 
@@ -45,13 +44,13 @@ The goal of this week's meeting with [Dr. Kahn](https://github.com/mgkahn) is to
     - [ ] Go over [experimental design plan](https://github.com/callahantiff/PheKnowVec/wiki/PheKnowVec-Manuscript:-Analysis-and-Evaluation-Plan)
 
 2. Get feedback on two important tasks:
+    - [ ] Finalize phenotype documentation and code sets; see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2) 
     - [ ] Discuss pros/cons of clinical validation plan for small subset of phenotypes with [mgkahn](https://github.com/mgkahn); see [Issue #5](https://github.com/callahantiff/PheKnowVec/issues/5)  
     - [ ] Discuss running CHCO DEID and MIMIC 3 OMOP on GCP VPNs; see [Issue #6](https://github.com/callahantiff/PheKnowVec/issues/6)
 
 <br>
 
 **Tasks:**  
-- [ ] Finalize phenotypes; see [Issue #2](https://github.com/callahantiff/PheKnowVec/issues/2)    
 
 <br>
 
