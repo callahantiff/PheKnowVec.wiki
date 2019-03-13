@@ -2,6 +2,8 @@ This page documents my attempt to implement reproducible research in every aspec
 
 In the remainder of this post, I will introduce several native GitHub tools and provide examples of how I use them to make my project reproducible. It is my hope that this post will be useful to collaborators, regardless of their experience with GitHub.
 
+Finally, I have drafted some simple [guidelines](https://github.com/callahantiff/PheKnowVec/wiki/My-Reproducible-Repository-Guidelines-%F0%9F%98%83) that I (and hopefully my collaborators 😄) fill follow in my quest for reproducibility.
+
 ### Menu
 * [Tour of GitHub](#tour-of-github)    
   * [Homepage](#homepage)
