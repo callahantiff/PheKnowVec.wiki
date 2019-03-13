@@ -1,10 +1,4 @@
-# Making PheKnowVec a Reproducible Research Repository
-
-<br>
-
-> "_Computational science has led to exciting new developments, but the nature of the work has exposed limitations in our ability to evaluate published findings. Reproducibility has the potential to serve as a minimum standard for judging scientific claims when full independent replication of a study is not possible ...The field of science will not change overnight, but simply bringing the notion of reproducibility to the forefront and making it routine will make a difference." -[Roger Peng](http://science.sciencemag.org/content/334/6060/1226)_
-
-<br>
+# Reproducible Research with GitHub
 
 This page documents my attempt to implement reproducible research in every aspect of my project using GitHub. Why GitHub? Honestly, because there are several built-in functions that make it well-suited for out-of-the-box use as a reproducible research platform.
 
