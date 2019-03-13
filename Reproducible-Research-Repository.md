@@ -1,1 +1,95 @@
-## Making PheKnowVec a Reproducible Research Repository
+# Making PheKnowVec a Reproducible Research Repository
+
+<br>
+
+> "_Computational science has led to exciting new developments, but the nature of the work has exposed limitations in our ability to evaluate published findings. Reproducibility has the potential to serve as a minimum standard for judging scientific claims when full independent replication of a study is not possible" -[Roger Peng](http://science.sciencemag.org/content/334/6060/1226)_
+
+<br>
+
+In my effort to adopt a reproducible research lifestyle, I have decided to thoroughly document all aspects of my project using GitHub. Why GitHub? Honestly, because there are several built-in functions that make it well-suited for out-of-the-box use as a reproducible research platform. In the remainder of this post I will introduce several native GitHub tools and provide examples of how I use them to make my project reproducible.   
+
+### GitHub Functionality
+  * [Homepage](#homepage)
+    * [Issues](#issues)  
+    * [Milestones](#milestones)
+    * [Projects](#projects)
+    * [Wiki](#wiki)
+___
+### Homepage
+
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/homepage_1.png" width="725" height="625">
+
+<br> 
+
+When you search for and navigate to a repository on GitHub, you will be taken to a page that looks like the image to left. This _view_ is the homepage and from here you can easily navigate to any aspect of a project.
+
+In this image you will notice I have highlighted several things on the page:
+- The **gold box** is drawn around the files that are used in the repository. Most often this is where code and other documentation is stored. 
+- The **red circles** are drawn around different tools that are vital to making the project reproducible. 
+
+Let's take a closer look at each of these, starting with **Issues**.
+
+
+___
+### Issues
+When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
+
+<br> 
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_1.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_2.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_3.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_4.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_5.png" width="700">
+
+<br><br>
+___
+### Milestones
+When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
+<br> 
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_1.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_2.png" width="700">
+
+<br><br>
+
+___
+### Projects
+When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
+<br> 
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_1.png" width="700">
+
+<br>
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_2.png" width="700">
+
+
+<br><br>
+
+___
+### Wiki
+When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
+<br> 
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/wiki_home.png" width="700">
+
+<br><br>
+
+***
+Return to [Menu](#github-functionality)
