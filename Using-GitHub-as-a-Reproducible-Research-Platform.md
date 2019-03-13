@@ -4,14 +4,12 @@ In the remainder of this post, I will introduce several native GitHub tools and 
 
 Finally, I have drafted some simple [guidelines](https://github.com/callahantiff/PheKnowVec/wiki/My-Reproducible-Repository-Guidelines-%F0%9F%98%83) that I (and hopefully my collaborators 😄) fill follow in my quest for reproducibility.
 
-### Menu
-* [Tour of GitHub](#tour-of-github)    
-  * [Homepage](#homepage)
-  * [Issues](#issues)  
-  * [Milestones](#milestones)
-  * [Project Boards](#project-boards)
-  * [Wiki](#wiki)
-* [PheKnowVec Reproducibility Guidelines](#pheknowvec-reproducibility-guidelines)
+### Tour of GitHub   
+* [Homepage](#homepage)
+* [Issues](#issues)  
+* [Milestones](#milestones)
+* [Project Boards](#project-boards)
+* [Wiki](#wiki)
     
 
 ***
