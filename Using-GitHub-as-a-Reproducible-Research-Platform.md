@@ -1,5 +1,3 @@
-# Reproducible Research with GitHub
-
 This page documents my attempt to implement reproducible research in every aspect of my project using GitHub. Why GitHub? Honestly, because there are several built-in functions that make it well-suited for out-of-the-box use as a reproducible research platform.
 
 In the remainder of this post, I will introduce several native GitHub tools and provide examples of how I use them to make my project reproducible. It is my hope that this post will be useful to collaborators, regardless of their experience with GitHub.
