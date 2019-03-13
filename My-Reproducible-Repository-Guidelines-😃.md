@@ -31,7 +31,7 @@ I have created specific Project Boards in an effort to keep things organized. Th
 **Transparent Communication:**    
 The Wiki has been designed in an effort to keep collaborators up to date on the project.
 - Provided detailed documentation of current analyses and work being performed. See the description of our initial manuscript analysis, [here](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan), as an example.
-- Update meeting minutes religiously and reference or link, when needed, to current issues.
+- Update [meeting minutes](https://github.com/callahantiff/PheKnowVec/wiki/Project-Meetings) religiously and referencing or link, when needed, to current issues.
 - Add evidence of success to the homepage. Providing links to the products of this work is an important aspect of reproducible science. 
 - Provide links to collaborators via hyperlinking their GitHub username when referenced in meetings or other documentation -- share the love!
 
