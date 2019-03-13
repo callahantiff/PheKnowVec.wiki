@@ -109,11 +109,22 @@ _**Acronyms:** SV (source vocabulary); ST (standardized terminology); OBO (open 
 ### Code Set Mapping
 To generate the clinical and ontology code sets described in Table 1, two types of mappings will be created:
   
-**Mapping Source Vocabulary Code Sets to Clinical Code Sets:** The OMOP [CONCEPT](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:concept) table will be used to map SV codes to ST codes:
-- <u>Diagnoses and Problem Lists</u>: SV codes will be mapped to ST codes in SNOMED CT. If no SV code is provided in the phenotype definition, a match between the provided SV string and a ST code label (i.e. [condition_source_value](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:condition_occurrence)) will be used.
-- <u>Medications</u>: SV codes will be mapped to ST codes in RxNORM. If no SV code is provided in the phenotype definition, a match between the provided SV string and a ST code label (i.e. [drug_source_value](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:drug_exposure)) will be used.
-- <u>Laboratory Tests</u>: SV codes will be mapped to ST codes in LOINC. If no SV code is provided in the phenotype definition, a match between the provided SV string and a ST code label (i.e. [measurement_source_value](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:measurement)) will be used. Reasonable matches will be verified by a clinician.
-- <u>Procedures</u>: SV codes will be mapped to ST codes in CPT4. If no SV code is provided in the phenotype definition, a match between the provided SV string and a ST code label (i.e. [procedure_source_value](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:procedure_occurrence)) will be used.
+**Mapping Source Vocabulary Code Sets to Clinical Code Sets:** The OMOP [CONCEPT](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:concept) table will be used to map SV codes to ST codes:  
+- <u>Diagnoses/Problem Lists</u>:
+  - If an SV code is provided, it will be mapped to SNOMED CT concepts
+  - If no SV code is provided, a match between the provided string and an ST code will be will be found by querying the string against ST code labels (i.e. condition_source_value or concept_name)
+
+- <u>Medications</u>:
+  - If an SV code is provided, it will be mapped to RxNORM concepts
+  - If no SV code is provided, a match between the provided string and an ST code will be will be found by querying the string against ST code labels (i.e. drug_source_value or concept_name)
+
+- <u>Laboratory Tests</u>:
+  - If an SV code is provided, it will be mapped to LOINC
+  - If no SV code is provided, a match between the provided string and an ST code will be will be found by querying the string against ST code labels (i.e. measurement_source_value or concept_name)
+
+- <u>Procedures</u>:
+  - If an SV code is provided, it will be mapped to CPT4
+  - If no SV code is provided, a match between the provided string and an ST code will be will be found by querying the string against ST code labels (i.e. procedure_source_value or concept_name)
 
 <br> 
 
