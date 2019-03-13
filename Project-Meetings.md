@@ -2,8 +2,9 @@
 This page provides a record of project-related meetings and discussions. The goal of this page is to help keep collaborators informed about key-ideas and important discussion points related to this project.
 
 **UPDATE 03/13/2019:**
-- Meeting minutes will be documented as issues moving forward - You can access them [here](https://github.com/callahantiff/PheKnowVec/projects/4).
-- Meeting minutes prior to the migration are archived below.
+- Meeting minutes will be documented as issues moving forward
+  - You can access all meeting minutes via the [Meeting Project Board](https://github.com/callahantiff/PheKnowVec/projects/4)
+- Meeting minutes prior to the migration are archived below
 
 <br>
 
