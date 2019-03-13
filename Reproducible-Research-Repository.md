@@ -36,17 +36,21 @@ Let's take a closer look at each of these, starting with **Issues**.
 > _**Use issues to track ideas, enhancements, tasks, or bugs for work on GitHub.**_                          
 _You can collect user feedback, report software bugs, and organize tasks you'd like to accomplish with issues in a repository. Issues can act as more than just a place to report software bugs. [GitHub About Issues](https://help.github.com/en/articles/about-issues)_
 
-<br> 
+<br>
 
-When you click on **Issues** tab from the current repository, you will see a page similar to what is shown in the figure to the left.
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_1.png" width="700" height="305">
 
-<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_1.png" width="700" height="505">
+When you click on the **Issues** tab from the current repository, you will see a page similar to what is shown in the figure to the left.
 
-<br> 
+This page serves as a dashboard for the project providing information about the number of closed and open issues as well as the issue type. In this figure, I am showing you three open issues that have **labeled** as "Manuscript Tasks". You can also see that there are 19 open issues and 3 closed issues.  
 
-<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_2.png" width="700" height="505">
+<br>
 
-When you click on **Issues** tab from the current repository, you will see a page similar to what is shown in the figure to the left.
+<img align="right" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_2.png" width="700" height="505">
+
+<br>
+
+To create a new issue, click on the green "**New Issue**" button. Clicking on this button will present you with several different types of issues you can submit (as shown in the figure to the left).
 
 As you can see, there are several different kinds of issues that one can make. I have purposefully built these using custom templates i order to make it more obvious for users as to what kinds of issues they can use.
 
