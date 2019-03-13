@@ -17,7 +17,7 @@ In my effort to adopt a reproducible research lifestyle, I have decided to thoro
 ___
 ### Homepage
 
-<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/homepage_1.png" width="725" height="625">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/homepage_1.png" width="700" height="505">
 
 <br> 
 
@@ -29,30 +29,38 @@ In this image you will notice I have highlighted several things on the page:
 
 Let's take a closer look at each of these, starting with **Issues**.
 
+<br> 
 
-___
 ### Issues
-When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
+
+> _**Use issues to track ideas, enhancements, tasks, or bugs for work on GitHub.**_                          
+_You can collect user feedback, report software bugs, and organize tasks you'd like to accomplish with issues in a repository. Issues can act as more than just a place to report software bugs. [GitHub About Issues](https://help.github.com/en/articles/about-issues)_
 
 <br> 
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_1.png" width="700">
+When you click on **Issues** tab from the current repository, you will see a page similar to what is shown in the figure to the left.
+
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_1.png" width="700" height="505">
+
+<br> 
+
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_2.png" width="700" height="505">
+
+When you click on **Issues** tab from the current repository, you will see a page similar to what is shown in the figure to the left.
+
+As you can see, there are several different kinds of issues that one can make. I have purposefully built these using custom templates i order to make it more obvious for users as to what kinds of issues they can use.
 
 <br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_2.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_3.png" width="700" height="505">
 
 <br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_3.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_4.png" width="700" height="505">
 
 <br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_4.png" width="700">
-
-<br>
-
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_5.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_5.png" width="700" height="505">
 
 <br><br>
 ___
@@ -60,11 +68,11 @@ ___
 When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
 <br> 
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_1.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_1.png" width="700" height="505">
 
 <br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_2.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/milestones_2.png" width="700" height="505">
 
 <br><br>
 
@@ -73,11 +81,11 @@ ___
 When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
 <br> 
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_1.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_1.png" width="700" height="505">
 
 <br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_2.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/projects_2.png" width="700" height="505">
 
 
 <br><br>
@@ -87,7 +95,7 @@ ___
 When you search for and navigate to the PheKnowVec repository on GitHub, you will be taken to a page like this:
 <br> 
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/wiki_home.png" width="700">
+<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/wiki_home.png" width="700" height="505">
 
 <br><br>
 
