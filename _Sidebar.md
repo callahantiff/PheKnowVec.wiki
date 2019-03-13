@@ -11,4 +11,4 @@
  - [[Project Meetings]] 
 
 ## Analyses
-- [[PheKnowVec Manuscript: Analysis and Evaluation Plan]]
+- [[Initial Manuscript: Analysis and Evaluation Plan]]
