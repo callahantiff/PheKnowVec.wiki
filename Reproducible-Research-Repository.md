@@ -17,7 +17,7 @@ In my effort to adopt a reproducible research lifestyle, I have decided to thoro
 ___
 ### Homepage
 
-<img align="left" src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/homepage_1.png" width="600" height="405">
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/homepage_1.png" width="700" height="500">
 
 <br> 
 
