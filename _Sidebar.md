@@ -1,7 +1,6 @@
 ## Project Information
 - [[Home]]  
-- [[To-Do List]]  
-- [[Reproducible Research Repository]]  
+- [[To-Do List]] 
 
 ## Enabling Reproducible Research  
 - [[Using GitHub as a Reproducible Research Platform]]  
