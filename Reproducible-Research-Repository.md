@@ -81,7 +81,7 @@ Aside from these two components, there are other things that you can do when req
 
 <br><br>
 
-<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_4.png">
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/issues_4.png" width="1000" height="800">
 
 <br><br>
 
