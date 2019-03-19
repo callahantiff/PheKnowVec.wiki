@@ -1,8 +1,8 @@
 This page documents my attempt to implement reproducible research in every aspect of my project using GitHub. Why GitHub? Honestly, because there are several built-in functions that make it well-suited for out-of-the-box use as a reproducible research platform.
 
-It's worth noting that GitHub is not the only way to implement reproducibility in your research environment. I highly recommend [ReproducibleReserach.net](https://reproducibleresearch.net/), which provides links to resources for conducting reproducible research, but also celebrates those in field who are currently conducting reproducible research. Other platforms/tools/environments include:
+It's worth noting that GitHub is not the only way to implement reproducibility in your research environment. I highly recommend [ReproducibleReserach.net](https://reproducibleresearch.net/), which provides helpful blogs, links to resources, and also celebrates those in field who are currently conducting research in a reproducible way. Other platforms/tools/environments include:
   - **Interactive Programming Environments**
-    - [R Studio](https://www.rstudio.com/): [Reproducible Research with R and R Studio, 2018](https://www.taylorfrancis.com/books/9781498715386)
+    - [R Studio](https://www.rstudio.com/): a book, [Reproducible Research with R and R Studio](https://www.taylorfrancis.com/books/9781498715386), was recently published and described how to use these tools to enable reproducible science
     - [Jupyter notebooks](http://jupyter.org/)
     - [Galaxy](https://galaxyproject.org/)
     - [Code Ocean](https://codeocean.com/)
@@ -15,7 +15,7 @@ It's worth noting that GitHub is not the only way to implement reproducibility i
       - [Conducting reproducible research with Docker](http://www.derekmpowell.com/posts/2018/02/docker-tutorial-1/)
   
   - **Full Compute-to-Publish Environments**
-    - [Whole Tale](https://wholetale.org/) - [Brinckman et al., 2017](https://www.sciencedirect.com/science/article/pii/S0167739X17310695#fig4)
+    - [Whole Tale](https://wholetale.org/): recent publication can be found [here](https://www.sciencedirect.com/science/article/pii/S0167739X17310695#fig4)
     - [CoRe2](http://core2project.org/)
 
 In the remainder of this post, I will introduce several native GitHub tools and provide examples of how I use them to make my project reproducible. It is my hope that this post will be useful to collaborators, regardless of their experience with GitHub.
