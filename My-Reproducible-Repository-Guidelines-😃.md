@@ -11,7 +11,7 @@ Now that you have an idea of what GitHub tools are available, I'd like to provid
 
 <br>
 
-**Create Issues for everything (within reason):**   
+**Create Issues for Everything:**   
 I have created several issue templates to make it easier to document a wide range of tasks.
 - Issues should represent a single idea, task, bug, question, or suggestion
 - All correspondence about an issue, whenever possible, should be conducted within that issue
@@ -28,12 +28,19 @@ I have created specific Project Boards in an effort to keep things organized. Th
 
 <br>
 
-**Transparent Communication:**    
+**Communicate Openly:**    
 The Wiki has been designed in an effort to keep collaborators up to date on the project.
 - Provided detailed documentation of current analyses and work being performed. See the description of our initial manuscript analysis, [here](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan), as an example.
 - Update [meeting minutes](https://github.com/callahantiff/PheKnowVec/wiki/Project-Meetings) religiously and referencing or link, when needed, to current issues.
 - Add evidence of success to the homepage. Providing links to the products of this work is an important aspect of reproducible science. 
 - Provide links to collaborators via hyperlinking their GitHub username when referenced in meetings or other documentation -- share the love!
+
+<br>
+
+**If the Code Changes a Bit, You Must Commit!:**  
+- Frequently committing code in the development branch is a must.
+- Only tested code should be merged with the master branch.
+- Document code releases with [Zenodo](https://zenodo.org/); a DOI can be obtained after the initial release.
 
 <br>
 
