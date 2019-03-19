@@ -1,5 +1,23 @@
 This page documents my attempt to implement reproducible research in every aspect of my project using GitHub. Why GitHub? Honestly, because there are several built-in functions that make it well-suited for out-of-the-box use as a reproducible research platform.
 
+It's worth noting that GitHub is not the only way to implement reproducibility in your research environment. I highly recommend [ReproducibleReserach.net](https://reproducibleresearch.net/), which provides links to resources for conducting reproducible research, but also celebrates those in field who are currently conducting reproducible research. Other platforms/tools/environments include:
+  - **Interactive Programming Environments**
+    - [R Studio](https://www.rstudio.com/): [Reproducible Research with R and R Studio, 2018](https://www.taylorfrancis.com/books/9781498715386)
+    - [Jupyter notebooks](http://jupyter.org/)
+    - [Galaxy](https://galaxyproject.org/)
+    - [Code Ocean](https://codeocean.com/)
+    - [ResearchCompendia](http://researchcompendia.science) 
+    - [RunMyCode](http://www.runmycode.org/)
+  - **Containers**
+    - [Docker](https://www.docker.com/), example implementations:
+      - [Reproducible data science environments with Docker](https://chapmandu2.github.io/post/2018/05/26/reproducible-data-science-environments-with-docker/)
+      - [Using Docker for Reproducible Research](http://tiffanytimbers.com/Using-docker-for-reproducible-research/)
+      - [Conducting reproducible research with Docker](http://www.derekmpowell.com/posts/2018/02/docker-tutorial-1/)
+  
+  - **Full Compute-to-Publish Environments**
+    - [Whole Tale](https://wholetale.org/) - [Brinckman et al., 2017](https://www.sciencedirect.com/science/article/pii/S0167739X17310695#fig4)
+    - [CoRe2](http://core2project.org/)
+
 In the remainder of this post, I will introduce several native GitHub tools and provide examples of how I use them to make my project reproducible. It is my hope that this post will be useful to collaborators, regardless of their experience with GitHub.
 
 Finally, I have drafted some simple [guidelines](https://github.com/callahantiff/PheKnowVec/wiki/My-Reproducible-Repository-Guidelines-%F0%9F%98%83) that I (and hopefully my collaborators 😄) fill follow in my quest for reproducibility.
