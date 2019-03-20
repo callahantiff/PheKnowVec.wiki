@@ -23,6 +23,7 @@ In the remainder of this post, I will introduce several native GitHub tools and 
 Finally, I have drafted some simple [guidelines](https://github.com/callahantiff/PheKnowVec/wiki/My-Reproducible-Repository-Guidelines-%F0%9F%98%83) that I (and hopefully my collaborators 😄) fill follow in my quest for reproducibility.
 
 ### Tour of GitHub   
+* [Notifications](#notifications)
 * [Homepage](#homepage)
 * [Issues](#issues)  
 * [Milestones](#milestones)
@@ -33,6 +34,20 @@ Finally, I have drafted some simple [guidelines](https://github.com/callahantiff
 ***
 ### Tour of GitHub
 ___
+
+### Notifications
+**_Before we get started, please update notifications for this repository!!_**  
+To ensure that you only get sent emails form GitHub when you are specifically `@mentioned` or assigned to an issue or when big changes to the code base are made, you need to update your notifications. This change will prevent you from getting annoyed with me by ensuring that you are only notified when something <u>ACTUALLY</u> needs your attention. To make this change see the two-step instructions and screenshot below.
+
+**Steps**:
+- Go to the “UnWatch” drop-down in the [PheKnowVec repository](https://github.com/callahantiff/PheKnowVec)
+- You will notice when you click on the arrow that “Watching” will be checked (by default), change this to “Releases only”
+
+<img src="https://github.com/callahantiff/PheKnowVec/blob/master/resources/documentation/images/wiki/GitHub_settings.png">
+
+That’s it!
+
+
 ### Homepage
 When you search for and navigate to a repository on GitHub, you will be taken to a page that looks like the image below. This _view_ is the homepage or command center -- all of the important functionality you need to interact with your project can be reached from here. 
 
