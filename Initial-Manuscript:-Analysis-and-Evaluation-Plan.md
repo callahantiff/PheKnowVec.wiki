@@ -58,7 +58,7 @@ All diagnosis, medication, and laboratory test data in the current build of each
 <br>
 
 ### Phenotype Definitions  
-We will use all phenotypes appropriate for implementation in pediatric and adult populations from the eMERGE network's [Phenotype KnowledgeBase](https://phekb.org/) (n=12). Table 1 provides an overview of the clinical domains and source vocabularies that are used in each of the phenotypes.  
+We will use all phenotypes appropriate for implementation in pediatric and adult populations from the eMERGE network's [Phenotype KnowledgeBase](https://phekb.org/) (n=11). Table 1 provides an overview of the clinical domains and source vocabularies that are used in each of the phenotypes.  
 
 Additional information on the phenotypes listed below can be found within these documents:
 - [eMERGE Phenotype Definitions](https://docs.google.com/document/d/149YB8GXt1Vro6Nm_2hrAfaDVQ9KQ-Lv644FKNEdzDAA/edit#heading=h.ak3fjyt5k4lu)  
@@ -73,7 +73,6 @@ Phenotypes | Diagnoses | Medications | Lab Tests | Procedures | Problem Lists | 
 ADHD | TRUE | TRUE | FALSE | FALSE | FALSE | ICD9-CM | String | --- | --- | --- | FALSE | FALSE | TRUE | TRUE
 Appendicitis | TRUE | TRUE | FALSE | TRUE | FALSE | ICD9-CM | String | --- | CPT | --- | FALSE | TRUE | TRUE | TRUE
 Crohn's Disease | TRUE | TRUE | FALSE | FALSE | FALSE | ICD9-CM | String | --- | --- | --- | FALSE | FALSE | TRUE | TRUE
-Heart Failure | TRUE | FALSE | FALSE | FALSE | TRUE | ICD9-CM | --- | --- | --- | SNOMED-CT | FALSE | TRUE | TRUE | TRUE
 Hypothyroidism | TRUE | TRUE | TRUE | TRUE | FALSE | ICD9-CM | String | String | CPT | --- | FALSE | TRUE | TRUE | TRUE
 Non-alcoholic fatty liver disease | TRUE | TRUE | TRUE | FALSE | FALSE | ICD9-CM | String | String | --- | --- | TRUE | TRUE | TRUE | TRUE
 Peanut allergy | TRUE | FALSE | TRUE | TRUE | FALSE | String | --- | String | String | --- | FALSE | FALSE | TRUE | FALSE
