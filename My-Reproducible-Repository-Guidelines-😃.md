@@ -39,7 +39,7 @@ The Wiki has been designed in an effort to keep collaborators up to date on the 
 
 **If the Code Changes a Bit, You Must Commit!:**  
 - Frequently committing code in the development branch is a must.
-- Only tested code should be merged with the master branch.
+- Only tested code should be merged with the master branch, otherwise commits should be made to the development branch.
 - Document code releases with [Zenodo](https://zenodo.org/); a DOI can be obtained after the initial release.
 
 <br>
