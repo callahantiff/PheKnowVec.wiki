@@ -1,0 +1,33 @@
+### Documentation  
+- [eMERGE Documentation](https://phekb.org/phenotype/240)  
+  - 📄 Steroid ON phenotype definition_Jan_10_2013.docx _(Downloaded: 03/21/19)_
+- [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273)
+- [GitHub Issue #12](https://github.com/callahantiff/PheKnowVec/issues/12)
+______
+
+### Cohort Criteria
+**Case Criteria:**  
+- Presence of ANY corticosteroid (no minimum dose IV, IM or PO ≥ 14 days cumulative) (medication string)
+- NOT presence of Alcohol Abuse (ICD9 code)
+- NOT presence of Sickle Cell (ICD9 code)
+- NOT presence of Gaucher (ICD9 code)
+- NOT presence of Legge-Calve-Perthes (ICD9 code)
+- NOT presence of HIV + (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code) (medication string) 
+- NOT presence of Organ Transplant (ICD9 code) (CPT code)
+- NOT presence of specific keywords related to comorbidities (keywords)
+- Presence of aseptic necrosis of bone (query window from steroid initiation to termination + 1 yr) (ICD9 code)
+or
+- Presence of specific keywords suggestive of osteonecrosis (keywords)
+
+<br>
+
+**Control Criteria:**   
+- Presence of ANY corticosteroid (no minimum dose IV, IM or PO ≥ 14 days cumulative) (medication string)
+- NOT presence of bisphosphonates (pulled list from Wikipedia)
+- NOT presence of Alcohol Abuse (ICD9 code)
+- NOT presence of Sickle Cell (ICD9 code)
+- NOT presence of Gaucher (ICD9 code)
+- NOT presence of Legge-Calve-Perthes (ICD9 code)
+- NOT presence of HIV + (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code) (medication string) (lab code)
+- NOT presence of Organ Transplant (ICD9 code) (CPT code)
+- NOT presence of specific keywords suggestive of osteonecrosis (keywords)
