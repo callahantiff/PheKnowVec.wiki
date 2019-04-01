@@ -1,6 +1,7 @@
 ### Documentation  
-- [eMERGE Documentation](https://phekb.org/phenotype/179) --  ADHD algorithm.docx (Downloaded: 03/14/19)
-- [Code set - Spreadsheet - Tab 2](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0)
+- [eMERGE Documentation](https://phekb.org/phenotype/179)   
+  - 📄 ADHD algorithm.docx _(Downloaded: 03/14/19)_
+- [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0)
 - [GitHub Issue #21](https://github.com/callahantiff/PheKnowVec/issues/21)
 ______
 
