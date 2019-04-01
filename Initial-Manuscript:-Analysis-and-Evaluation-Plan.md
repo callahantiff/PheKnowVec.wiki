@@ -10,7 +10,7 @@
 
 ### Documents Linked to Outline  
 - [Manuscript Outline](https://docs.google.com/document/d/176aeEbi8oXIXYg0993qV1DG-oJDhYgfkzxJSbrWXg2U/edit)
-- [eMERGE phenotype definition rules](https://docs.google.com/document/d/149YB8GXt1Vro6Nm_2hrAfaDVQ9KQ-Lv644FKNEdzDAA/edit#heading=h.ak3fjyt5k4lu)  
+- [eMERGE phenotype definition rules](https://github.com/callahantiff/PheKnowVec/wiki/Phenotypes)  
 - [eMERGE phenotype code sets](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0)
 
 ***
