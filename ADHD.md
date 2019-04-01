@@ -10,12 +10,12 @@ ______
 _CASE TYPE 1_
 - Patient is 1460 days or older (calculated as age in days from most recent visit?)
 - Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days (ICD9 code)
-- In-person visits (visit_admitting_source):
-  - Ambulatory visit
-  - Emergency Room - Hospital
-  - Hospitals, General Acute Care Hospital
-  - Skilled Nursing Facility
-  - Hospice
+  - In-person visits (visit_admitting_source):
+    - Ambulatory visit
+    - Emergency Room - Hospital
+    - Hospitals, General Acute Care Hospital
+    - Skilled Nursing Facility
+    - Hospice
 - Presence of  >1 prescriptions of ADHD-related medications (medication string)
 - NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
 
