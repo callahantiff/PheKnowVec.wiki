@@ -11,7 +11,7 @@
 
 ## Analyses
 - [[Initial Manuscript: Analysis and Evaluation Plan]]
-  - [[Phenotype Definitions + Code Sets]]
+  - [[Phenotypes]]
     - [[ADHD]]
     - [[Appendicitis]]
     - [[Crohn's Disease]]
