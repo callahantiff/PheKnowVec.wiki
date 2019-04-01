@@ -61,10 +61,10 @@ All diagnosis, medication, and laboratory test data in the current build of each
 <br>
 
 ### Phenotype Definitions  
-We will use all phenotypes appropriate for implementation in pediatric and adult populations from the eMERGE network's [Phenotype KnowledgeBase](https://phekb.org/) (n=10). Table 1 provides an overview of the clinical domains and source vocabularies that are used in each of the phenotypes.  
+We will use all phenotypes appropriate for implementation in pediatric and adult populations from the eMERGE network's [Phenotype KnowledgeBase](https://phekb.org/) (n=9). Table 1 provides an overview of the clinical domains and source vocabularies that are used in each of the phenotypes.  
 
 Additional information on the phenotypes listed below can be found within these documents:
-- [eMERGE Phenotype Definitions](https://docs.google.com/document/d/149YB8GXt1Vro6Nm_2hrAfaDVQ9KQ-Lv644FKNEdzDAA/edit#heading=h.ak3fjyt5k4lu)  
+- [eMERGE Phenotype Definitions](https://github.com/callahantiff/PheKnowVec/wiki/Phenotypes)  
 - [eMERGE Phenotype Code Sets](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0)   
 
 <br> 
@@ -77,7 +77,6 @@ ADHD | TRUE | TRUE | FALSE | FALSE | FALSE | ICD9-CM | String | --- | --- | --- 
 Appendicitis | TRUE | TRUE | FALSE | TRUE | FALSE | ICD9-CM | String | --- | CPT | --- | FALSE | TRUE | TRUE | TRUE
 Crohn's Disease | TRUE | TRUE | FALSE | FALSE | FALSE | ICD9-CM | String | --- | --- | --- | FALSE | FALSE | TRUE | TRUE
 Hypothyroidism | TRUE | TRUE | TRUE | TRUE | FALSE | ICD9-CM | String | String | CPT | --- | FALSE | TRUE | TRUE | TRUE
-Non-alcoholic fatty liver disease | TRUE | TRUE | TRUE | FALSE | FALSE | ICD9-CM | String | String | --- | --- | TRUE | TRUE | TRUE | TRUE
 Peanut allergy | TRUE | FALSE | TRUE | TRUE | FALSE | String | --- | String | String | --- | FALSE | FALSE | TRUE | FALSE
 Sickle Cell Disease | TRUE | FALSE | FALSE | FALSE | FALSE | ICD9-CM | --- | --- | --- | --- | FALSE | TRUE | TRUE | FALSE
 Sleep Apnea | TRUE | FALSE | FALSE | FALSE | FALSE | ICD9-CM | --- | --- | --- | --- | FALSE | FALSE | TRUE | FALSE
