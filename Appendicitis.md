@@ -1,5 +1,3 @@
-## Appendicitis
-______
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/236) -- appendicitis-algorithm-2016_5-5.pdf (Downloaded: 03/17/19)
 - [Code set - Spreadsheet - Tab 3](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361)
