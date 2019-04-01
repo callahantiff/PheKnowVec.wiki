@@ -34,3 +34,11 @@ _and/or_
 - NOT presence of >1 codes for psychiatric, neurological or related disorders (ICD9 code)
 _and/or_
 - NOT presence of  includes >1 mentions of an ADHD or hyperkinesias (ICD9 code)
+
+______
+### Covariates  
+- age
+- gender
+- ethnicity
+- race
+- birth month
