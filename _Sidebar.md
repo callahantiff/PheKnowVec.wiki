@@ -11,3 +11,13 @@
 
 ## Analyses
 - [[Initial Manuscript: Analysis and Evaluation Plan]]
+  - [[Phenotype Definitions + Code Sets]]
+    - [[ADHD]]
+    - [[Appendicitis]]
+    - [[Crohn's Disease]]
+    - [[Hypothyroidism]]
+    - [[Peanut Allergy]]
+    - [[Sickle Cell Disease]]
+    - [[Sleep Apnea]]
+    - [[Steroid-Induced Osteonecrosis]]
+    - [[Systemic Lupus Erythematosus]]
