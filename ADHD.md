@@ -43,8 +43,13 @@ _and/or_
 
 ______
 ### Covariates  
-- age at each medication and visit
-- gender
-- ethnicity
-- race
-- birth month
+- Demographics
+  - Age at each medication and visit
+  - Gender
+  - Ethnicity
+  - Race
+  - Birth month
+- Subject age in days at date associated with diagnosis code for ADHD
+- Subject age in days at date associated with ADHD prescription
+- Subject age in days at date associated with diagnosis code for any other psychiatric condition
+- Subject age in days at date of ANY in-person visit
