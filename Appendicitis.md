@@ -49,13 +49,18 @@ ______
 
 ### Covariates  
 - History of Disease (ICD9, CPT)
-  - ICD 9 code used to record disease String 
-  - CPT code used to record procedure such as appendectomy  
-  - Age at first instance and each instance of ICD9 code  
-- Features of Disease (CUIs) -- skipping bc the requirement is on clinical notes
-- History of Disease (Medications)
+  - CPT code used to record procedure such as appendectomy
+    - 77261; 77285; 77417; 76003; 77002; 77003; 76360; 77012; 76393; 76942 
+  - ICD 9 code used to record disease
+    - 540; 047.19; 540.0; 540.1; 540.9
+    - Age at first instance and each instance of ICD9 code  
+- History of Disease (Medications)  
+    - Cefotetan; Cefotan; Cefotaxime; Claforan; Mefotoxin; Piperacillin; Tazobactam; Zosyn; Ampicillin; Sulbactam; Unasyn; Ticarcillin; Clavulanate; Timentin; Cefepime; Maxipime; Gentamicin; Gentacidin; Garamycin; Meropenem; Merrem; Ertapenem; Invanz; Metronidazole; Flagyl; Clindamycin; Cleocin; Levofloxacin; Levaquin
+    - Subject age in days at date associated with Systemic Antibiotics prescription
 - Demographics
-  - Sex of the participant 
-  - Race of the participant  
-  - Ethnicity of the participant  
-  - Year of birth
+    - Sex of the participant 
+    - Race of the participant  
+    - Ethnicity of the participant  
+    - Year of birth
+    - Subject age in days at date of ANY in-person visit
+- Features of Disease (CUIs) -- skipping; the requirement is on clinical notes
