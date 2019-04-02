@@ -25,3 +25,7 @@ _CASE TYPE 2: Crohn’s and medications with Ulcerative Colitis Diagnosis_
 - NOT presence of >2 ulcerative colitis diagnosis codes (ICD9 code)
 - NOT presence of ANY exclusionary diagnosis code (ICD9 code)
 - NOT presence of ANY diagnosis keywords (condition keyword)
+______
+
+### Covariates  
+- None provided
