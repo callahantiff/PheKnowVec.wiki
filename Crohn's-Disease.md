@@ -1,6 +1,6 @@
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/77)  
-  - 📄 Demonstration Project_phenotype criteria_Crohns_08_04_07_clean.docx _(Downloaded: 03/17/19)_
+  - 📄 [Demonstration Project_phenotype criteria_Crohns_08_04_07_clean.docx](https://phekb.org/sites/phenotype/files/Demonstration%20Project_phenotype%20criteria_Crohns_08_04_07_clean.doc) _(Downloaded: 03/17/19)_
 - [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=418841094)
 - [GitHub Issue #20](https://github.com/callahantiff/PheKnowVec/issues/20)
 ______
