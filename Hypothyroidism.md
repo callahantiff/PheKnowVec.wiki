@@ -1,6 +1,6 @@
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/14)  
-  - 📄 EMERGE_supplementary_project_hypothyroidism_definition_09_12_21b.doc _(Downloaded: 03/19/19)_
+  - 📄 [EMERGE_supplementary_project_hypothyroidism_definition_09_12_21b.doc](https://phekb.org/sites/phenotype/files/EMERGE_supplementary_project_hypothyroidism_definition_09_12_21b.doc) _(Downloaded: 03/19/19)_
 - [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339)
 - [GitHub Issue #18](https://github.com/callahantiff/PheKnowVec/issues/18)
 ______
