@@ -1,6 +1,6 @@
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/236)  
-  - 📄 Appendicitis-algorithm-2016_5-5.pdf _(Downloaded: 03/17/19)_
+  - 📄 [Appendicitis-algorithm-2016_5-5.pdf](https://phekb.org/sites/phenotype/files/appendicitis-algorithm-2016_5-5.pdf) _(Downloaded: 03/17/19)_
 - [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361)
 - [GitHub Issue #22](https://github.com/callahantiff/PheKnowVec/issues/22)
 ______
@@ -45,3 +45,17 @@ _CONTROL TYPE 2: Adult patients_
 - NOT presence of history of appendicitis reported (observation string)
 - NOT presence of an appendicitis diagnosis (ICD9 code)
 - NOT presence of exclusionary codes (ICD9 code)
+______
+
+### Covariates  
+- History of Disease (ICD9, CPT)
+  - ICD 9 code used to record disease String 
+  - CPT code used to record procedure such as appendectomy  
+  - Age at first instance and each instance of ICD9 code  
+- Features of Disease (CUIs) -- skipping bc the requirement is on clinical notes
+- History of Disease (Medications)
+- Demographics
+  - Sex of the participant 
+  - Race of the participant  
+  - Ethnicity of the participant  
+  - Year of birth
