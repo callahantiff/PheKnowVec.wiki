@@ -8,12 +8,12 @@ ______
 ### Cohort Criteria
 **Case Criteria:**  
 - Presence of ANY corticosteroid (no minimum dose IV, IM or PO ≥ 14 days cumulative) (medication string)
-- NOT presence of Alcohol Abuse (ICD9 code)
-- NOT presence of Sickle Cell (ICD9 code)
-- NOT presence of Gaucher (ICD9 code)
+- NOT presence of Alcohol Abuse (ICD9 code, condition string)
+- NOT presence of Sickle Cell (ICD9 code, condition string)
+- NOT presence of Gaucher (ICD9 code, condition string)
 - NOT presence of Legge-Calve-Perthes (ICD9 code)
 - NOT presence of HIV + (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code, lab codes, medication string) 
-- NOT presence of Organ Transplant (ICD9 code, CPT code)
+- NOT presence of Organ Transplant (ICD9 code, CPT code, condition string)
 - NOT presence of specific keywords related to comorbidities (all domains string)
 - Presence of aseptic necrosis of bone (query window from steroid initiation to termination + 1 yr) (ICD9 code)
 _OR_
@@ -24,13 +24,12 @@ _OR_
 **Control Criteria:**   
 - Presence of ANY corticosteroid (no minimum dose IV, IM or PO ≥ 14 days cumulative) (medication string)
 - NOT presence of bisphosphonates (medication string)
-- NOT presence of Alcohol Abuse (ICD9 code)
-- NOT presence of Sickle Cell (ICD9 code)
-- NOT presence of Gaucher (ICD9 code)
+- NOT presence of Alcohol Abuse (ICD9 code, condition string)
+- NOT presence of Sickle Cell (ICD9 code, condition string)
+- NOT presence of Gaucher (ICD9 code, condition string)
 - NOT presence of Legge-Calve-Perthes (ICD9 code)
-- NOT presence of HIV + (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code) (medication string) (lab code)
-- NOT presence of Organ Transplant (ICD9 code, CPT code)
-- NOT presence of specific keywords suggestive of osteonecrosis (all domains string)
+- NOT presence of HIV + (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code, lab codes, medication string) 
+- NOT presence of Organ Transplant (ICD9 code, CPT code, condition string)
 ______
 
 ### Covariates  
