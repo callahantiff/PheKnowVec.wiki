@@ -1,6 +1,6 @@
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/615)  
-  - 📄 Computable Phenotype Description.pdf _(Downloaded: 03/21/19)_
+  - 📄 [Computable Phenotype Description.pdf](https://phekb.org/sites/phenotype/files/Computable%20Phenotype%20Description.pdf) _(Downloaded: 03/21/19)_
 - [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213)
 - [GitHub Issue #14](https://github.com/callahantiff/PheKnowVec/issues/14)
 ______
