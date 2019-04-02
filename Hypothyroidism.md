@@ -25,6 +25,7 @@ ______
 **Control Criteria:**   
 - Have a normal TSH (0.5 – 5) and normal FT4 (0.5-1.2) (lab code)
 - Presence of >2 past medical history sections and medication lists (could substitute two non-acute clinic visits or annual physical)
+  - use "Ambulatory visit"
 - NOT presence of ANY billing codes for hypothyroidism (ICD9 code)
 - NOT presence of ANY evidence of thyroid replacement medications (medication string)
 - NOT presence of ANY cause of hypothyroidism or hyperthyroidism
