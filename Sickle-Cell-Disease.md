@@ -15,3 +15,7 @@ ______
 
 **Control Criteria:**   
 - No control group defined
+______
+
+### Covariates  
+- No specified covariates
