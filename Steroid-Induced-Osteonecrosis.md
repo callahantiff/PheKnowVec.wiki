@@ -1,6 +1,6 @@
 ### Documentation  
-- [eMERGE Documentation](https://phekb.org/phenotype/240)  
-  - 📄 Steroid ON phenotype definition_Jan_10_2013.docx _(Downloaded: 03/21/19)_
+- [eMERGE Documentation](https://phekb.org/phenotype/155)  
+  - 📄 [Steroid ON phenotype definition_Jan_10_2013.docx](https://phekb.org/sites/phenotype/files/Steroid%20ON%20phenotype%20definition_Jan_10_2013.docx) _(Downloaded: 03/21/19)_
 - [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273)
 - [GitHub Issue #12](https://github.com/callahantiff/PheKnowVec/issues/12)
 ______
