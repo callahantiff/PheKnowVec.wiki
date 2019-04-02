@@ -8,7 +8,7 @@ ______
 ### Cohort Criteria
 **Case Criteria:**  
 _CASE TYPE 1_
-- Patient is 1460 days or older (calculated as age in days from most recent visit?)
+- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
 - Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days (ICD9 code)
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
@@ -16,28 +16,34 @@ _CASE TYPE 1_
     - Hospitals, General Acute Care Hospital
     - Skilled Nursing Facility
     - Hospice
-- Presence of  >1 prescriptions of ADHD-related medications (medication string)
+- Presence of >1 prescriptions of ADHD-related medications (medication string)
 - NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
 
 _CASE TYPE 2_
-- Patient is 1460 days or older
+- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
 - Presence of at least 1 relevant code >2 in-person visits, on separate calendar days (ICD9 code)
+  - In-person visits (visit_admitting_source):
+    - Ambulatory visit
+    - Emergency Room - Hospital
+    - Hospitals, General Acute Care Hospital
+    - Skilled Nursing Facility
+    - Hospice
 - NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
 
 <br>
                                                   	
 **Control Criteria:**
-- Patient is 1460 days or older
-- Presence of > 2 visits in the last five years (of last day in record)
-NOT presence of >1 medication addressing psychiatric, neurological or related disorders (medication string)
+- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
+- Presence of >2 visits in the last five years (of last day in record)
+- NOT presence of >1 medication addressing psychiatric, neurological or related disorders (medication string)  
 _and/or_
-- NOT presence of >1 codes for psychiatric, neurological or related disorders (ICD9 code)
+- NOT presence of >1 codes for psychiatric, neurological or related disorders (ICD9 code)  
 _and/or_
 - NOT presence of  includes >1 mentions of an ADHD or hyperkinesias (ICD9 code)
 
 ______
 ### Covariates  
-- age
+- age at each medication and visit
 - gender
 - ethnicity
 - race
