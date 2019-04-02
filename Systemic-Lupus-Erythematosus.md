@@ -8,7 +8,7 @@ ______
 ### Cohort Criteria
 **Case Criteria:**  
 - Presence of at least 1 ICD-9CM code for systemic lupus erythematosus (ICD9 code)
-- Presence of “lupus” (condition keyword)
+- Presence of “lupus” (condition string)
 - Presence of positive antinuclear antibody (lab code)
 - Presence of antimalarials, systemic corticosteroids, or disease-modifying antirheumatic drugs (medication string)
 - NOT presence of diagnosis of certain codes (ICD9 code)
@@ -17,3 +17,7 @@ ______
 
 **Control Criteria:**   
 - No control group will be defined
+______
+
+### Covariates  
+- No covariates provided  
