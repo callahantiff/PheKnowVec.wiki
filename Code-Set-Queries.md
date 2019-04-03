@@ -47,8 +47,9 @@ In this example we can see that both ICD9CM codes mapped to SNOMED codes.
 _____
 
 ### Input String
-When the source provided in a phenotype definition is a string, we must run two different queries in order to retrieve mappings to standard terminologies.
+When the source provided in a phenotype definition is a string, we must run a slightly more complicated query in order to retrieve mappings to standard terminologies.
 
+**QUERY 1:**
 ```SQL
 SELECT DISTINCT
 source.source_code AS source_code,
