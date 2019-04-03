@@ -67,8 +67,15 @@ ON r.concept_id_1 = c.concept_id
 JOIN CHCO_DeID_Oct2018.concept c1
 ON r.concept_id_2 = c1.concept_id
 
-JOIN
-(SELECT source_code, source_vocabulary, source_name, source_domain_id FROM
+INNER JOIN
+
+(SELECT
+source_code,
+source_vocabulary,
+source_name, 
+source_domain_id
+
+FROM
 (SELECT DISTINCT
 concept_code AS source_code,
 concept_name AS source_name,
@@ -78,8 +85,10 @@ CASE
 WHEN lower(concept_name) LIKE '%claforan%' THEN REGEXP_EXTRACT(LOWER(concept_name), r'claforan')
 ELSE "NOT A MATCH TO SOURCE STRING"
 END AS source_string
+
 FROM CHCO_DeID_Oct2018.concept
 WHERE domain_id = "Drug")
+
 WHERE source_string != "NOT A MATCH TO SOURCE STRING"
 ORDER BY source_vocabulary) AS source
 ON c.concept_code = source.source_code AND c.vocabulary_id = source.source_vocabulary
