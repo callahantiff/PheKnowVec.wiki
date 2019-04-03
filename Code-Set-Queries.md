@@ -59,8 +59,7 @@ source.source_vocabulary AS source_vocabulary,
 c1.concept_code AS standard_code,
 c1.concept_name AS standard_name,
 c1.domain_id AS standard_domain_id,
-c1.vocabulary_id AS standard_vocabulary,
-c1.standard_concept
+c1.vocabulary_id AS standard_vocabulary
 
 FROM CHCO_DeID_Oct2018.concept c
 JOIN CHCO_DeID_Oct2018.concept_relationship r
