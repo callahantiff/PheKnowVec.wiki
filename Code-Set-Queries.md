@@ -1,10 +1,46 @@
 This page is meant to document the process for mapping the codes (e.g. '314.01') or strings (e.g. 'adderall') provided in each phenotype definition to a [standard vocabulary](https://www.ohdsi.org/analytic-tools/athena-standardized-vocabularies/) in the [Observational Medical Outcomes Partnership](https://www.ohdsi.org/data-standardization/the-common-data-model/) (OMOP) common data model. A different procedure will be implemented depending on whether a string or vocabulary codes is provided. This process is described in detail below.
+
+### Code Sets
+
+<table id="codesets">
+  <tr>
+  <tr>
+    <th align="center">Code Set</th>
+    <th align="center">Description</th>
+    <th align="center">Input Variable Type</th>
+    <th align="center">Query</th>
+  </tr>
+  
+  <tr>
+    <td align="center">Original</td>
+	<td align="left">Clinical code sets comprised from the original concepts defined by the eMERGE phenotype authors.</td>
+    <td><ul>
+		<li>Codes (e.g. ICDCD: 314.00; CPT 76003</li><br>
+    	<li>Strings (e.g. "levaquin", "dermatomyositis")</li>
+    </ul>    
+    </td>
+	<td align="center">None</td>
+  </tr>
+  
+  <tr>
+    <td align="center">Original - Knowledge Engineered</td>
+    <td align="left">Clinical code sets comprised from the original concepts defined by the eMERGE phenotype authors.</td>
+    <td><ul>
+		<li>Codes (e.g. ICDCD: 314.00; CPT 76003</li><br>
+    	<li>Strings (e.g. "levaquin", "dermatomyositis")</li>
+    	</ul>    
+    </td>
+	<td align="center">None</td>
+  </tr>
+  
+  
+</table>
+
 ______
 
 ## Query Procedures  
 - [Input Code](#input-code) 
 - [Input String](#input-string) 
-  - [New Concepts](#new-concepts) 
 ______
 
 ### Input Code
