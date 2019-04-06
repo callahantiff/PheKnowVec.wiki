@@ -9,36 +9,36 @@ ______
 **Case Criteria:**  
 _CASE TYPE 1_
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](#table-1-adhd-cases-inclusionary-icd-codes))  
+- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days (ICD9 codes)  
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
     - Emergency Room - Hospital
     - Hospitals, General Acute Care Hospital
     - Skilled Nursing Facility
     - Hospice
-- Presence of >1 prescriptions of ADHD-related medications ([medication string](#table-2-adhd-cases-inclusionary-medications-by-sub-type))
-- NOT presence of ANY exclusionary diagnosis codes ([ICD9 code](#table-3-adhd-cases-exclusionary-icd9-codes))
+- Presence of >=1 prescriptions of ADHD-related medications (medication string)
+- NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
 
 _CASE TYPE 2_
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](#table-1-adhd-cases-inclusionary-icd-codes))
+- Presence of at least 1 relevant code >2 in-person visits, on separate calendar days (ICD9 codes)
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
     - Emergency Room - Hospital
     - Hospitals, General Acute Care Hospital
     - Skilled Nursing Facility
     - Hospice
-- NOT presence of ANY exclusionary diagnosis codes ([ICD9 code](#table-3-adhd-cases-exclusionary-icd9-codes))
+- NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
 
 <br>
                                                   	
 **Control Criteria:**
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of >2 visits in the last five years (of last day in record)
-- NOT presence of >1 medication addressing psychiatric, neurological or related disorders ([medication string](#table-4-adhd-cases-exclusionary-medications-by-sub-type))  
+- Presence of ANY visits in the last five years (of last day in record)
+- NOT presence of ANY medication addressing psychiatric, neurological or related disorders (medication string)  
 _and/or_
-- NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 code](#table-5-adhd-control-exclusionary-icd9-codes))
-- NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 code](#table-1-adhd-cases-inclusionary-icd-codes))
+- NOT presence of ANY codes addressing psychiatric, neurological or related disorders (ICD9 code)
+- NOT presence of ANY ADHD or hyperkinesias codes (ICD9 code)
 
 ______
 
