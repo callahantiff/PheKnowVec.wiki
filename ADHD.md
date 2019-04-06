@@ -9,7 +9,7 @@ ______
 **Case Criteria:**  
 _CASE TYPE 1_
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days (ICD9 code)
+- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](#icd9-codes))  
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
     - Emergency Room - Hospital
@@ -40,6 +40,20 @@ _and/or_
 - NOT presence of >1 codes for psychiatric, neurological or related disorders (ICD9 code)  
 _and/or_
 - NOT presence of  includes >1 mentions of an ADHD or hyperkinesias (ICD9 code)
+
+______
+
+**[Table 1.](#icd9-codes)** ADHD Cases: Inclusionary ICD Codes 
+
+ICD-9 Code | Diagnosis
+-- | --
+314 | Hyperkinetic syndrome of childhood
+314.0 | Attention deficit disorder
+314.01 | With hyperactivity
+314.1 | Hyperkinesis with developmental delay, Developmental disorder of   hyperkinesis
+314.2 | Hyperkinetic conduct disorder
+314.8 | Other specified manifestations of hyperkinetic syndrome
+314.9 | Unspecified hyperkinetic syndrome
 
 ______
 ### Covariates  
