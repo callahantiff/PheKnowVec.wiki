@@ -9,19 +9,19 @@ ______
 **Case Criteria:**  
 _CASE TYPE 1: Crohn’s and medications only_
 - Presence of >2 occurrences of relevant diagnosis codes (ICD9 code)
-- Presence of >1 medication (medication string)
+- Presence of >1 medications (medication string)
 - NOT presence of any ulcerative colitis diagnosis codes (ICD9 code)
 
 _CASE TYPE 2: Crohn’s and medications with Ulcerative Colitis Diagnosis_
 - Presence of >2 occurrences of relevant diagnosis codes (ICD9 code)
-- Presence of >1 medication (medication string)
+- Presence of >1 medications (medication string)
 - Presence of >2 ulcerative colitis diagnosis codes (ICD9 code)
 
 <br>
 
 **Control Criteria:**   
 - NOT presence of >2 occurrences of relevant codes (ICD9 code)
-- NOT presence of >1 medication (medication string)
+- NOT presence of >1 medications (medication string)
 - NOT presence of >2 ulcerative colitis diagnosis codes (ICD9 code)
 - NOT presence of ANY exclusionary diagnosis code (ICD9 code)
 - NOT presence of ANY diagnosis keywords (condition keyword)
