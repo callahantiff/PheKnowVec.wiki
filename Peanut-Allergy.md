@@ -9,8 +9,8 @@ ______
 **Case Criteria:**  
 _CASE TYPE 1_
 - Presence of ANY mention of "peanut" in any section of EMR (all domains string)
-- Presence of quantitative immunoassay testing performed (RAST) (lab string)
-_OR_
+- Presence of quantitative immunoassay testing performed (RAST) (lab string)  
+_OR_  
 - Presence of Allergen specific IgE, quantitative (CPT code)
 
 _CASE TYPE 2_
