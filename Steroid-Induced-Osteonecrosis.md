@@ -14,10 +14,10 @@ ______
 - NOT presence of Legge-Calve-Perthes (ICD9 code)
 - NOT HIV+ (Exclude if value ≠ “undetectable” or is NULL) (ICD9 code, lab codes, medication string) 
 - NOT presence of Organ Transplant (ICD9 code, CPT code, condition string)
-- NOT presence of specific keywords related to comorbidities (all domains string)
+- NOT presence of specific keywords related to comorbidities (all domains string, except medication)
 - Presence of aseptic necrosis of bone (query window from steroid initiation to termination + 1 yr) (ICD9 code)
 _OR_
-- Presence of specific keywords suggestive of osteonecrosis (all domains string)
+- Presence of specific keywords suggestive of osteonecrosis (all domains string, except medication)
 
 <br>
 
