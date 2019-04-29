@@ -1,6 +1,13 @@
 ## Code Sets
 This page will be used to document the different types of code sets which will be explored in this analysis. Currently, there are 6 different clinical code sets and 8 different ontology code sets. These code sets are shown in the first table below. Several different approaches to generate the code sets described in Table 1 were explored. These approaches are described in Table 2.
+
+### Code Set Information   
+* [Descriptions](#code-set-descriptions)
+* [Data](#code-set-data)
+* [Verification Task](#code-set-verification-task)
 ____
+
+## Code Set Descriptions
 **Table 1.** Clinical and Ontological Code Sets.
 
 Code Set | Description
@@ -41,3 +48,50 @@ Concept Synonym Exact Match + All Descendants (CSEM_Desc) | **DEF:** Exact match
 Standard Terms (2) | **DEF:** concept_codes that were retrieved from exact or wildcard matches are mapped to an RxNorm concept_id via the "Maps to" relationship in the OMOP CONCEPT_RELATIONSHIP table.<br><br>  [Query](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b/raw/standard_terms.sql)
 Standard Terms Children (3) | **DEF:** concept_codes that were retrieved from exact or wildcard matches are mapped to an RxNorm concept_id via the "Maps to" relationship in the OMOP CONCEPT_RELATIONSHIP table. The immediate children of the mapped RxNorm concept_codes are retrieved from the CONCEPT_ANCESTOR table. <br><br> [Query](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b/raw/standard_terms_child.sql)
 Standard Terms Desc (4) | **DEF:** concept_codes that were retrieved from exact or wildcard matches are mapped to an RxNorm concept_id via the "Maps to" relationship in the OMOP CONCEPT_RELATIONSHIP table. All descendants of the mapped RxNorm concept_codes are retrieved from the CONCEPT_ANCESTOR table. <br><br> [Query](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b/raw/standard_terms_desc.sql)
+____
+
+## Code Set Data
+Data for all code sets by phenotype can be found [here](https://drive.google.com/drive/folders/157bvdZkm70ppKc20vQKI4gwJwIJ8CYGc?usp=sharing).
+
+This directory contains a sub-directory for each phenotype and within it are separate spreadsheets for each of the 24 code sets described above. A code set is only generated for those phenotypes and clinical domains included in the list below that have at least 1 valid occurrence in either database.
+
+- **ADHD**
+  - [x] Drug
+- **Appendicitis**
+  -<strike>[ ] Condition </strike>:  --> no occurrences of codes in databases
+  - [ ] Drug
+  - [ ] Measurement
+  - [ ] Observation
+  - [ ] Procedure
+- **Crohn's Disease**
+  - [ ] Condition
+  - [ ] Drug
+- **Hypothyroidism**
+  - [ ] Condition
+  - [ ] Drug
+  - [ ] Measurement
+  - [ ] Observation
+  - [ ] Procedure
+- **Peanut Allergy**
+  - [ ] Condition
+  - [ ] Measurement
+  - [ ] Observation
+- **Steroid-Induced Osteonecrosis**
+  - [ ] Condition
+  - [ ] Drug
+  - [ ] Measurement
+  - [ ] Observation
+  - [ ] Procedure
+- **Systemic Lupus Erythematosus**
+  - [ ] Condition
+  - [ ] Drug
+  - [ ] Measurement
+
+____
+
+## Code Set Verification Task
+
+
+______
+
+_Return to [Menu](#code-set-information)_
