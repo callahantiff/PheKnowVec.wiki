@@ -58,11 +58,8 @@ This directory contains a sub-directory for each phenotype and within it are sep
 - **ADHD**
   - [x] Drug
 - **Appendicitis**
-  -<strike>[ ] Condition </strike>:  --> no occurrences of codes in databases
   - [ ] Drug
-  - [ ] Measurement
   - [ ] Observation
-  - [ ] Procedure
 - **Crohn's Disease**
   - [ ] Condition
   - [ ] Drug
@@ -71,7 +68,6 @@ This directory contains a sub-directory for each phenotype and within it are sep
   - [ ] Drug
   - [ ] Measurement
   - [ ] Observation
-  - [ ] Procedure
 - **Peanut Allergy**
   - [ ] Condition
   - [ ] Measurement
@@ -90,7 +86,7 @@ This directory contains a sub-directory for each phenotype and within it are sep
 ____
 
 ## Code Set Verification Task
-
+Here, we will provide additional information regarding the verification task.
 
 ______
 
