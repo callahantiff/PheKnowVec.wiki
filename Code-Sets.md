@@ -88,6 +88,9 @@ ____
 ## Code Set Verification Task
 Here, we will provide additional information regarding the verification task.
 
+- [ ] Number and type of pharmacy students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy) -- note that this document is under construction)
+- [ ] Number and type of medical students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb) -- note that this document is under construction)
+
 ______
 
 _Return to [Menu](#code-set-information)_
