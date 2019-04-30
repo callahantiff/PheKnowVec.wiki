@@ -22,14 +22,14 @@ _CASE TYPE 2: No pathology report, treatment is interventional radiology_
 - NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) (medication string)
 
 _CASE TYPE 3: Reported history of appendicitis/appendectomy, without history of incidental appendectomy_
-- Presence of history of appendicitis reported (observation string)
+- Presence of history of appendicitis reported (observation string) -- NO OCCURRENCES IN DATABASES
 - NOT presence of an incidental appendectomy (CPT code/ICD9 code)
 
 <br>
 
 **Control Criteria:**   
 _CONTROL TYPE 1: Pediatric patients_
-- NOT presence of history of appendicitis reported (observation string)
+- NOT presence of history of appendicitis reported (observation string) -- NO OCCURRENCES IN DATABASES
 - NOT presence of an appendicitis diagnosis (ICD9 code)
 - NOT presence of exclusionary codes (ICD9 code)
 
@@ -42,7 +42,7 @@ _CONTROL TYPE 2: Adult patients_
   - Ambulatory visit
   - Other
 - Other place of service
-- NOT presence of history of appendicitis reported (observation string)
+- NOT presence of history of appendicitis reported (observation string) -- NO OCCURRENCES IN DATABASES
 - NOT presence of an appendicitis diagnosis (ICD9 code)
 - NOT presence of exclusionary codes (ICD9 code)
 ______
@@ -63,4 +63,4 @@ ______
     - Ethnicity of the participant  
     - Year of birth
     - Subject age in days at date of ANY in-person visit
-- Features of Disease (CUIs) -- skipping; the requirement is on clinical notes
+- Features of Disease (CUIs) -- skipping; the requirement is only for clinical notes
