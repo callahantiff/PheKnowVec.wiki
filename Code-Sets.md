@@ -27,7 +27,7 @@ Systemic Lupus Erythematosus | <br><ul><li> Condition </li><li> Drug </li><li> M
 ______
 ### Code Set Information   
 * [Mapping Source Strings to Concept Codes](#mapping-source-strings-to-concept-codes)
-* [Verification Task](#code-set-verification-task)
+* [Verification Task](#mapping-verification-task)
 * [Descriptions](#code-set-descriptions)
 ____
 
@@ -58,9 +58,10 @@ Approach | Description
 [Standard Terms Desc (4)](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b/raw/standard_terms_desc.sql) | **DEF:** concept_codes that were retrieved from exact or wildcard matches are mapped to an RxNorm concept_id via the "Maps to" relationship in the OMOP CONCEPT_RELATIONSHIP table. All descendants of the mapped RxNorm concept_codes are retrieved from the CONCEPT_ANCESTOR table. 
 ____
 
-## Code Set Verification Task
+## Mapping Verification Task
 ____
-Here, we will provide additional information regarding the verification task.
+
+As you might expect, some of the approaches described in **Table 1** above, yield false positive positives that we'd like to not carry forward to the code set generation task. 
 
 - [ ] Number and type of pharmacy students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy) -- note that this document is under construction)
 - [ ] Number and type of medical students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb) -- note that this document is under construction)
