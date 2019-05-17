@@ -7,31 +7,35 @@ ______
 
 ### Cohort Criteria
 **Case Criteria:**  
-_CASE 1: Pathology report positive for appendicitis_ (We don’t have this data)
+_<strike>CASE 1: Pathology report positive for appendicitis</strike>_ (We don’t have this data)
 
 _CASE TYPE 2: No pathology report, treatment is systemic antibiotics_
-- Presence of an appendicitis diagnosis (ICD9 code)
-- Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) (medication string)
-- NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis (ICD9 code)
-- NOT presence of an interventional Radiology code (CPT code)
+- Presence of an appendicitis diagnosis ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A2:J5))
+- Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([medication string](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40))
+- NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A57:J88))
+- NOT presence of an interventional Radiology code ([CPT code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93))
 
 _CASE TYPE 2: No pathology report, treatment is interventional radiology_
-- Presence of an appendicitis diagnosis (ICD9 code)
-- Presence of an interventional Radiology code (CPT code)
-- NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis (ICD9 code)
-- NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) (medication string)
+- Presence of an appendicitis diagnosis ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A2:J5))
+- Presence of an interventional Radiology code ([CPT code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93))
+- NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A57:J88))
+- NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([medication string](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40))
 
 _CASE TYPE 3: Reported history of appendicitis/appendectomy, without history of incidental appendectomy_
-- Presence of history of appendicitis reported (all domains)
-- NOT presence of an incidental appendectomy (CPT code/ICD9 code)
+- Presence of history of appendicitis reported (string search of: [conditions](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A6:J8); [medications](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A9:J11);[observations](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A44:J46);[procedures](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A54:J56);[measurements](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A41:J43))
+- NOT presence of an incidental appendectomy ([CPT code/ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93))
 
 <br>
 
 **Control Criteria:**   
 _CONTROL TYPE 1: Pediatric patients_
-- NOT presence of history of appendicitis reported (all domains)
-- NOT presence of an appendicitis diagnosis (ICD9 code)
-- NOT presence of exclusionary codes (ICD9 code)
+- NOT presence of history of appendicitis reported (string search of:
+[conditions](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A115:J117); 
+[medications](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A118:J120);
+[observations](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A124:J126);
+[procedures](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A127:J129);
+[measurements](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A121:J123))
+- NOT presence of exclusionary codes ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A94:J114))
 
 _CONTROL TYPE 2: Adult patients_
 - Presence of at least 2 primary care/medical home visits between ages 20-40 years (inclusive)
@@ -42,9 +46,13 @@ _CONTROL TYPE 2: Adult patients_
   - Ambulatory visit
   - Other
 - Other place of service
-- NOT presence of history of appendicitis reported (all domains)
-- NOT presence of an appendicitis diagnosis (ICD9 code)
-- NOT presence of exclusionary codes (ICD9 code)
+- NOT presence of history of appendicitis reported (string search of:
+[conditions](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A115:J117); 
+[medications](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A118:J120);
+[observations](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A124:J126);
+[procedures](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A127:J129);
+[measurements](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A121:J123))
+- NOT presence of exclusionary codes ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A94:J114))
 ______
 
 ### Covariates  
