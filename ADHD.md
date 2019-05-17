@@ -9,36 +9,36 @@ ______
 **Case Criteria:**  
 _CASE TYPE 1_
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days (ICD9 codes)  
+- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9))  
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
     - Emergency Room - Hospital
     - Hospitals, General Acute Care Hospital
     - Skilled Nursing Facility
     - Hospice
-- Presence of >=1 prescriptions of ADHD-related medications (medication string)
-- NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
+- Presence of >=1 prescriptions of ADHD-related medications ([medication string](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140))
+- NOT presence of ANY exclusionary diagnosis codes ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640))
 
 _CASE TYPE 2_
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code >2 in-person visits, on separate calendar days (ICD9 codes)
+- Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9))
   - In-person visits (visit_admitting_source):
     - Ambulatory visit
     - Emergency Room - Hospital
     - Hospitals, General Acute Care Hospital
     - Skilled Nursing Facility
     - Hospice
-- NOT presence of ANY exclusionary diagnosis codes (ICD9 code)
+- NOT presence of ANY exclusionary diagnosis codes ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640))
 
 <br>
                                                   	
 **Control Criteria:**
 - Patient is 1460 days or older (age at earliest diagnosis of ADHD)
 - Presence of ANY visits in the last five years (of last day in record)
-- NOT presence of ANY medication addressing psychiatric, neurological or related disorders (medication string)  
+- NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([medication string](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151))  
 _and/or_
-- NOT presence of ANY codes addressing psychiatric, neurological or related disorders (ICD9 code)
-- NOT presence of ANY ADHD or hyperkinesias codes (ICD9 code)
+- NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025))
+- NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 code](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033))
 
 ______
 ### Covariates  
