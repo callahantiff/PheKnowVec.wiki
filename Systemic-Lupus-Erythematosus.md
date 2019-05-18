@@ -12,7 +12,7 @@ ______
 **Case Criteria:**  
 - Presence of at least 3 ICD-9CM codes for systemic lupus erythematosus ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=3:3))
 - Presence of positive antinuclear antibody (‡1:40) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=48:53))
-- Presence of antimalarials, systemic corticosteroids, or disease-modifying antirheumatic drugs ([medication strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=4:47))
+- Presence of antimalarials, systemic corticosteroids, or disease-modifying antirheumatic drugs ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=4:47))
 - NOT presence of diagnosis of certain codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=54:55))
 
 <br>
