@@ -60,8 +60,8 @@ ____
 
 As you might expect, some of the approaches described in **Table 1** above, yield false positive positives that we'd like to not carry forward to the code set generation task. 
 
-- [x] Description of drug string to source code mapping task ([here](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy)
-- [x] Description of condition, measurement, observation, and procedure strings to source code mapping task ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb)
+- [x] Description of drug string to source code mapping task ([here](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy))
+- [x] Description of condition, measurement, observation, and procedure strings to source code mapping task ([here](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb))
 
 ____
 ## Code Set Descriptions
