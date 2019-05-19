@@ -11,45 +11,19 @@ adderall | Exact match:<br><br> `WHEN lower(c.concept_name) LIKE "adderall" THEN
 
 To choose the best approach when mapping input source strings, we must understand what all of the different approaches are and how/why they differ. This page will document our results when exploring these different representations. The different methods for mapping strings to codes are shown in [Table 1](#code-set-descriptions). The phenotypes that contain input strings, organized by clinical domain, are shown below.
 
+**Code Set Queries**  
+The queries used to generate the code sets described below can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b).
+
 **Code Set Data**  
 Data for all code sets by phenotype can be found [here](https://drive.google.com/drive/folders/157bvdZkm70ppKc20vQKI4gwJwIJ8CYGc?usp=sharing). This directory contains a sub-directory for each phenotype and within it are separate spreadsheets for each of the 24 code sets described above. A code set is only generated for those phenotypes and clinical domains included in the table below that have at least 1 valid occurrence in either database.
 
 * **ADHD** ([Dashboard](https://docs.google.com/spreadsheets/d/1yF-sXVIY5Bzsq9fIR765e4xPcQmmsWn7nXrDZu46uMg/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1jD7hnGGYDuCnh1Fu7dN29xizgwlQIX3z))
-   * [x] Drug
-
  * **Appendicitis** ([Dashboard](https://docs.google.com/spreadsheets/d/107L3S9WCmhAyHBTf0757ZYvjOoLckIf0yCj4WblEVk8/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1Em3Zf7HeHGs8hkclmf3xTtwKcITDfB-w))
-   * [x] Condition
-   * [x] Drug
-   * [x] Observation (no standard codes) 
-
  * **Crohn's Disease** ([Dashboard](https://docs.google.com/spreadsheets/d/1iA7GrCp4mKEqaLkZpS8JovYDn0djhBjPr4Ri1RRyDhY/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1BEcRczWN2EqlojfSVkSs5LHUPVxo0C08))
-   * [ ] Condition (cswm and csem -- GBQ timing out; working on solution)
-   * [x] Drug
-
  * **Hypothyroidism** ([Dashboard](https://docs.google.com/spreadsheets/d/1TVDeDvh1lsDm_ZB_EMa_XUMOQE5oNtOM_NgKA1W6kW0/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1Nrc-36MwJ_vZj1JiRBiPGrhPvhc6kDKm))
-   * [X] Condition
-   * [x] Drug
-   * [x] Measurement
-   * [x] Observation (no standard codes) 
-   * [x] Procedure
-
  * **Peanut Allergy** ([Dashboard](https://docs.google.com/spreadsheets/d/1KkCWi_KEjvKKvtnJixjgDlTQkv8vm-ljzPG-9oy9cJc/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1v71bgKnKNVZOeJ1x8jIhwq-jtP_4RXrn))
-   * [ ] Condition
-   * [ ] Measurement
-   * [ ] Observation
-   * [ ] Procedure
-
  * **Steroid-Induced Osteonecrosis** ([Dashboard](https://docs.google.com/spreadsheets/d/1ULgyePGZD1AVcef89XYPvdhjs21QqT3nR4c9jX_egwg/edit#gid=0); [Code Sets](https://drive.google.com/open?id=17nJx18n_JIc-zP0VD1CuVxyyhiMv4cXZ))
-   * [ ] Condition
-   * [ ] Drug
-   * [ ] Measurement
-   * [ ] Observation
-   * [ ] Procedure
-
  * **Systemic Lupus Erythematosus** ([Dashboard](https://docs.google.com/spreadsheets/d/19CogiNlkHPjUcD6M-oUiw0kmEdO3hLlLzSeV2O2GWZ4/edit#gid=0); [Code Sets](https://drive.google.com/open?id=1GCbK5tMxFMX7XesMHmdHi1zvyi50AaWe))
-    * [ ] Condition
-    * [ ] Drug
-    * [ ] Measurement
 
 ______
 ### Code Set Information   
@@ -86,8 +60,8 @@ ____
 
 As you might expect, some of the approaches described in **Table 1** above, yield false positive positives that we'd like to not carry forward to the code set generation task. 
 
-- [ ] Number and type of pharmacy students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy) -- note that this document is under construction)
-- [ ] Number and type of medical students ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb) -- note that this document is under construction)
+- [x] Description of drug string to source code mapping task ([here](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Medications--AcIn9GXxgH0lhU4jh21C54E_AQ-9mN6J3C89LRrZxt1RVeGy)
+- [x] Description of condition, measurement, observation, and procedure strings to source code mapping task ([plan draft](https://paper.dropbox.com/doc/PheKnowVec-Code-Set-Verification-Conditions-Observations-Measurements-and-Procedures--AcJJjTf65JJDj87j1KUFKpzMAQ-9PCoXwAU8LsY7xvgebofb)
 
 ____
 ## Code Set Descriptions
