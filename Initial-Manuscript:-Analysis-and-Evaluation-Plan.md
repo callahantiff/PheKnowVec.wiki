@@ -1,7 +1,8 @@
 ## PheKnowVec: A Novel Approach to Computational Phenotyping
 
 ### Manuscript Milestones
-- [Project Milestone](https://github.com/callahantiff/PheKnowVec/milestone/1)
+- [Project Completion Milestone](https://github.com/callahantiff/PheKnowVec/milestone/1)
+- [String to Source Code Mapping Verification Milestone](https://github.com/callahantiff/PheKnowVec/milestone/2)
 
 ### Proposed Journal:  
 - [JAMIA](https://academic.oup.com/jamia)  
