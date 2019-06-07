@@ -87,31 +87,169 @@ Systemic Lupus Erythematosus | TRUE | TRUE | TRUE | FALSE | FALSE | ICD9-CM | St
 <br><br> 
 
 ### Code Sets
-Code sets will be created for condition, medication, laboratory, and procedure concepts using a similar approach as [Hripcsak et al., 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289550/). Queries to generate code sets can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b).
+Code sets will be created for condition, medication, laboratory, and procedure concepts using a similar approach as [Hripcsak et al., 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289550/). Queries to generate code sets can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b). There are several important definitions to keep in mind when interpreting the table below: 
+- <u>Knowledge Engineered (KE)</u>: The set of vocabulary codes were vetted by a domain expert 
+- <u>Self</u>: The vocabulary code without any child or descendant codes
+- <u>Children</u>: The vocabulary code with its immediate children only
+- <u>Descendants</u>: The vocabulary code with all of its descendants
+
+For example, the code for "Anomaly of chromosome pair 21" has the following 9 children and 18 descendants:
+
+Codes | Child | Descendant
+-- | :--: | :--:
+Partial trisomy of chromosome 21 | X | X
+Anomaly of chromosome pair 21 |   | X
+Fetus with complete trisomy 21 syndrome |   | X
+Transient abnormal myelopoiesis co-occurrent with Down syndrome |   | X
+Trisomy 21- meiotic nondisjunction |   | X
+Partial trisomy 21 in Down's syndrome | X | X
+Ring chromosome 21 syndrome | X | X
+Deletion of part of chromosome 21 | X | X
+Myeloid leukaemia co-occurrent with Down syndrome |   | X
+21q partial trisomy syndrome | X | X
+Complete monosomy 21 syndrome | X | X
+Translocation Down syndrome | X | X
+Periodontitis co-occurrent with Down syndrome |   | X
+Dementia co-occurrent and due to Down syndrome |   | X
+Trisomy 21- mitotic nondisjunction mosaicism | X | X
+21q partial monosomy syndrome |   | X
+Complete trisomy 21 syndrome | X | X
+21q partial distal trisomy syndrome |   | X
 
 <br> 
 
 **TABLE 2.** Code sets used in PheKnowVec experiments.  
  
-Code Set | Description
-:--: | --
-Original | These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. <br><br><ul><li>Codes (e.g. ICD9CM 314.00; CPT 76003)</li><li>Strings (e.g. "levaquin", "dermatitis")</li></ul>When a string is provided, each single-word string and all reasonable permutations of multi-word strings are wildcard pattern matched using OHDSI vocabulary mappings against all OMOP vocabularies.
-Original - KE | These code sets were created from manual domain expert review of all of the codes in the <b>Original code sets</b>.
-OMOP ST: No Descendants | These code sets were created from the <b>Original code sets</b> by using the OHDSI mappings to map source codes to standard OMOP vocabularies within each clinical domain.
-OMOP ST - KE: No Descendants | These code sets were created from the <b>Original - KE code sets</b> by using the OHDSI mappings to map source codes to standard OMOP vocabularies within each clinical domain.
-OMOP ST: All Descendants | These code sets are like the <b>ST: No Descendants code sets</b>, but also include all descendants of the mapped codes.
-OMOP ST - KE: All Descendants | These code sets are like the <b>ST - KE: No Descendants code sets</b>, but also include all descendants of the mapped codes. 
- ||
-OBO-EM: No Descendants | These code sets were created from all ontology terms with an exact match between a database cross-reference ([DbXRef](https://owlcollab.github.io/oboformat/doc/GO.format.obo-1_4.html#S.2.2.3)) and clinical code or between a clinical code's label and synonym and an ontology term's label, definition, or synonym to codes in the <b>OMOP SV: No Descendants code sets</b>.
-OBO-EM - KE: No Descendants | These code sets were created from all ontology terms with an exact match between a [DbXRef](https://owlcollab.github.io/oboformat/doc/GO.format.obo-1_4.html#S.2.2.3) and clinical code or between a clinical code's label and synonym and an ontology term's label, definition, or synonym to codes in the <b>OMOP SV - KE: No Descendants code sets</b>.
-OBO-EM: All Descendants | These code sets were created from all ontology terms with an exact match between a [DbXRef](https://owlcollab.github.io/oboformat/doc/GO.format.obo-1_4.html#S.2.2.3) and clinical code or between a clinical code's label and synonym and an ontology terms's label, definition, or synonym to codes in the <b>OMOP SV: All Descendants code sets</b>.
-OBO-EM - KE: All Descendants | These code sets were created from all ontology terms with an exact match between a [DbXRef](https://owlcollab.github.io/oboformat/doc/GO.format.obo-1_4.html#S.2.2.3) and clinical code or between a clinical term's label and synonym and an ontology term's label, definition, or synonym to codes in the <b>OMOP SV - KE: All Descendants code sets</b>.
-OBO-EM+MM: No Descendants | These code sets are like <b>OBO-EM: No Descendants code sets</b>, but also include all manually generated mappings between ontology terms and clinical codes.
-OBO-EM+MM - KE: No Descendants | These code sets are like <b>OBO-EM - KE: No Descendants code sets</b>, but also include all manually generated mappings between ontology terms and clinical codes.
-OBO-EM+MM: All Descendants | These code sets are like <b>OBO-EM: All Descendants code sets</b>, but also include all manually generated mappings between ontology terms and clinical codes.
-OBO-EM+MM - KE: All Descendants | These code sets are like <b>OBO-EM - KE: All Descendants code sets</b>, but also include all manually generated mappings between ontology terms and clinical codes.
-
-_**Acronyms**: **ST** (standard terminology); **KE** (knowledge engineered); **OBO** (open biomedical ontology); **EM** (exact match); **MM** (manually mapped; includes clinical codes mapped to a single ontology term and manually constructed mappings (i.e. a manual mapping created between one ST clinical code and two or more ontology terms using a _intersection_of()_, _union_of()_, or _disjoint_from()_ constructors)_.  
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+<table>
+  <tr>
+    <th>Code Set</th>
+    <th>Match Type</th>
+    <th>Knowledge</th>
+    <th>Count</th>
+    <th>Description</th>
+    <th>Self</th>
+    <th>Child</th>
+    <th>Descendants</th>
+  </tr>
+  <tr>
+    <td align="center" rowspan="6">Source Vocabularies</td>
+    <td align="center" rowspan="3">Exact</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table.</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+  <tr>
+    <td align="center">Synonyms</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+   <tr>
+    <td align="center" rowspan="3">Fuzzy</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left". rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is wildcard matched to concepts in the OMOP concept table.</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+  <tr>
+    <td align="center">Synonyms</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>  
+  <tr>
+    <td align="center" rowspan="6">Standard Terminologies</td>
+    <td align="center" rowspan="3">Exact</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table.</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+  <tr>
+    <td align="center">Synonyms</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+   <tr>
+    <td align="left" rowspan="3">Fuzzy</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is wildcard matched to concepts in the OMOP concept table.</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+  <tr>
+    <td align="center">Synonyms</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center", rowspan="2">Open Biomedical Ontologies</td>
+    <td align="center", rowspan="2">Exact</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left" rowspan="2">These code sets are comprised of all source vocabulary codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table. a manual mapping created between one ST clinical code and two or more ontology terms using a _intersection_of()_, _union_of()_, or _disjoint_from()_ constructors)_</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>  
+</table>
+</body>
+</html>
 
 <br><br> 
 
