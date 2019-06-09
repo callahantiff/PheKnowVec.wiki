@@ -188,7 +188,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="center" rowspan="3">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table.</td>
+    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - exact</b> code set to codes in specific standard terminologies.<br>The following standard terminologies will be used:<ul><li>SNOMED CT (conditions)</li><li>RxNorm (drugs)</li><li>LOINC (measurements)</li><li>CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED (procedures).</li></ul></td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -211,7 +211,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="left" rowspan="3">Fuzzy</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is wildcard matched to concepts in the OMOP concept table.</td>
+    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - fuzzy</b> code set to codes in specific standard terminologies.<br>The following standard terminologies will be used:<ul><li>SNOMED CT (conditions)</li><li>RxNorm (drugs)</li><li>LOINC (measurements)</li><li>CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED (procedures).</li></ul></td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -231,11 +231,27 @@ Complete trisomy 21 syndrome | X | X
     <td align="center">X</td>
   </tr>
     <tr>
-    <td align="center", rowspan="2">Open Biomedical Ontologies</td>
+    <td align="center", rowspan="4">Open Biomedical Ontologies</td>
     <td align="center", rowspan="2">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left" rowspan="2">These code sets are comprised of all source vocabulary codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table. a manual mapping created between one ST clinical code and two or more ontology terms using a _intersection_of()_, _union_of()_, or _disjoint_from()_ constructors)_</td>
+    <td align="left" rowspan="2">These code sets are comprised by automatically mapping (i.e., using exact string matches and database cross-references) standard terminology codes to codes in an OBO.<br>The following OBOs will be used:<ul><li>Human Phenotype Ontology and Human Disease Ontology (conditions)</li><li>ChEBI, NCITaxon, Vaccine Ontology, and Protein Ontology (drugs)</li><li>Human Phenotype Ontology (measurements)</li><li>NCI Thesaurus (procedures).</li></ul></td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>
+    <tr>
+    <td align="center">Domain Expert</td>
+    <td align="center">3</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+    <td align="center">X</td>
+  </tr>  
+    <tr>
+    <td align="center", rowspan="2">Manual</td>
+    <td align="center">None</td>
+    <td align="center">3</td>
+    <td align="left" rowspan="2">These code sets are comprised by manually mapping (i.e., using a <i>_intersection_of()_</i>, <i>_union_of()_</i>, or <i>_disjoint_from()_</i> constructors) standard terminology codes to codes in an OBO.<br>The following OBOs will be used:<ul><li>Human Phenotype Ontology and Human Disease Ontology (conditions)</li><li>ChEBI, NCITaxon, Vaccine Ontology, and Protein Ontology (drugs)</li><li>Human Phenotype Ontology (measurements)</li><li>NCI Thesaurus (procedures).</li></ul></td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -260,7 +276,7 @@ To generate the clinical and ontology code sets described in [Table 2](https://g
 
 <br>  
 
-**Clinical Code Sets:**  
+**Clinical Code Sets**  
 As described above, most phenotype definitions include lists of codes that can be used to identify relevant patients. In the absence of a specific code, a string or descriptive phrase is usually provided (i.e. "adderall", "history of appendicitis"). In these situations, the input or source string must then be automatically or manually mapped to a ST code (e.g.  SNOMED CT, RxNorm, LOINC). While this may seem like a trivial task, the amount of potential matches between a source string and an existing concept in a clinical terminology or vocabulary can be immense. For example, the table below provides two different ways that one could map the source strings "adderall" and “appendicitis” to a SV code.
 
 | Source String | Results | Mapped Result Examples                                                                                                                                                                                                                                                                                                                                               |
@@ -269,25 +285,6 @@ As described above, most phenotype definitions include lists of codes that can b
 | appendicitis  | 154     | - `CIEL: 121518` - Appendicitis<br>- `CIEL: 145490` - Chronic Appendicitis<br>- `SNOMED: 74400008` - Appendicitis<br>- `SNOMED: 286967008` - Acute perforated appendicitis<br>- `MeDRA: 10003011` - Appendicitis<br>- `MedDRA: 10066023` - Necrotising appendicitis                                                                                                  |
 
 As you can see from the table above, there are many different ways that a source string can be mapped to a SV code. The potential downstream impact of these different mappings on clinical diagnostics is not fully understood. To choose the best approach, we must first understand what all of the different options are and how/why they differ. This is the goal of the current verification task. For more information on how we have mapped and verified phenotype source strings to SV codes, please see the [Code Sets](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets) tab of the Wiki.  
-
-When a code is provided by the phenotype authors, the OMOP [CONCEPT](http://www.ohdsi.org/web/wiki/doku.php?id=documentation:cdm:concept) table will be used to map the code to an ST code:  
-- <u>Diagnoses/Problem Lists</u>:
-  - If an SV code is provided, it will be mapped to SNOMED CT concepts
-  - If no SV code is provided, the provided string will be mapped to an SV code using the methods described [here](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets)
-
-- <u>Medications</u>:
-  - If an SV code is provided, it will be mapped to RxNORM concepts
-  - If no SV code is provided, the provided string will be mapped to an SV code using the methods described [here](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets)
-
-- <u>Laboratory Tests</u>:
-  - If an SV code is provided, it will be mapped to LOINC
-  - If no SV code is provided, the provided string will be mapped to an SV code using the methods described [here](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets)
-
-- <u>Procedures</u>:
-  - If an SV code is provided, it will be mapped to CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED
-  - If no SV code is provided, the provided string will be mapped to an SV code using the methods described [here](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets)
-
-<br>  
 
 **Ontology Code Sets**  
 The following mappings between ST clinical code sets and OBO ontology code sets (see the [BioLater project](https://github.com/callahantiff/BioLater) for more information) were developed, by clinical domain:
