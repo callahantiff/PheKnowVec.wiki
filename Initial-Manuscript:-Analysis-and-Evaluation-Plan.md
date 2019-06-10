@@ -312,11 +312,12 @@ The generalizability and translatability experiments will be performed using the
 <br>  
 
 #### Generalizability  
-For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts using different the clinical code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets). For all comparisons, the SV clinical code set will be used as the _gold standard_.  
+For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts using different the clinical code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets). For all comparisons, the `Source Vocabulary - Exact None` code set will be used as the _gold standard_.  
 
 For each phenotype, the comparisons listed in **Table 3** (shown below) will be performed and evaluated using:
-1. <u>False Negative and False Positive Error Rate</u>: the number of incorrectly included (false positive or FP) or missed (false negative or FN) patients using each ST clinical code set versus the SV clinical code set (i.e. gold standard patient cohort) for cases and controls.  
-2. <u>Cohort Verification</u>: randomly select a small subset of FP and FN patients assigned to one or two phenotypes for review by a clinician.
+1. <u>False Negative and False Positive Error Rate</u>: the number of incorrectly included (false positive or FP) or missed (false negative or FN) patients using each standard terminology clinical code set versus the source vocabulary clinical code set (i.e. gold standard patient cohort) for cases and controls.
+2. <u>Matthews Correlation Coefficient (MCC):</u> The MCC ranges from -1 to +1 where -1 indicates the observed and expected binary classifications disagree, 0 indicates the agreement is no better than random chance and +1 indicates the observed and predicted binary classifications completely agree. This measure takes advantage of all four cells of the confusion matrix, which makes it well-suited for unbalanced classes.
+3. <u>Cohort Verification</u>: randomly select a small subset of FP and FN patients assigned to one or two phenotypes for review by a clinician.
 
 <br> 
 
@@ -328,31 +329,26 @@ For each phenotype, the comparisons listed in **Table 3** (shown below) will be 
 
 Phenotype Cohort Assignment | Cases | Controls | Code Sets | Clinical Data Types
 :--:| :--: | :--: | :--: | :--:
-Phenotype Codes       | X | X | SV          | Only Condition
-Phenotype Definitions | X | X | SV          | All Clinical Domains
-Phenotype Codes       | X | X | SV          | Only Condition
-Phenotype Definitions | X | X | SV          | All Clinical Domains
+Phenotype Codes       | X | X | Source Vocabularies        | Only Condition
+Phenotype Codes       | X | X | Source Vocabularies        | All Clinical Domains
+Phenotype Definitions | X | X | Source Vocabularies        | Only Condition
+Phenotype Definitions | X | X | Source Vocabularies        | All Clinical Domains
  | | | | 
-Phenotype Codes       | X | X | ST          | Only Condition
-Phenotype Definitions | X | X | ST          | All Clinical Domains
-Phenotype Codes       | X | X | ST          | Only Condition
-Phenotype Definitions | X | X | ST          | All Clinical Domains
- | | | |
-Phenotype Codes       | X | X | ST Children | Only Condition
-Phenotype Definitions | X | X | ST Children | All Clinical Domains
-Phenotype Codes       | X | X | ST Children | Only Condition
-Phenotype Definitions | X | X | ST Children | All Clinical Domains
+Phenotype Codes       | X | X | Standard Terminologies     | Only Condition
+Phenotype Codes       | X | X | Standard Terminologies     | All Clinical Domains
+Phenotype Definitions | X | X | Standard Terminologies     | Only Condition
+Phenotype Definitions | X | X | Standard Terminologies     | All Clinical Domains
  
 <br> 
 
 #### Translatability  
-For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts when ST clinical code sets are mapped to ontology code sets (Figure). For all comparisons, the ST clinical code set will be used as the _gold standard_.  
+For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts when ST clinical code sets are mapped to ontology code sets (Figure). For all comparisons, the `Source Vocabulary - Exact None` code set will be used as the _gold standard_.  
 
-For each phenotype, the comparisons listed in Table 4 (shown below) will be performed and evaluated using:
-1. <u>False Negative and False Positive Error Rate</u>: the number of incorrectly included (false positive or FP) or missed (false negative or FN) patients using each ST clinical code set versus the SV clinical code set (i.e. gold standard patient cohort) for cases and controls.  
-2. <u>Cohort Verification</u>: randomly select a small subset of FP and FN patients assigned to one or two phenotypes for review by a clinician.
-
-To illustrate the translational ability of this approach, we will take 1 or 2 of the phenotypes and extend their ontology code sets to include additional open data sources that are already manually annotated to the ontologies (e.g. DOID and HPO contain hand-annotated gene list mappings).
+For each phenotype, the comparisons listed in **Table 4** (shown below) will be performed and evaluated using:
+1. <u>False Negative and False Positive Error Rate</u>: the number of incorrectly included (false positive or FP) or missed (false negative or FN) patients using each standard terminology clinical code set versus the source vocabulary clinical code set (i.e. gold standard patient cohort) for cases and controls.
+2. <u>Matthews Correlation Coefficient (MCC):</u> The MCC ranges from -1 to +1 where -1 indicates the observed and expected binary classifications disagree, 0 indicates the agreement is no better than random chance and +1 indicates the observed and predicted binary classifications completely agree. This measure takes advantage of all four cells of the confusion matrix, which makes it well-suited for unbalanced classes.
+3. <u>Cohort Verification</u>: randomly select a small subset of FP and FN patients assigned to one or two phenotypes for review by a clinician.
+4. To illustrate the translatability of this approach, we will take 1 or 2 of the phenotypes and extend their ontology code sets to include additional open data sources that are already manually annotated to the ontologies (e.g. DOID and HPO contain hand-annotated gene list mappings).
     - We will perform basic clustering within each phenotype to derive sub-groups. Identify the most important codes within each cluster and get a domain expert to help with interpreting the results. 
 
 <br> 
@@ -365,30 +361,18 @@ To illustrate the translational ability of this approach, we will take 1 or 2 of
 
 Phenotype Cohort Assignment | Cases | Controls | Code Sets | Clinical Data Types
 :--:| :--: | :--: | :--: | :--:
-Phenotype Codes       | X | X | ST                 | All Clinical Domains
-Phenotype Definitions | X | X | ST                 | All Clinical Domains
+Phenotype Codes       | X | X | Standard Terminologies     | All Clinical Domains
+Phenotype Definitions | X | X | Standard Terminologies     | All Clinical Domains
  | | | |
-Phenotype Codes       | X | X | ST Children        | All Clinical Domains
-Phenotype Definitions | X | X | ST Children        | All Clinical Domains
- | | | | 
-Phenotype Codes       | X | X | OBO-EM             | All Clinical Domains
-Phenotype Definitions | X | X | OBO-EM             | All Clinical Domains
- | | | |
-Phenotype Codes       | X | X | OBO-EM Children    | All Clinical Domains
-Phenotype Definitions | X | X | OBO-EM Children    | All Clinical Domains
- | | | | 
-Phenotype Codes       | X | X | OBO-EM+MM          | All Clinical Domains
-Phenotype Definitions | X | X | OBO-EM+MM          | All Clinical Domains
- | | | |
-Phenotype Codes       | X | X | OBO-EM+MM Children | All Clinical Domains
-Phenotype Definitions | X | X | OBO-EM+MM Children | All Clinical Domains
+Phenotype Codes       | X | X | Open Biomedical Ontologies | All Clinical Domains
+Phenotype Definitions | X | X | Open Biomedical Ontologies | All Clinical Domains
  
 <br> 
 
 #### Scalability  
-For each phenotype, we will create patient-level embeddings for each of the cohorts that were derived using the clinical and ontology code sets from the translatability experiments (Figure). Two types of patient-level embeddings will be built. The first type of embedding will include only the clinical codes explicitly outlined by the phenotype definition. The second type of embedding will be built using all available data. For all comparisons, the clinical and ontology code sets (without descendants) from the translatability experiments will be used as _gold standards_.  
+For each phenotype, we will create patient-level embeddings for each of the cohorts that were derived using the clinical and ontology code sets from the translatability experiments (Figure). Two types of patient-level embeddings will be built. The first type of embedding will include only the clinical codes explicitly outlined by the phenotype definition. The second type of embedding will be built using all available data. For all comparisons, the best performing clinical and ontology code sets (without descendants) from the translatability experiments will be used as _gold standards_.  
 
-For each pediatric phenotype, the comparisons listed in Table 5 (shown below) will be performed and evaluated using the approaches described below:
+For each pediatric phenotype, the comparisons listed in **Table 5** (shown below) will be performed and evaluated using the approaches described below:
 1. <u>Leave-One-Patient-Out (LOPO) Cross Validation with Logistic Regression and Youden Index Thresholding</u>: within each phenotype, the cosine similarity between each patient and all other patient’s vectors will be calculated. The Youden Index is then used to convert the continuous cosine similarity score for each pairwise patient comparison into a cut-off that can be used for binary classification. This task will be performed for cases and controls, within each phenotype, as well as pooled so that we can determine how well the definition vectors identify the correct patients within each case and control group, across all phenotypes.
     - Performance metrics for each case and control group by phenotype: accuracy, precision, recall, ROC curves and counts of TP for most similar 1, 5, 10, 25, 50, 75, and 100 patients.
 2. <u>Aggregated Case and Control Phenotype Definition Vectors</u>: We will apply the same approach described above, but will compare all patients within each case and control group for each phenotype to the aggregated case and control phenotype definition vectors. The best performing code set phenotype definition vectors (1 clinical and 1 ontology code set) will be applied to the OMOP MIMIC data.
@@ -404,23 +388,11 @@ For each pediatric phenotype, the comparisons listed in Table 5 (shown below) wi
 
 Phenotype Cohort Assignment | Cases | Controls | Code Sets | Clinical Data Types | Embedded Data
 :--:| :--: | :--: | :--: | :--:| :--:
-Phenotype Definitions | X | X | ST                 | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | ST                 | All Clinical Domains | All available data
+Phenotype Definitions | X | X | Standard Terminologies    | All Clinical Domains | Only phenotype code data
+Phenotype Definitions | X | X | Standard Terminologies    | All Clinical Domains | All available data
  | | | | 
-Phenotype Definitions | X | X | ST Children        | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | ST Children        | All Clinical Domains | All available data
- | | | |
-Phenotype Definitions | X | X | OBO-EM             | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | OBO-EM             | All Clinical Domains | All available data
- | | | |
-Phenotype Definitions | X | X | OBO-EM Children    | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | OBO-EM Children    | All Clinical Domains | All available data
- | | | | 
-Phenotype Definitions | X | X | OBO-EM+MM          | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | OBO-EM+MM          | All Clinical Domains | All available data
- | | | |
-Phenotype Definitions | X | X | OBO-EM+MM Children | All Clinical Domains | Only phenotype codes
-Phenotype Definitions | X | X | OBO-EM+MM Children | All Clinical Domains | All available data
+Phenotype Definitions | X | X | Open Biomedical Ontologies | All Clinical Domains | Only phenotype code data
+Phenotype Definitions | X | X | Open Biomedical Ontologies | All Clinical Domains | All available data
  
 <br>
 
