@@ -45,10 +45,13 @@ PheKnowVec is a novel method for deriving, implementing, and validating CPs that
 
 ### Approach  
 We define the following terms, which will be used throughout this section:
-- **Phenotype Definition Rules:** the logic that underlies the definitions of a clinical phenotype (e.g., must have two occurrences of abnormally elevated eosinophil counts within 1 month).  
-- **Phenotype Code Sets:** the clinical concepts (i.e., diagnoses, medications, and laboratory tests, and procedure codes) that are used in the definition rules of each phenotype. There are two types of code sets (see the [Code Sets](#code-sets) section for more information):
-  - **Clinical code set:** derived by mapping the source vocabulary (SV) codes defined in an eMERGE phenotype to codes in a OMOP common data model standardized terminology (ST).  
-  - **Ontology code set:** derived by mapping codes from the OMOP standardized terminologies to codes in a Open Biomedical Ontology (OBO).
+
+- <u>**Phenotype Definitions**</u>: A word document or a PDF that describes the clinical logic utilized to identify patients that have or do not have a specific disease. An example of what this logic looks like is shown in Figure below, which illustrates the [PheKB Austism](https://www.google.com/url?sa=i&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwjGi__uopziAhV5wcQHHRYaBGsQjhx6BAgBEAM&url=https%3A%2F%2Fphekb.org%2Fphenotype%2Fautism&psig=AOvVaw1HXBS7OPNye_pxahUOqFzK&ust=1557966292386831) phenotype definition.     
+- <u>**Clinical Code Sets**</u>: Clinical codes (i.e. ICD9, SNOMED, RxNorm), which are compiled by the authors of the phenotype. These code sets are the product or output of following the logic described in the phenotype definition.
+
+![Figure 1. Example phenotype definition. The figure above provides an image which describes the steps that one would take in order to identify patients with Autism (PheKB Autism).](https://phekb.org/sites/phenotype/files/autism_algorithm_rule_v07_mention.jpg)
+
+- **Ontology code set:** derived by mapping codes from the OMOP standardized terminologies to codes in a Open Biomedical Ontology (OBO).
 
 <br>
 
@@ -86,14 +89,37 @@ Systemic Lupus Erythematosus | TRUE | TRUE | TRUE | FALSE | FALSE | ICD9-CM | St
 
 <br><br> 
 
-### Code Sets
-Code sets will be created for condition, medication, laboratory, and procedure concepts using a similar approach as [Hripcsak et al., 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289550/). Queries to generate code sets can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b). There are several important definitions to keep in mind when interpreting the table below: 
+### Code Sets 
+**Clinical Code Sets:** When a clinical terminology or vocabulary code is provided, they will be mapped to the following standard terminologies:  
+- <u>Diagnoses and Problem Lists</u>: SNOMED CT   
+- <u>Drugs</u>: RxNorm  
+- <u>Measurements</u>: LOINC  
+- <u>Procedures</u>: CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED CT  
+
+In the absence of being provided a code from a clinical terminology or vocabulary, the phenotype author will provide a string or descriptive phrase (i.e. "adderall", "history of appendicitis"). In these situations, the input or source string must then be mapped to a code in a clinical terminology or vocabulary (e.g.  SNOMED CT, RxNorm, LOINC). While this may seem like a trivial task, the amount of potential matches between a source string and an existing concept in a clinical terminology or vocabulary can be immense. For example, the table below provides two different ways that one could map the source strings "adderall" and “appendicitis” to a clinical code.
+
+| Source String | Results | Mapped Result Examples                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| adderall      | 356     | - `SPL: 2ea20fcc-3a59-4b9b-9b90-9da0d2bf219d` - Adderall<br>- `RxNorm: 84815` - Adderall<br>- `SNOMED: 15846811000001101` - Adderall XR 30mg capsules (Imported (United States))<br>- `NDC: 54868367402` - Amphetamine aspartate 2.5 MG / Amphetamine Sulfate 2.5 MG / Dextroamphetamine saccharate 2.5 MG / Dextroamphetamine Sulfate 2.5 MG Oral Tablet [Adderall] |
+| appendicitis  | 154     | - `CIEL: 121518` - Appendicitis<br>- `CIEL: 145490` - Chronic Appendicitis<br>- `SNOMED: 74400008` - Appendicitis<br>- `SNOMED: 286967008` - Acute perforated appendicitis<br>- `MeDRA: 10003011` - Appendicitis<br>- `MedDRA: 10066023` - Necrotising appendicitis                                                                                                  |
+
+As you can see from the table above, there are many different ways that a source string can be mapped to a SV code. The potential downstream impact of these different mappings on clinical diagnostics is not fully understood. To choose the best approach, we must first understand what all of the different options are and how/why they differ. This is the goal of the current verification task. For more information on how we have mapped and verified phenotype source strings to SV codes, please see the [Code Sets](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets) tab of the Wiki.
+
+**Ontology Code Sets**: The following mappings between ST clinical code sets and OBO ontology code sets (see the [BioLater project](https://github.com/callahantiff/BioLater) for more information) were developed, by clinical domain:
+
+- <u>Diagnoses and Problem Lists</u>: Over 29,000 unique ST clinical codes (SNOMED CT) were mapped to codes in the [Human Phenotype Ontology](https://hpo.jax.org/) and the [Human Disease Ontology](http://disease-ontology.org/). We verified 1,000 manually mapped or constructed mappings with a clinician who had over 5 years of professional medical coding experience.  
+- <u>Drugs</u>: Over 8,000 unique ST clinical codes (RxNORM) were mapped to codes in the [Chemical Entities of Biological Interest Ontology](https://www.ebi.ac.uk/chebi/), the [Vaccine Ontology](http://www.violinet.org/vaccineontology/), the [Protein Ontology](https://pir.georgetown.edu/pro/), and the [NCBITaxon](http://www.obofoundry.org/ontology/ncbitaxon.html). We verified 25% of the ingredients that were manually mapped or constructed with a professional pharmacist.
+- <u>Measurements</u>: Over 2,500 unique ST clinical codes (LOINC) were manually mapped to codes in the [Human Phenotype Ontology](https://hpo.jax.org/). We verified 1,500 of the mappings with a professional ontologist in addition, a subset of 270 mappings were manually verified by three clinicians.
+- <u>Procedures</u>: Over 14,000 ST clinical codes (CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED) were mapped to codes in the [National Cancer Institute Thesaurus](https://ncit.nci.nih.gov/).
+
+**Generating Code Sets**  
+Code sets were created for condition, medication, laboratory, and procedure concepts using a similar approach as [Hripcsak et al., 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289550/). Queries to generate code sets can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b). There are several important definitions to keep in mind when interpreting the table below: 
 - <u>Knowledge Engineered (KE)</u>: The set of vocabulary codes were vetted by a domain expert 
-- <u>Self</u>: The vocabulary code without any child or descendant codes
+- <u>No Descendants</u>: The vocabulary code without any child or descendant codes
 - <u>Children</u>: The vocabulary code with its immediate children only
 - <u>Descendants</u>: The vocabulary code with all of its descendants
 
-For example, the code for "Anomaly of chromosome pair 21" has the following 9 children and 18 descendants:
+For example, the code for "Down Syndrome" has the following 9 children and 18 descendants:
 
 Codes | Child | Descendant
 -- | :--: | :--:
@@ -118,6 +144,8 @@ Complete trisomy 21 syndrome | X | X
 
 <br> 
 
+Given the definitions above, the following code sets will be constructed and compared:
+
 **TABLE 2.** Code sets used in PheKnowVec experiments.  
  
 <!DOCTYPE html>
@@ -132,7 +160,7 @@ Complete trisomy 21 syndrome | X | X
     <th>Knowledge</th>
     <th>Count</th>
     <th>Description</th>
-    <th>Self</th>
+    <th>No Descendants</th>
     <th>Child</th>
     <th>Descendants</th>
   </tr>
@@ -188,7 +216,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="center" rowspan="3">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - exact</b> code set to codes in specific standard terminologies.<br>The following standard terminologies will be used:<ul><li>SNOMED CT (conditions)</li><li>RxNorm (drugs)</li><li>LOINC (measurements)</li><li>CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED (procedures).</li></ul></td>
+    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - exact</b> code set to codes in specific standard terminologies.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -211,7 +239,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="left" rowspan="3">Fuzzy</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - fuzzy</b> code set to codes in specific standard terminologies.<br>The following standard terminologies will be used:<ul><li>SNOMED CT (conditions)</li><li>RxNorm (drugs)</li><li>LOINC (measurements)</li><li>CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED (procedures).</li></ul></td>
+    <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - fuzzy</b> code set to codes in specific standard terminologies.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -235,7 +263,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="center", rowspan="2">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left" rowspan="2">These code sets are comprised by automatically mapping (i.e., using exact string matches and database cross-references) standard terminology codes to codes in an OBO.<br>The following OBOs will be used:<ul><li>Human Phenotype Ontology and Human Disease Ontology (conditions)</li><li>ChEBI, NCITaxon, Vaccine Ontology, and Protein Ontology (drugs)</li><li>Human Phenotype Ontology (measurements)</li><li>NCI Thesaurus (procedures).</li></ul></td>
+    <td align="left" rowspan="2">These code sets are comprised by automatically mapping (i.e., using exact string matches and database cross-references) standard terminology codes to codes in an OBO.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -251,7 +279,7 @@ Complete trisomy 21 syndrome | X | X
     <td align="center", rowspan="2">Manual</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left" rowspan="2">These code sets are comprised by manually mapping (i.e., using a <i>_intersection_of()_</i>, <i>_union_of()_</i>, or <i>_disjoint_from()_</i> constructors) standard terminology codes to codes in an OBO.<br>The following OBOs will be used:<ul><li>Human Phenotype Ontology and Human Disease Ontology (conditions)</li><li>ChEBI, NCITaxon, Vaccine Ontology, and Protein Ontology (drugs)</li><li>Human Phenotype Ontology (measurements)</li><li>NCI Thesaurus (procedures).</li></ul></td>
+    <td align="left" rowspan="2">These code sets are comprised by manually mapping (i.e., using a <i>_intersection_of()_</i>, <i>_union_of()_</i>, or <i>_disjoint_from()_</i> constructors) standard terminology codes to codes in an OBO.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -269,35 +297,8 @@ Complete trisomy 21 syndrome | X | X
 
 <br><br> 
 
-### Code Set Mapping
-To generate the clinical and ontology code sets described in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets), two types of mappings will be created:
-1. <u>Clinical Code Sets</u>: Mapping SV codes and strings to ST codes in OMOP
-2. <u>Ontology Code Sets</u>:Mapping Clinical Code Sets to Ontology Code Sets
-
-<br>  
-
-**Clinical Code Sets**  
-As described above, most phenotype definitions include lists of codes that can be used to identify relevant patients. In the absence of a specific code, a string or descriptive phrase is usually provided (i.e. "adderall", "history of appendicitis"). In these situations, the input or source string must then be automatically or manually mapped to a ST code (e.g.  SNOMED CT, RxNorm, LOINC). While this may seem like a trivial task, the amount of potential matches between a source string and an existing concept in a clinical terminology or vocabulary can be immense. For example, the table below provides two different ways that one could map the source strings "adderall" and “appendicitis” to a SV code.
-
-| Source String | Results | Mapped Result Examples                                                                                                                                                                                                                                                                                                                                               |
-| ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| adderall      | 356     | - `SPL: 2ea20fcc-3a59-4b9b-9b90-9da0d2bf219d` - Adderall<br>- `RxNorm: 84815` - Adderall<br>- `SNOMED: 15846811000001101` - Adderall XR 30mg capsules (Imported (United States))<br>- `NDC: 54868367402` - Amphetamine aspartate 2.5 MG / Amphetamine Sulfate 2.5 MG / Dextroamphetamine saccharate 2.5 MG / Dextroamphetamine Sulfate 2.5 MG Oral Tablet [Adderall] |
-| appendicitis  | 154     | - `CIEL: 121518` - Appendicitis<br>- `CIEL: 145490` - Chronic Appendicitis<br>- `SNOMED: 74400008` - Appendicitis<br>- `SNOMED: 286967008` - Acute perforated appendicitis<br>- `MeDRA: 10003011` - Appendicitis<br>- `MedDRA: 10066023` - Necrotising appendicitis                                                                                                  |
-
-As you can see from the table above, there are many different ways that a source string can be mapped to a SV code. The potential downstream impact of these different mappings on clinical diagnostics is not fully understood. To choose the best approach, we must first understand what all of the different options are and how/why they differ. This is the goal of the current verification task. For more information on how we have mapped and verified phenotype source strings to SV codes, please see the [Code Sets](https://github.com/callahantiff/PheKnowVec/wiki/Code-Sets) tab of the Wiki.  
-
-**Ontology Code Sets**  
-The following mappings between ST clinical code sets and OBO ontology code sets (see the [BioLater project](https://github.com/callahantiff/BioLater) for more information) were developed, by clinical domain:
-
-- <u>Diagnoses and Problem Lists</u>: Over 29,000 unique ST clinical codes (SNOMED CT) were mapped to codes in the [Human Phenotype Ontology](https://hpo.jax.org/) and the [Human Disease Ontology](http://disease-ontology.org/). We verified 1,000 manually mapped or constructed mappings with a clinician who had over 5 years of professional medical coding experience.  
-- <u>Medications</u>: Over 8,000 unique ST clinical codes (RxNORM) were mapped to codes in the [Chemical Entities of Biological Interest Ontology](https://www.ebi.ac.uk/chebi/), the [Vaccine Ontology](http://www.violinet.org/vaccineontology/), the [Protein Ontology](https://pir.georgetown.edu/pro/), and the [NCBITaxon](http://www.obofoundry.org/ontology/ncbitaxon.html). We verified 25% of the ingredients that were manually mapped or constructed with a professional pharmacist.
-- <u>Laboratory Tests</u>: Over 2,500 unique ST clinical codes (LOINC) were manually mapped to codes in the [Human Phenotype Ontology](https://hpo.jax.org/). We verified 1,500 of the mappings with a professional ontologist in addition, a subset of 270 mappings were manually verified by three clinicians.
-- <u>Procedures</u>: Over 14,000 ST clinical codes (CPT4, HCPCS, ICD9Proc, CDT, ICD10PCS, OPCS4, and SNOMED) were mapped to codes in the [National Cancer Institute Thesaurus](https://ncit.nci.nih.gov/).
-
-<br><br>
-
 ### Experiments  
-To demonstrate the generalizability, translatability, and scalability of PheKnowVec, we will perform several experiments drawing from the following four categories:
+To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#generalizability), [translatability](), and [scalability]() of PheKnowVec, we will perform several experiments drawing from the following four categories:
  
 - <u>Phenotype Cohort Assignment</u>: patients will be assigned to cohorts in two ways:  
     1. If they have at least one occurrence of one or more codes specified by the phenotype definition (_Phenotype Codes_) 
@@ -310,7 +311,7 @@ The generalizability and translatability experiments will be performed using the
 
 <br>  
 
-**Generalizability**  
+#### Generalizability  
 For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts using different the clinical code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets). For all comparisons, the SV clinical code set will be used as the _gold standard_.  
 
 For each phenotype, the comparisons listed in **Table 3** (shown below) will be performed and evaluated using:
