@@ -236,7 +236,7 @@ Given the definitions above, the following code sets will be constructed and com
     <td align="center">X</td>
   </tr>
    <tr>
-    <td align="left" rowspan="3">Fuzzy</td>
+    <td align="center" rowspan="3">Fuzzy</td>
     <td align="center">None</td>
     <td align="center">3</td>
     <td align="left", rowspan="3">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - fuzzy</b> code set to codes in specific standard terminologies.</td>
