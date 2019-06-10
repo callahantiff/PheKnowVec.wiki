@@ -298,7 +298,7 @@ Given the definitions above, the following code sets will be constructed and com
 <br><br> 
 
 ### Experiments  
-To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#generalizability), [translatability](), and [scalability]() of PheKnowVec, we will perform several experiments drawing from the following four categories:
+To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#generalizability), [translatability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#translatability), and [scalability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#scalability) of PheKnowVec, we will perform several experiments drawing from the following four categories:
  
 - <u>Phenotype Cohort Assignment</u>: patients will be assigned to cohorts in two ways:  
     1. If they have at least one occurrence of one or more codes specified by the phenotype definition (_Phenotype Codes_) 
@@ -345,7 +345,7 @@ Phenotype Definitions | X | X | ST Children | All Clinical Domains
  
 <br> 
 
-**Translatability**  
+#### Translatability  
 For each phenotype, we will examine what information is gained and/or lost when deriving pediatric and adult patient cohorts when ST clinical code sets are mapped to ontology code sets (Figure). For all comparisons, the ST clinical code set will be used as the _gold standard_.  
 
 For each phenotype, the comparisons listed in Table 4 (shown below) will be performed and evaluated using:
@@ -385,7 +385,7 @@ Phenotype Definitions | X | X | OBO-EM+MM Children | All Clinical Domains
  
 <br> 
 
-**Scalability**  
+#### Scalability  
 For each phenotype, we will create patient-level embeddings for each of the cohorts that were derived using the clinical and ontology code sets from the translatability experiments (Figure). Two types of patient-level embeddings will be built. The first type of embedding will include only the clinical codes explicitly outlined by the phenotype definition. The second type of embedding will be built using all available data. For all comparisons, the clinical and ontology code sets (without descendants) from the translatability experiments will be used as _gold standards_.  
 
 For each pediatric phenotype, the comparisons listed in Table 5 (shown below) will be performed and evaluated using the approaches described below:
