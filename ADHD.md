@@ -33,7 +33,7 @@ _CASE TYPE 2_
 <br>
                                                   	
 **Control Criteria:**
-- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
+- Patient is 1460 days or older (age at earliest diagnosis)
 - Presence of ANY visits in the last five years (of last day in record)
 - NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)  
 _AND/OR_
