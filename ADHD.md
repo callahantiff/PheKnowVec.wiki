@@ -34,7 +34,7 @@ _CASE TYPE 2_
                                                   	
 **Control Criteria:**
 - Patient is 1460 days or older (age at earliest diagnosis)
-- Presence of ANY visits in the last five years (of last day in record)
+- Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)
 - NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)  
 _AND/OR_
 - NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)
