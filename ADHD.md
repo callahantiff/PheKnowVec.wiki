@@ -5,40 +5,42 @@
 - [GitHub Issue #21](https://github.com/callahantiff/PheKnowVec/issues/21)
 ______
 
+_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/ADHD/_edit#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case and control criteria and the named query chunks_
+
 ### Cohort Criteria
 **Case Criteria:**  
 _CASE TYPE 1_
-- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  
+- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)
+- **dx_case_inclusion_criteria_1:** Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
     - Hospitals, General Acute Care Hospital (`38004279`)
     - Skilled Nursing Facility (`8863`)
     - Hospice (`8546`)
-- Presence of >=1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2)
-- NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
+- **rx_case_inclusion_criteria_1:** Presence of >=1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2)
+- **dx_case_exclusion_criteria_1:** NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
 
 _CASE TYPE 2_
-- Patient is 1460 days or older (age at earliest diagnosis of ADHD)
-- Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)
+- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)
+- **dx_case_inclusion_criteria_2:** Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
     - Hospitals, General Acute Care Hospital (`38004279`)
     - Skilled Nursing Facility (`8863`)
     - Hospice (`8546`)
-- NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
+- **dx_case_exclusion_criteria_1:** NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
 
 <br>
                                                   	
 **Control Criteria:**
-- Patient is 1460 days or older (age at earliest diagnosis)
-- Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)
-- NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)  
+- **age_criteria_2:** Patient is 1460 days or older (age at earliest diagnosis)
+- **visit_criteria_1:** Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)
+- **rx_control_exclusion_criteria_1:** NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)  
 _AND/OR_
-- NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)
-- NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)
+- **dx_control_exclusion_criteria_1:** NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)
+- **dx_control_exclusion_criteria_2:** NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)
 
 ______
 ### Covariates  
@@ -52,3 +54,188 @@ ______
 - Subject age in days at date associated with ADHD prescription
 - Subject age in days at date associated with diagnosis code for any other psychiatric condition
 - Subject age in days at date of ANY in-person visit
+
+______
+
+### SQL Query
+```sql
+WITH age_criteria_1 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  CHCO_DeID_Oct2018.person p, 
+  CHCO_DeID_Oct2018.condition_occurrence co, 
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort 
+WHERE p.person_id = co.person_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 1 
+GROUP BY
+  co.person_id, p.birth_datetime, cohort.standard_code_set 
+HAVING
+  DATETIME_DIFF(DATETIME(MIN(co.condition_start_datetime)), DATETIME(p.birth_datetime), DAY) >= 1460
+),
+
+dx_case_inclusion_criteria_1 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  CHCO_DeID_Oct2018.person p, 
+  CHCO_DeID_Oct2018.condition_occurrence co, 
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort, 
+  CHCO_DeID_Oct2018.visit_occurrence v 
+WHERE 
+  p.person_id = co.person_id 
+  AND co.visit_occurrence_id = v.visit_occurrence_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
+  AND cohort.phenotype_definition_number = 1 
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) >= 1 
+  AND COUNT(DISTINCT v.visit_start_date) > 1
+),
+
+rx_case_inclusion_criteria_1 AS (
+SELECT DISTINCT de.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  CHCO_DeID_Oct2018.drug_exposure de, 
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort 
+WHERE 
+  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 2 
+GROUP BY 
+  de.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT de.drug_concept_id) >= 1
+),
+
+dx_case_exclusion_criteria_1 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set
+FROM 
+  CHCO_DeID_Oct2018.condition_occurrence co,
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 3
+GROUP BY co.person_id, cohort.standard_code_set
+),
+
+dx_case_inclusion_criteria_2 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  CHCO_DeID_Oct2018.person p, 
+  CHCO_DeID_Oct2018.condition_occurrence co, 
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort, 
+  CHCO_DeID_Oct2018.visit_occurrence v 
+WHERE 
+  p.person_id = co.person_id 
+  AND co.visit_occurrence_id = v.visit_occurrence_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
+  AND cohort.phenotype_definition_number = 1 
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) >= 1 
+  AND COUNT(DISTINCT v.visit_start_date) > 2
+),
+
+age_criteria_2 AS (
+SELECT DISTINCT co.person_id 
+FROM 
+  CHCO_DeID_Oct2018.person p, 
+  CHCO_DeID_Oct2018.condition_occurrence co
+  WHERE p.person_id = co.person_id 
+GROUP BY
+  co.person_id, p.birth_datetime
+HAVING
+  DATETIME_DIFF(DATETIME(MIN(co.condition_start_datetime)), DATETIME(p.birth_datetime), DAY) >= 1460
+),
+
+visit_criteria_1 AS (
+SELECT DISTINCT v.person_id 
+FROM 
+  CHCO_DeID_Oct2018.visit_occurrence v 
+GROUP BY 
+  v.person_id, v.visit_end_datetime 
+HAVING
+  DATETIME(v.visit_end_datetime) >= DATETIME_ADD(DATETIME(MAX(v.visit_end_datetime)), INTERVAL -5 YEAR) 
+),
+
+rx_control_exclusion_criteria_1 AS (
+SELECT DISTINCT de.person_id, cohort.standard_code_set AS code_set
+FROM 
+  CHCO_DeID_Oct2018.drug_exposure de,
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort
+WHERE 
+  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 4
+  AND de.person_id IN (
+   SELECT person_id FROM age_criteria_2
+    INTERSECT DISTINCT 
+   SELECT person_id FROM visit_criteria_1)
+GROUP BY de.person_id, cohort.standard_code_set
+),
+
+dx_control_exclusion_criteria_1 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set
+FROM 
+  CHCO_DeID_Oct2018.condition_occurrence co,
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 5
+  AND co.person_id IN (
+   SELECT person_id FROM age_criteria_2
+    INTERSECT DISTINCT 
+   SELECT person_id FROM visit_criteria_1)
+GROUP BY co.person_id, cohort.standard_code_set
+),
+
+dx_control_exclusion_criteria_2 AS (
+SELECT DISTINCT co.person_id, cohort.standard_code_set AS code_set
+FROM 
+  CHCO_DeID_Oct2018.condition_occurrence co,
+  CHCO_DeID_Oct2018.ADHD_COHORT_VARIABLES cohort
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 6
+  AND co.person_id IN (
+   SELECT person_id FROM age_criteria_2
+    INTERSECT DISTINCT 
+   SELECT person_id FROM visit_criteria_1)
+GROUP BY co.person_id, cohort.standard_code_set
+)
+
+SELECT * FROM
+(SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type FROM (
+(SELECT person_id, code_set FROM age_criteria_1
+INTERSECT DISTINCT 
+SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
+INTERSECT DISTINCT 
+SELECT person_id, code_set FROM rx_case_inclusion_criteria_1)
+EXCEPT DISTINCT
+SELECT person_id, code_set FROM dx_case_exclusion_criteria_1))
+
+UNION ALL
+
+(SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type FROM (
+(SELECT person_id, code_set FROM age_criteria_1
+INTERSECT DISTINCT 
+SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
+EXCEPT DISTINCT
+SELECT person_id, code_set FROM dx_case_exclusion_criteria_1))
+
+UNION ALL
+
+(SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type FROM (
+SELECT c.person_id, c.code_set
+FROM
+  CHCO_DeID_Oct2018.person p,
+  ((SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
+  UNION DISTINCT
+  SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
+  INTERSECT DISTINCT
+  SELECT person_id, code_set FROM dx_control_exclusion_criteria_2) c
+WHERE
+ p.person_id != c.person_id));
+```
