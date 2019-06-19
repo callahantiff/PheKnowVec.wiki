@@ -239,3 +239,4 @@ FROM
 WHERE
  p.person_id != c.person_id));
 ```
+This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/9d72379f932dd4b534d05ed4acad5faf)
