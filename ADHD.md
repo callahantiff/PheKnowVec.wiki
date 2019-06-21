@@ -59,6 +59,9 @@ ______
 
 ### SQL Query
 ```sql
+
+
+
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
@@ -158,7 +161,7 @@ FROM
 GROUP BY 
   v.person_id, v.visit_end_datetime 
 HAVING
-  DATETIME(v.visit_end_datetime) >= DATETIME_ADD(DATETIME(MAX(v.visit_end_datetime)), INTERVAL -5 YEAR) 
+  DATETIME(visit_end_datetime) >= DATETIME_ADD((SELECT DATETIME(MAX(visit_end_datetime)) FROM {database}.visit_occurrence), INTERVAL -5 YEAR)
 ),
 
 rx_control_exclusion_criteria_1 AS (
