@@ -82,6 +82,7 @@ dx_case_inclusion_criteria_2 AS (
     v.person_id, code_set
   HAVING 
     COUNT(c.place_of_service_concept_id) >= 1
+    AND COUNT(DISTINCT co.condition_concept_id) >= 1)
 ),
 
 dx_case_exclusion_criteria_1 AS (
