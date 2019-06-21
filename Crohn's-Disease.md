@@ -48,8 +48,8 @@ ______
 WITH dx_case_inclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  CHCO_DeID_Oct2018.condition_occurrence co, 
-  CHCO_DeID_Oct2018.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 1 
@@ -62,8 +62,8 @@ HAVING
 rx_case_inclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  CHCO_DeID_Oct2018.drug_exposure de, 
-  CHCO_DeID_Oct2018.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.drug_exposure de, 
+  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
 WHERE 
   de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 2 
@@ -76,8 +76,8 @@ HAVING
 dx_case_exclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
-  CHCO_DeID_Oct2018.condition_occurrence co,
-  CHCO_DeID_Oct2018.CROHNSDISEASE_COHORT_VARIABLES cohort
+  {database}.condition_occurrence co,
+  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
   AND cohort.phenotype_definition_number = 3
@@ -89,8 +89,8 @@ HAVING
 dx_case_inclusion_criteria_2 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  CHCO_DeID_Oct2018.condition_occurrence co, 
-  CHCO_DeID_Oct2018.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 4
