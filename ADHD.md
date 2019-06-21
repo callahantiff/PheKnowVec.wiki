@@ -68,6 +68,7 @@ ______
 ### SQL Query
 ```sql
 -- only showing query to obtain cases
+-- only showing query to obtain cases
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
