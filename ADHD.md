@@ -67,9 +67,6 @@ ______
 
 ### SQL Query
 ```sql
-
-
-
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
