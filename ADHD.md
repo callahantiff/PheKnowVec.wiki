@@ -85,13 +85,11 @@ HAVING
 dx_case_inclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.person p, 
   {database}.condition_occurrence co, 
   {database}.ADHD_COHORT_VARIABLES cohort, 
   {database}.visit_occurrence v 
 WHERE 
-  p.person_id = co.person_id 
-  AND co.visit_occurrence_id = v.visit_occurrence_id 
+  co.visit_occurrence_id = v.visit_occurrence_id 
   AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
   AND cohort.phenotype_definition_number = 1 
@@ -130,13 +128,11 @@ GROUP BY co.person_id, cohort.standard_code_set
 dx_case_inclusion_criteria_2 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.person p, 
   {database}.condition_occurrence co, 
   {database}.ADHD_COHORT_VARIABLES cohort, 
   {database}.visit_occurrence v 
 WHERE 
-  p.person_id = co.person_id 
-  AND co.visit_occurrence_id = v.visit_occurrence_id 
+  co.visit_occurrence_id = v.visit_occurrence_id 
   AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
   AND cohort.phenotype_definition_number = 1 
