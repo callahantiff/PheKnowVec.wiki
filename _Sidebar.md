@@ -22,3 +22,8 @@
     - [[Sleep Apnea]]
     - [[Steroid-Induced Osteonecrosis]]
     - [[Systemic Lupus Erythematosus]]
+
+## Findings
+- [[Generalizability]] 
+- [[Translatability]] 
+- [[Scalability]] 
