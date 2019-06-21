@@ -67,6 +67,7 @@ ______
 
 ### SQL Query
 ```sql
+-- only showing query to obtain cases
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
@@ -141,61 +142,6 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1 
   AND COUNT(DISTINCT v.visit_start_date) > 2
-),
-
-age_criteria_2 AS (
-SELECT co.person_id 
-FROM 
-  {database}.person p, 
-  {database}.condition_occurrence co
-  WHERE p.person_id = co.person_id 
-GROUP BY
-  co.person_id, p.birth_datetime
-HAVING
-  DATETIME_DIFF(DATETIME(MIN(co.condition_start_datetime)), DATETIME(p.birth_datetime), DAY) >= 1460
-),
-
-visit_criteria_1 AS (
-SELECT v.person_id 
-FROM 
-  {database}.visit_occurrence v
-GROUP BY 
-  v.person_id, v.visit_end_datetime 
-HAVING
-  DATETIME(visit_end_datetime) >= DATETIME_ADD((SELECT DATETIME(MAX(visit_end_datetime)) FROM {database}.visit_occurrence), INTERVAL -5 YEAR)
-),
-
-rx_control_exclusion_criteria_1 AS (
-SELECT de.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.drug_exposure de,
-  {database}.ADHD_COHORT_VARIABLES cohort
-WHERE 
-  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 4
-GROUP BY de.person_id, cohort.standard_code_set
-),
-
-dx_control_exclusion_criteria_1 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.condition_occurrence co,
-  {database}.ADHD_COHORT_VARIABLES cohort
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 5
-GROUP BY co.person_id, cohort.standard_code_set
-),
-
-dx_control_exclusion_criteria_2 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.condition_occurrence co,
-  {database}.ADHD_COHORT_VARIABLES cohort
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 6
-GROUP BY co.person_id, cohort.standard_code_set
 )
 
 SELECT * FROM
@@ -219,24 +165,6 @@ SELECT * FROM
     SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
       EXCEPT DISTINCT
     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-  GROUP BY person_id, code_set, cohort_type)
-
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type
-    FROM (
-    SELECT person_id, code_set
-    FROM
-      ((SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
-          UNION DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-          INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)
-  WHERE
-    person_id NOT IN (
-      SELECT person_id FROM age_criteria_2
-        INTERSECT DISTINCT
-      SELECT person_id FROM visit_criteria_1))
   GROUP BY person_id, code_set, cohort_type)
 ;
 ```
