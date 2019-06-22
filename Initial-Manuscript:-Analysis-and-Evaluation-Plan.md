@@ -115,9 +115,9 @@ As you can see from the table above, there are many different ways that a source
 **Generating Code Sets**  
 Code sets were created for condition, medication, laboratory, and procedure concepts using a similar approach as [Hripcsak et al., 2018](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6289550/). Queries to generate code sets can be found [here](https://gist.github.com/callahantiff/523cb25f5e5c72a3361f4498a4fabb9b). There are several important definitions to keep in mind when interpreting the table below: 
 - <u>Knowledge Engineered (KE)</u>: The set of vocabulary codes were vetted by a domain expert 
-- <u>No Descendants</u>: The vocabulary code without any child or descendant codes
+- <u>No Descendants</u>: The vocabulary code without any child or descendant codes.x
 - <u>Children</u>: The vocabulary code with its immediate children only
-- <u>Descendants</u>: The vocabulary code with all of its descendants
+- <u>Descendants</u>: The vocabulary code with all of its descendants 
 
 For example, the code for "Down Syndrome" has the following 9 children and 18 descendants:
 
@@ -142,7 +142,7 @@ Trisomy 21- mitotic nondisjunction mosaicism | X | X
 Complete trisomy 21 syndrome | X | X
 21q partial distal trisomy syndrome |   | X
 
-<br> 
+<br>
 
 Given the definitions above, the following code sets will be constructed and compared:
 
@@ -169,7 +169,7 @@ Given the definitions above, the following code sets will be constructed and com
     <td align="center" rowspan="3">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is exact matched to concepts in the OMOP concept table.</td>
+    <td align="left", rowspan="6">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is <b>exact</b> AND <b>fuzzy</b> matched to concepts in the OMOP concept table.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -192,7 +192,6 @@ Given the definitions above, the following code sets will be constructed and com
     <td align="center" rowspan="3">Fuzzy</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left". rowspan="3">These code sets are comprised of all codes and strings provided by the eMERGE phenotype authors. When a string is provided, each single-word string is wildcard matched to concepts in the OMOP concept table.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -216,7 +215,7 @@ Given the definitions above, the following code sets will be constructed and com
     <td align="center" rowspan="2">Exact</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="2">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - exact</b> code set to codes in specific standard terminologies.</td>
+    <td align="left", rowspan="4">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - exact</b> and <b>source vocabulary - fuzzy</b>code sets to codes in specific standard terminologies.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -232,7 +231,6 @@ Given the definitions above, the following code sets will be constructed and com
     <td align="center" rowspan="2">Fuzzy</td>
     <td align="center">None</td>
     <td align="center">3</td>
-    <td align="left", rowspan="2">These code sets are comprised by using the OMOP <i>concept_relationship</i> table to map source vocabulary codes from the <b>source vocabulary - fuzzy</b> code set to codes in specific standard terminologies.</td>
     <td align="center">X</td>
     <td align="center">X</td>
     <td align="center">X</td>
@@ -280,6 +278,8 @@ Given the definitions above, the following code sets will be constructed and com
 </table>
 </body>
 </html>
+
+**NOTE.** As indicated in the [OMOP documentation](https://github.com/OHDSI/CommonDataModel/wiki/CONCEPT_ANCESTOR), it is not possible to find ancestors or descendants of deprecated or Source Concepts. This means that when a `source_code` is provided in the phenotype definition, we do not search for it's children/descendants. We do search for children/descendants when an `input_string` is provided because they could be exact- or fuzzy-matched to a `standard_concept`, which are linked to ancestors/descendants.
 
 <br><br> 
 
