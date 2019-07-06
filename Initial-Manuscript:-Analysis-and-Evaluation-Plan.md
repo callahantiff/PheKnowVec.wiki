@@ -287,8 +287,9 @@ Given the definitions above, the following code sets will be constructed and com
 To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#generalizability), [translatability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#translatability), and [scalability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#scalability) of PheKnowVec, we will perform several experiments drawing from the following four categories:
  
 - <u>Phenotype Cohort Assignment</u>: patients will be assigned to cohorts in two ways:  
-    1. If they have at least one occurrence of one or more codes specified by the phenotype definition (_Phenotype Codes_) 
-    2. if they meet the criteria specified in the phenotype definition (_Phenotype Definitions_)
+    1. Having <u>></u>1 occurrence of <u>></u>1 codes specified by the phenotype definition (_Phenotype Codes_)   
+        - For control patients, we also include the presence <u>></u>1 occurrence of <u>></u>1 codes specified as exclusion criteria by the phenotype definition. If we did not do this, it would leave the potential for all non-cases to be included as a control.    
+    2. Having codes and meeting logic as specified in the phenotype definition (_Phenotype Definitions_)
 - <u>Cohort Group</u>: cases vs. controls 
 - <u>Code Sets</u>: each of the code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets)
 - <u>Clinical Data Types</u>: Only Conditions vs. All Clinical Domains (conditions, medications, laboratory tests, and procedures)  
