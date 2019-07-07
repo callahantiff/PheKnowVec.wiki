@@ -67,166 +67,6 @@ ______
 
 ### SQL Query
 ```sql
--- QUERY 1: CODES + ALL CLINICAL DOMAINS vs. CONDITIONS ONLY
-
-WITH dx_case_inclusion_criteria_1 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set 
-FROM 
-  {database}.condition_occurrence co, 
-  {database}.ADHD_COHORT_VARS cohort 
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
-  AND cohort.phenotype_definition_number = 1 
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY 
-  co.person_id, cohort.standard_code_set
-HAVING 
-  COUNT(DISTINCT co.condition_concept_id) >= 1 
-),
-
-rx_case_inclusion_criteria_1 AS (
-SELECT de.person_id, cohort.standard_code_set AS code_set 
-FROM 
-  {database}.drug_exposure de, 
-  {database}.ADHD_COHORT_VARS cohort 
-WHERE 
-  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
-  AND cohort.phenotype_definition_number = 2 
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY 
-  de.person_id, cohort.standard_code_set
-HAVING 
-  COUNT(DISTINCT de.drug_concept_id) >= 1
-),
-
-dx_case_exclusion_criteria_1 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.condition_occurrence co,
-  {database}.ADHD_COHORT_VARS cohort
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 3
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY co.person_id, cohort.standard_code_set
-),
-
-dx_case_inclusion_criteria_2 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set 
-FROM 
-  {database}.condition_occurrence co, 
-  {database}.ADHD_COHORT_VARS cohort 
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
-  AND cohort.phenotype_definition_number = 1 
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY 
-  co.person_id, cohort.standard_code_set
-HAVING 
-  COUNT(DISTINCT co.condition_concept_id) >= 1 
-),
-
-rx_control_exclusion_criteria_1 AS (
-SELECT de.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.drug_exposure de,
-  {database}.ADHD_COHORT_VARS cohort
-WHERE 
-  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 4
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY de.person_id, cohort.standard_code_set
-),
-
-dx_control_exclusion_criteria_1 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.condition_occurrence co,
-  {database}.ADHD_COHORT_VARS cohort
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 5
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY co.person_id, cohort.standard_code_set
-),
-
-dx_control_exclusion_criteria_2 AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set
-FROM 
-  {database}.condition_occurrence co,
-  {database}.ADHD_COHORT_VARS cohort
-WHERE 
-  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 6
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY co.person_id, cohort.standard_code_set
-)
-
-# all clinical domains + codes
-SELECT * FROM
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-    (SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
-      INTERSECT DISTINCT 
-     SELECT person_id, code_set FROM rx_case_inclusion_criteria_1)
-      EXCEPT DISTINCT
-     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-   GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-     SELECT person_id, code_set FROM dx_case_inclusion_criteria_2
-      EXCEPT DISTINCT
-    SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-  
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-    SELECT person_id, code_set
-    FROM
-      ((SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
-          UNION DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-          INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2))
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-
-UNION ALL
-
-# only conditions + codes
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-    (SELECT person_id, code_set FROM dx_case_inclusion_criteria_1)
-      EXCEPT DISTINCT
-     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-   GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-    (SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
-      EXCEPT DISTINCT
-    SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-  
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'CODES' AS cohort_assignment
-    FROM (
-    SELECT person_id, code_set
-    FROM
-      ((SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-          INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2))
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment); 
-
--- QUERY 2: DEFINITIONS + ALL CLINICAL DOMAINS vs. CONDITIONS ONLY
-
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
@@ -366,9 +206,8 @@ WHERE
 GROUP BY co.person_id, cohort.standard_code_set
 )
 
-# all clinical domains + definitions
 SELECT * FROM
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
+  (SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type
     FROM (
     (SELECT person_id, code_set FROM age_criteria_1
       INTERSECT DISTINCT 
@@ -377,22 +216,22 @@ SELECT * FROM
      SELECT person_id, code_set FROM rx_case_inclusion_criteria_1)
       EXCEPT DISTINCT
      SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-   GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
+   GROUP BY person_id, code_set, cohort_type)
 
   UNION ALL
 
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
+  (SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type
     FROM (
     (SELECT person_id, code_set FROM age_criteria_1
       INTERSECT DISTINCT 
     SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
       EXCEPT DISTINCT
     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
+  GROUP BY person_id, code_set, cohort_type)
   
   UNION ALL
 
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type, 'ALL DOMAINS' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
+  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type
     FROM (
     SELECT person_id, code_set
     FROM
@@ -406,46 +245,7 @@ SELECT * FROM
       SELECT person_id FROM age_criteria_2
         INTERSECT DISTINCT
       SELECT person_id FROM visit_criteria_1))
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-
-UNION ALL
-
-# only conditions + definitions
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE1' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
-    FROM (
-    (SELECT person_id, code_set FROM age_criteria_1
-      INTERSECT DISTINCT 
-     SELECT person_id, code_set FROM dx_case_inclusion_criteria_1)
-      EXCEPT DISTINCT
-     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-   GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CASE_TYPE2' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
-    FROM (
-    (SELECT person_id, code_set FROM age_criteria_1
-      INTERSECT DISTINCT 
-    SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
-      EXCEPT DISTINCT
-    SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment)
-  
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type, 'CONDITIONS ONLY' AS clinical_data_type, 'DEFINITIONS' AS cohort_assignment
-    FROM (
-    SELECT person_id, code_set
-    FROM
-      ((SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-          INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)
-  WHERE
-    person_id NOT IN (
-      SELECT person_id FROM age_criteria_2
-        INTERSECT DISTINCT
-      SELECT person_id FROM visit_criteria_1))
-  GROUP BY person_id, code_set, cohort_type, clinical_data_type, cohort_assignment) 
+  GROUP BY person_id, code_set, cohort_type)
 ;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/9d72379f932dd4b534d05ed4acad5faf)
