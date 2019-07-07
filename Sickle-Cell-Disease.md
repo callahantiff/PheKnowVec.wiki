@@ -49,11 +49,12 @@ WITH dx_case_inclusion_criteria_1 AS (
      FROM 
       {database}.visit_occurrence v,
       {database}.condition_occurrence co, 
-      {database}.SICKLECELLDISEASE_COHORT_VARIABLES cohort 
+      {database}.SICKLECELLDISEASE_COHORT_VARS cohort 
     WHERE co.visit_occurrence_id = v.visit_occurrence_id  
       AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
       AND v.admitting_source_concept_id IN (44814649, 44814672, 8546, 44814675, 8863)
-      AND cohort.phenotype_definition_number = 1 
+      AND cohort.phenotype_definition_number = 1
+      AND cohort.standard_code_set = {code_set_group}
     GROUP BY
       v.person_id, v.visit_occurrence_id, v.visit_start_datetime, code_set
     HAVING
@@ -72,12 +73,13 @@ dx_case_inclusion_criteria_2 AS (
     {database}.visit_occurrence v,
     {database}.care_site c, 
     {database}.condition_occurrence co, 
-    {database}.SICKLECELLDISEASE_COHORT_VARIABLES cohort 
+    {database}.SICKLECELLDISEASE_COHORT_VARS cohort 
   WHERE co.visit_occurrence_id = v.visit_occurrence_id 
     AND v.care_site_id = c.care_site_id
     AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
     AND c.place_of_service_concept_id IN (8870, 8717)
-    AND cohort.phenotype_definition_number = 1 
+    AND cohort.phenotype_definition_number = 1
+    AND cohort.standard_code_set = {code_set_group}
   GROUP BY 
     v.person_id, code_set
   HAVING 
@@ -91,17 +93,18 @@ dx_case_exclusion_criteria_1 AS (
     {database}.visit_occurrence v,
     {database}.care_site c, 
     {database}.condition_occurrence co, 
-    {database}.SICKLECELLDISEASE_COHORT_VARIABLES cohort 
+    {database}.SICKLECELLDISEASE_COHORT_VARS cohort 
   JOIN
     (SELECT DISTINCT v.person_id, COUNT(DISTINCT co.condition_concept_id) AS trait_count, cohort.standard_code_set AS code_set
      FROM 
       {database}.visit_occurrence v,
       {database}.care_site c, 
       {database}.condition_occurrence co, 
-      {database}.SICKLECELLDISEASE_COHORT_VARIABLES cohort 
+      {database}.SICKLECELLDISEASE_COHORT_VARS cohort 
      WHERE co.visit_occurrence_id = v.visit_occurrence_id 
       AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
       AND cohort.phenotype_definition_number = 2 
+      AND cohort.standard_code_set = {code_set_group}
      GROUP BY 
       v.person_id, code_set) b
     ON v.person_id = b.person_id
@@ -115,12 +118,12 @@ dx_case_exclusion_criteria_1 AS (
 )
   
 SELECT * FROM
-(SELECT person_id, code_set, 'SCD_CASE_TYPE1' AS cohort_type FROM (
+(SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE_TYPE1' AS cohort_type FROM (
 (SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
   UNION DISTINCT 
  SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
   EXCEPT DISTINCT
  SELECT person_id, code_set FROM dx_case_exclusion_criteria_1))
-;
+ ;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/c65b07dd8bb5ec0575701ce02d8cb750)
