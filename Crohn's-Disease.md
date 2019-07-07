@@ -44,15 +44,15 @@ ______
 
 ### SQL Query
 ```sql
--- only showing query to obtain cases
 WITH dx_case_inclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
   {database}.condition_occurrence co, 
-  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
-  AND cohort.phenotype_definition_number = 1 
+  AND cohort.phenotype_definition_number = 1
+  AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
   co.person_id, cohort.standard_code_set 
 HAVING 
@@ -63,10 +63,11 @@ rx_case_inclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
 FROM 
   {database}.drug_exposure de, 
-  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
 WHERE 
   de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 2 
+  AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
   de.person_id, cohort.standard_code_set 
 HAVING 
@@ -77,10 +78,11 @@ dx_case_exclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co,
-  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort
+  {database}.CROHNSDISEASE_COHORT_VARS cohort
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
   AND cohort.phenotype_definition_number = 3
+  AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) > 1
@@ -90,19 +92,94 @@ dx_case_inclusion_criteria_2 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
   {database}.condition_occurrence co, 
-  {database}.CROHNSDISEASE_COHORT_VARIABLES cohort 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
 WHERE 
   co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 4
+  AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
   co.person_id, cohort.standard_code_set 
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) > 2
+),
+
+dx_control_exclusion_criteria_1 AS (
+SELECT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 5
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 2
+),
+
+rx_control_exclusion_criteria_1 AS (
+SELECT de.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  {database}.drug_exposure de, 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
+WHERE 
+  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 6
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY 
+  de.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT de.drug_concept_id) > 1
+),
+
+dx_control_exclusion_criteria_2 AS (
+SELECT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 7
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 2
+),
+
+dx_control_exclusion_criteria_3 AS (
+SELECT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 8
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 0
+),
+
+dx_control_exclusion_criteria_4 AS (
+SELECT co.person_id, cohort.standard_code_set AS code_set 
+FROM 
+  {database}.condition_occurrence co, 
+  {database}.CROHNSDISEASE_COHORT_VARS cohort 
+WHERE 
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 9
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY 
+  co.person_id, cohort.standard_code_set 
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 0
 )
 
-
 SELECT * FROM
-  (SELECT person_id, code_set, 'CD_CASE_TYPE1' AS cohort_type
+  (SELECT person_id, code_set, 'CROHNSDISEASE_CASE_TYPE1' AS cohort_type
     FROM (
     (SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
       INTERSECT DISTINCT 
@@ -113,7 +190,7 @@ SELECT * FROM
 
   UNION ALL
 
-  (SELECT person_id, code_set, 'CD_CASE_TYPE2' AS cohort_type
+  (SELECT person_id, code_set, 'CROHNSDISEASE_CASE_TYPE2' AS cohort_type
     FROM (
      SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
       INTERSECT DISTINCT 
@@ -121,6 +198,22 @@ SELECT * FROM
       INTERSECT DISTINCT 
      SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
    GROUP BY person_id, code_set, cohort_type)
+
+  UNION ALL
+  (SELECT p.person_id, cont.code_set, 'CROHNSDISEASE_CONTROL' AS cohort_type
+    FROM {database}.person p,
+      (SELECT * FROM 
+      (SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
+        INTERSECT DISTINCT
+       SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
+        INTERSECT DISTINCT
+       SELECT person_id, code_set FROM dx_control_exclusion_criteria_2
+        INTERSECT DISTINCT
+       SELECT person_id, code_set FROM dx_control_exclusion_criteria_3
+        INTERSECT DISTINCT
+       SELECT person_id, code_set FROM dx_control_exclusion_criteria_4)) cont
+    WHERE p.person_id != cont.person_id
+  GROUP BY p.person_id, code_set, cohort_type)
 ;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/4912a15f992be8c17e6acbda34bee239)
