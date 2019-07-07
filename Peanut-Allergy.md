@@ -5,6 +5,8 @@
 - [GitHub Issue #16](https://github.com/callahantiff/PheKnowVec/issues/16)
 ______
 
+_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/eanut-Allergy#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case criteria and the named query chunks_
+
 ### Cohort Criteria
 **Case Criteria:**  
 _CASE TYPE 1_
@@ -28,3 +30,11 @@ ______
 
 ### Covariates  
 - No covariates specified
+
+______
+
+### SQL Query
+```sql
+
+```
+This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/)
