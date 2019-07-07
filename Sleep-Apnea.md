@@ -31,16 +31,17 @@ WITH dx_case_inclusion_criteria_1 AS (
   SELECT co.person_id, cohort.standard_code_set AS code_set
     FROM 
      {database}.condition_occurrence co, 
-     {database}.SLEEPAPNEA_COHORT_VARIABLES cohort 
+     {database}.SLEEPAPNEA_COHORT_VARS cohort 
    WHERE co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
      AND cohort.phenotype_definition_number = 1 
+     AND cohort.standard_code_set = {code_set_group} 
    GROUP BY
       co.person_id, code_set
    HAVING
      COUNT(DISTINCT co.condition_concept_id) > 1
 )
   
-SELECT person_id, code_set, 'SA_CASE_TYPE1' AS cohort_type FROM (
+SELECT person_id, code_set, 'SLEEPAPNEA_CASE_TYPE1' AS cohort_type FROM (
   SELECT * FROM dx_case_inclusion_criteria_1)
 ;
 ```
