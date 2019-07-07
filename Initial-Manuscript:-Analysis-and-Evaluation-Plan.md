@@ -288,7 +288,7 @@ To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec
  
 - <u>Phenotype Cohort Assignment</u>: patients will be assigned to cohorts in two ways:  
     1. Having <u>></u>1 occurrence of <u>></u>1 codes specified by the phenotype definition (_Phenotype Codes_)   
-        - For control patients, we also include the presence <u>></u>1 occurrence of <u>></u>1 codes specified as exclusion criteria by the phenotype definition. If we did not do this, it would leave the potential for all non-cases to be included as a control.    
+        - If the Phenotype has a control group, then we also include the presence <u>></u>1 occurrence of <u>></u>1 codes specified as exclusion criteria by the phenotype definition.    
     2. Having codes and meeting logic as specified in the phenotype definition (_Phenotype Definitions_)
 - <u>Cohort Group</u>: cases vs. controls 
 - <u>Code Sets</u>: each of the code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets)
