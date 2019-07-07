@@ -5,6 +5,8 @@
 - [GitHub Issue #12](https://github.com/callahantiff/PheKnowVec/issues/12)
 ______
 
+_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Steroid-Induced-Osteonecrosis#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case and control criteria and the named query chunks_
+
 ### Cohort Criteria
 **Case Criteria:**  
 - Presence of ANY corticosteroid (no minimum dose IV, IM or PO ≥ 14 days cumulative) ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273&range=2:24) - criteria # 1)
@@ -39,3 +41,11 @@ ______
 
 ### Covariates  
 - No covariates provided  
+
+______
+
+### SQL Query
+```sql
+
+```
+This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/)
