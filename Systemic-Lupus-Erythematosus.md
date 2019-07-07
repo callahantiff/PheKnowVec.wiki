@@ -5,6 +5,8 @@
 - [GitHub Issue #11](https://github.com/callahantiff/PheKnowVec/issues/11)
 ______
 
+_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Systemic-Lupus-Erythematosus#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case and control criteria and the named query chunks_
+
 ### Cohort Criteria
 > "The algorithm with the highest PPV at 95% in the training set and 91% in the validation set was 3 or more
 > counts of the SLE ICD-9 code, ANA positive (‡1:40), and ever use of both disease-modifying antirheumatic drugs and steroids, while excluding individuals with systemic sclerosis and dermatomyositis ICD-9 codes" [PMID:27390187](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5219863/).
@@ -22,4 +24,12 @@ ______
 ______
 
 ### Covariates  
-- No covariates provided  
+- No covariates provided 
+
+______
+
+### SQL Query
+```sql
+
+```
+This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/b9e79c52bd449bb2b26441e8f9af64b6) 
