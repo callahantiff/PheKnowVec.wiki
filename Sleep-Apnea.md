@@ -4,7 +4,7 @@
 - [GitHub Issue #13](https://github.com/callahantiff/PheKnowVec/issues/13)
 ______
 
-_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sleep-Apnea/#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case and control criteria and the named query chunks_
+_See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sleep-Apnea/#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case criteria and the named query chunks_
 
 ### Cohort Criteria
 **Case Criteria:**  
