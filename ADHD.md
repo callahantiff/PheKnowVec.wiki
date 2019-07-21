@@ -229,23 +229,22 @@ SELECT * FROM
     SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
   GROUP BY person_id, code_set, cohort_type)
   
-  UNION ALL
-
-  (SELECT person_id, code_set, 'ADHD_CONTROL' AS cohort_type
-    FROM (
-    SELECT person_id, code_set
-    FROM
+  UNION ALL 
+  
+  (SELECT p.person_id, cont.code_set, 'ADHD_CONTROL' AS cohort_type
+    FROM {database}.person p,
+      (SELECT * FROM 
       ((SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
-          UNION DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-          INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)
-  WHERE
-    person_id NOT IN (
+        UNION DISTINCT
+      SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
+        INTERSECT DISTINCT
+      SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)) cont
+    WHERE p.person_id != cont.person_id
+    AND p.person_id IN (
       SELECT person_id FROM age_criteria_2
         INTERSECT DISTINCT
-      SELECT person_id FROM visit_criteria_1))
-  GROUP BY person_id, code_set, cohort_type)
+      SELECT person_id FROM visit_criteria_1)
+  GROUP BY p.person_id, code_set, cohort_type)
 ;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/9d72379f932dd4b534d05ed4acad5faf)
