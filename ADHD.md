@@ -127,6 +127,8 @@ WHERE
   AND cohort.phenotype_definition_number = 3
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 0
 ),
 
 dx_case_inclusion_criteria_2 AS (
@@ -180,6 +182,8 @@ WHERE
   AND cohort.phenotype_definition_number = 4
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set
+HAVING 
+  COUNT(DISTINCT de.drug_concept_concept_id) > 0
 ),
 
 dx_control_exclusion_criteria_1 AS (
@@ -192,6 +196,8 @@ WHERE
   AND cohort.phenotype_definition_number = 5
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 0
 ),
 
 dx_control_exclusion_criteria_2 AS (
@@ -204,6 +210,8 @@ WHERE
   AND cohort.phenotype_definition_number = 6
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
+HAVING 
+  COUNT(DISTINCT co.condition_concept_id) > 0
 )
 
 SELECT * FROM
@@ -245,6 +253,7 @@ SELECT * FROM
         INTERSECT DISTINCT
       SELECT person_id FROM visit_criteria_1)
   GROUP BY p.person_id, code_set, cohort_type)
+;
 ;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/9d72379f932dd4b534d05ed4acad5faf)
