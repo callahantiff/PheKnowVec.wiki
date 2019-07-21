@@ -14,31 +14,31 @@ _<strike>CASE 1: Pathology report positive for appendicitis</strike>_ (We don’
 _CASE TYPE 2: No pathology report, treatment is systemic antibiotics_
 - **dx_case_inclusion_criteria_1:** Presence of an appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A2:J5) - criteria # 1)    
   
-_AND_   
+  _AND_   
 - **rx_case_inclusion_criteria_1:** Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40) - criteria # 2)    
   
-_AND_  
+  _AND_  
 - **dx_case_exclusion_criteria_1:** NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A57:J88) - criteria # 3)   
   
-_AND_   
+  _AND_   
 - **px_case_exclusion_criteria_1:** NOT presence of an interventional Radiology code ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93) - criteria # 4)  
 
 _CASE TYPE 2: No pathology report, treatment is interventional radiology_
 - **dx_case_inclusion_criteria_1:** Presence of an appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A2:J5) - criteria # 1)   
   
-_AND_   
+  _AND_   
 - **px_case_inclusion_criteria_1:** Presence of an interventional Radiology code ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93) - criteria # 5)   
   
-_AND_   
+  _AND_   
 - **dx_case_exclusion_criteria_1:** NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A57:J88) - criteria # 3)   
   
-_AND_   
+  _AND_   
 - **rx_case_exclusion_criteria_2:** NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40) - criteria # 6)
 
 _CASE TYPE 3: Reported history of appendicitis/appendectomy, without history of incidental appendectomy_
 - **all_case_inclusion_criteria_1:** Presence of history of appendicitis reported ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A6:J8); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A9:J11);[measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A41:J43); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A44:J46);[procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A54:J56) - criteria # 7)  
   
-_AND_    
+  _AND_    
 - **px_case_exclusion_criteria_2:** NOT presence of an incidental appendectomy ([CPT codes/ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93) - criteria # 8)
 
 <br>
