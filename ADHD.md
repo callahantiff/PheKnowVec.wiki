@@ -254,6 +254,5 @@ SELECT * FROM
       SELECT person_id FROM visit_criteria_1)
   GROUP BY p.person_id, code_set, cohort_type)
 ;
-;
 ```
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/9d72379f932dd4b534d05ed4acad5faf)
