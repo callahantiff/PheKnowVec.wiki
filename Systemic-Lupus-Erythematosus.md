@@ -12,12 +12,9 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Systemic-Lu
 > counts of the SLE ICD-9 code, ANA positive (‡1:40), and ever use of both disease-modifying antirheumatic drugs and steroids, while excluding individuals with systemic sclerosis and dermatomyositis ICD-9 codes" [PMID:27390187](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5219863/).
 
 **Case Criteria:**  
-- **dx_case_inclusion_criteria_1:** Presence of at least 3 ICD-9CM codes for systemic lupus erythematosus ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=2:2) - criteria # 1)   
-_AND_   
-- **mx_case_inclusion_criteria_1:** Presence of positive antinuclear antibody (‡1:40) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=47:52) - criteria # 2)   
-_AND_  
-- **rx_case_inclusion_criteria_1:** Presence of antimalarials, systemic corticosteroids, or disease-modifying antirheumatic drugs ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=3:46) - criteria # 3)   
-_AND_  
+- **dx_case_inclusion_criteria_1:** Presence of at least 3 ICD-9CM codes for systemic lupus erythematosus ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=2:2) - criteria # 1) **_AND_**     
+- **mx_case_inclusion_criteria_1:** Presence of positive antinuclear antibody (‡1:40) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=47:52) - criteria # 2) **_AND_**        
+- **rx_case_inclusion_criteria_1:** Presence of antimalarials, systemic corticosteroids, or disease-modifying antirheumatic drugs ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=3:46) - criteria # 3) **_AND_**        
 - **dx_case_exclusion_criteria_1:** NOT presence of diagnosis of certain codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=101545429&range=53:54) - criteria # 4)
 
 <br>
@@ -93,7 +90,7 @@ dx_case_exclusion_criteria_1 AS (
 )
 
 SELECT * FROM
-  (SELECT person_id, code_set, 'SYSTEMICLUPUSERYTHEMATOSUS_CASE_TYPE1' AS cohort_type
+  (SELECT person_id, code_set, 'SYSTEMICLUPUSERYTHEMATOSUS_CASE' AS cohort_type
     FROM (
     (SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
       INTERSECT DISTINCT 
