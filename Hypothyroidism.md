@@ -583,7 +583,7 @@ WHERE
   cont1.person_id = m.person_id
   AND m.visit_occurrence_id = v.visit_occurrence_id
   AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 9
+  AND cohort.phenotype_definition_number = 10
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
