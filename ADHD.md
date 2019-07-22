@@ -242,10 +242,10 @@ SELECT * FROM
   (SELECT p.person_id, cont.code_set, 'ADHD_CONTROL' AS cohort_type
     FROM {database}.person p,
       (SELECT * FROM 
-      ((SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
+      (SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
         UNION DISTINCT
-      SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)
-        INTERSECT DISTINCT
+      SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
+        UNION DISTINCT
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)) cont
     WHERE p.person_id != cont.person_id
     AND p.person_id IN (
