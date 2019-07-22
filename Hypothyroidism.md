@@ -371,7 +371,6 @@ HAVING
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
 ), 
 
-
 mx_case_exclusion_criteria_1A AS (
 SELECT m.person_id, cohort.standard_code_set AS code_set 
 FROM
@@ -439,7 +438,6 @@ HAVING
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
 ), 
-
 
 rx_case_exclusion_criteria_1A AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
@@ -815,7 +813,7 @@ SELECT * FROM
     
   UNION ALL
 
-  (SELECT p.person_id, cont.code_set, 'HYPOTHYROIDISM_CONTROL' AS cohort_type
+  (SELECT p.person_id, {code_set_group} AS code_set, 'HYPOTHYROIDISM_CONTROL' AS cohort_type
     FROM {database}.person p,
       (SELECT * FROM 
         (SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
