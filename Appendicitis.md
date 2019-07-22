@@ -384,26 +384,23 @@ SELECT * FROM
 
   UNION ALL
 
-  (SELECT p.person_id, {code_set_group} AS code_set, 'ADHD_CONTROL_TYPE1' AS cohort_type
-      FROM {database}.person p,
-        (SELECT * FROM 
-        (SELECT person_id, code_set FROM all_control_exclusion_criteria_1
+  (SELECT p.person_id, {code_set_group} AS code_set, 'APPENDICITIS_CONTROL_TYPE1' AS cohort_type
+      FROM {database}.person p
+      WHERE p.person_id NOT IN (
+        SELECT person_id FROM all_control_exclusion_criteria_1
           INTERSECT DISTINCT
-         SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)) cont
-      WHERE p.person_id != cont.person_id
+        SELECT person_id FROM dx_control_exclusion_criteria_1)
     GROUP BY p.person_id, code_set, cohort_type)
   
   UNION ALL
 
-  (SELECT p.person_id, {code_set_group} AS code_set, 'ADHD_CONTROL_TYPE2' AS cohort_type
-    FROM {database}.person p,
-      (SELECT * FROM 
-      (SELECT person_id, code_set FROM all_control_exclusion_criteria_1
+  (SELECT p.person_id, {code_set_group} AS code_set, 'APPENDICITIS_CONTROL_TYPE2' AS cohort_type
+    FROM {database}.person p
+    WHERE p.person_id NOT IN (
+         SELECT person_id FROM all_control_exclusion_criteria_1
           INTERSECT DISTINCT
-         SELECT person_id, code_set FROM dx_control_exclusion_criteria_1)) cont
-    WHERE p.person_id != cont.person_id
-    AND p.person_id IN (
-      SELECT person_id FROM visit_criteria_1)
+         SELECT person_id FROM dx_control_exclusion_criteria_1)
+    AND p.person_id IN (SELECT person_id FROM visit_criteria_1)
   GROUP BY p.person_id, code_set, cohort_type)
 ;
 ```
