@@ -384,7 +384,7 @@ SELECT * FROM
 
   UNION ALL
 
-  (SELECT p.person_id, cont.code_set, 'ADHD_CONTROL_TYPE1' AS cohort_type
+  (SELECT p.person_id, {code_set_group} AS code_set, 'ADHD_CONTROL_TYPE1' AS cohort_type
       FROM {database}.person p,
         (SELECT * FROM 
         (SELECT person_id, code_set FROM all_control_exclusion_criteria_1
@@ -395,7 +395,7 @@ SELECT * FROM
   
   UNION ALL
 
-  (SELECT p.person_id, cont.code_set, 'ADHD_CONTROL_TYPE2' AS cohort_type
+  (SELECT p.person_id, {code_set_group} AS code_set, 'ADHD_CONTROL_TYPE2' AS cohort_type
     FROM {database}.person p,
       (SELECT * FROM 
       (SELECT person_id, code_set FROM all_control_exclusion_criteria_1
