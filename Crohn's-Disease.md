@@ -193,18 +193,17 @@ SELECT * FROM
 
   UNION ALL
   (SELECT p.person_id, {code_set_group} AS code_set, 'CROHNSDISEASE_CONTROL' AS cohort_type
-    FROM {database}.person p,
-      (SELECT * FROM 
-      (SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
+    FROM {database}.person p
+    WHERE p.person_id NOT IN (
+       SELECT person_id ROM dx_control_exclusion_criteria_1
         INTERSECT DISTINCT
-       SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
+       SELECT person_id FROM rx_control_exclusion_criteria_1
         INTERSECT DISTINCT
-       SELECT person_id, code_set FROM dx_control_exclusion_criteria_2
+       SELECT person_id FROM dx_control_exclusion_criteria_2
         INTERSECT DISTINCT
-       SELECT person_id, code_set FROM dx_control_exclusion_criteria_3
+       SELECT person_id FROM dx_control_exclusion_criteria_3
         INTERSECT DISTINCT
-       SELECT person_id, code_set FROM dx_control_exclusion_criteria_4)) cont
-    WHERE p.person_id != cont.person_id
+       SELECT person_id FROM dx_control_exclusion_criteria_4)
   GROUP BY p.person_id, code_set, cohort_type)
 ;
 ```
