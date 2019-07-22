@@ -41,7 +41,7 @@ WITH dx_case_inclusion_criteria_1 AS (
      COUNT(DISTINCT co.condition_concept_id) > 1
 )
   
-SELECT person_id, code_set, 'SLEEPAPNEA_CASE_TYPE1' AS cohort_type FROM (
+SELECT person_id, code_set, 'SLEEPAPNEA_CASE' AS cohort_type FROM (
   SELECT * FROM dx_case_inclusion_criteria_1)
 ;
 ```
