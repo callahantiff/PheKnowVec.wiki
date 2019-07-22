@@ -814,20 +814,19 @@ SELECT * FROM
   UNION ALL
 
   (SELECT p.person_id, {code_set_group} AS code_set, 'HYPOTHYROIDISM_CONTROL' AS cohort_type
-    FROM {database}.person p,
-      (SELECT * FROM 
-        (SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
+    FROM {database}.person p
+    WHERE p.person_id NOT IN (
+        SELECT person_id FROM dx_control_exclusion_criteria_1
           INTERSECT DISTINCT
-        SELECT person_id, code_set FROM mx_control_exclusion_criteria_1
+        SELECT person_id FROM mx_control_exclusion_criteria_1
           INTERSECT DISTINCT
-        SELECT person_id, code_set FROM all_control_exclusion_criteria_1
+        SELECT person_id FROM all_control_exclusion_criteria_1
           INTERSECT DISTINCT
-        SELECT person_id, code_set FROM px_control_exclusion_criteria_1
+        SELECT person_id FROM px_control_exclusion_criteria_1
           INTERSECT DISTINCT
-        SELECT person_id, code_set FROM px_control_exclusion_criteria_2
+        SELECT person_id FROM px_control_exclusion_criteria_2
           INTERSECT DISTINCT
-        SELECT person_id, code_set FROM dx_control_exclusion_criteria_2)) cont
-    WHERE p.person_id != cont.person_id
+        SELECT person_id FROM dx_control_exclusion_criteria_2)
     AND p.person_id IN (SELECT person_id FROM visit_criteria_1)
     AND p.person_id IN (
         (SELECT person_id FROM mx_control_inclusion_criteria_1A
