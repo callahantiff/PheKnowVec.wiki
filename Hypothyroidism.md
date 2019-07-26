@@ -72,40 +72,40 @@ WITH dx_case_inclusion_criteria_1 AS (
     COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
-mx_case_inclusion_criteria_1A AS (
-  SELECT m.person_id, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.measurement m, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
-  WHERE 
-    m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 1 
-    AND cohort.standard_code_set = {code_set_group}
-    AND m.value_as_number > m.range_high
-  GROUP BY 
-    m.person_id, cohort.standard_code_set
-  HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) >= 1
-),
+mx_case_inclusion_criteria_1 AS (
+  SELECT * FROM (
+    SELECT m.person_id, cohort.standard_code_set AS code_set 
+    FROM 
+      {database}.measurement m, 
+      {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
+    WHERE 
+      m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
+      AND cohort.phenotype_definition_number = 1 
+      AND cohort.standard_code_set = {code_set_group}
+      AND m.value_as_number > m.range_high
+    GROUP BY 
+      m.person_id, cohort.standard_code_set
+    HAVING 
+      COUNT(DISTINCT m.measurement_concept_id) >= 1
+   UNION ALL
+    SELECT m.person_id, cohort.standard_code_set AS code_set 
+    FROM 
+      {database}.measurement m, 
+      {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
+    WHERE 
+      m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
+      AND cohort.phenotype_definition_number = 2 
+      AND cohort.standard_code_set = {code_set_group}
+      AND m.value_as_number < m.range_high
+    GROUP BY 
+      m.person_id, cohort.standard_code_set
+    HAVING 
+      COUNT(DISTINCT m.measurement_concept_id) >= 1   
+)),
 
-mx_case_inclusion_criteria_1B AS (
-  SELECT m.person_id, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.measurement m, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
-  WHERE 
-    m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 2 
-    AND cohort.standard_code_set = {code_set_group}
-    AND m.value_as_number < m.range_low
-  GROUP BY 
-    m.person_id, cohort.standard_code_set
-  HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) >= 1
-),
-
-rx_case_inclusion_criteria_1 AS (
-  SELECT person_id, code_set
+mxrx_case_inclusion_criteria_1 AS (
+SELECT * FROM 
+(SELECT person_id, code_set
     FROM
     (SELECT v.person_id,
       v.visit_occurrence_id,
@@ -130,9 +130,7 @@ rx_case_inclusion_criteria_1 AS (
   GROUP BY person_id, code_set
   HAVING 
     COUNT(DISTINCT visit_occurrence_id) >= 2
-),
-
-mx_case_inclusion_criteria_2 AS (
+  UNION ALL
   SELECT person_id, code_set
     FROM
     (SELECT v.person_id,
@@ -157,11 +155,9 @@ mx_case_inclusion_criteria_2 AS (
     DATETIME(lag), MONTH) >= 3
   GROUP BY person_id, code_set
   HAVING 
-    COUNT(DISTINCT visit_occurrence_id) >= 2
-),
-
-mxrx_case_inclusion_criteria_1A AS (
-  SELECT person_id, code_set
+    COUNT(DISTINCT visit_occurrence_id) >= 2)
+UNION ALL
+(SELECT person_id, code_set
     FROM
     (SELECT v.person_id,
       v.visit_occurrence_id,
@@ -186,9 +182,7 @@ mxrx_case_inclusion_criteria_1A AS (
   GROUP BY person_id, code_set
   HAVING 
     COUNT(DISTINCT visit_occurrence_id) >= 1
-),
-
-mxrx_case_inclusion_criteria_1B AS (
+  INTERSECT DISTINCT
   SELECT person_id, code_set
     FROM
     (SELECT v.person_id,
@@ -213,7 +207,7 @@ mxrx_case_inclusion_criteria_1B AS (
     DATETIME(lag), MONTH) >= 3
   GROUP BY person_id, code_set
   HAVING 
-    COUNT(DISTINCT visit_occurrence_id) >= 1
+    COUNT(DISTINCT visit_occurrence_id) >= 1)
 ),
 
 dx_case_exclusion_criteria_1 AS (
@@ -302,8 +296,9 @@ HAVING
   COUNT(DISTINCT de.drug_concept_id) > 0
 ),
 
-dx_case_exclusion_criteria_3A AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set 
+dxmx_case_exclusion_criteria_1 AS (
+SELECT * FROM
+(SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM
 (SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
   FROM 
@@ -334,10 +329,8 @@ HAVING
   COUNT(DISTINCT co.condition_concept_id) > 0
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
-), 
-
-dx_case_exclusion_criteria_3B AS (
-SELECT co.person_id, cohort.standard_code_set AS code_set 
+  UNION ALL
+  SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM
 (SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
   FROM 
@@ -367,11 +360,9 @@ GROUP BY co.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.vis
 HAVING
   COUNT(DISTINCT co.condition_concept_id) > 0
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
-  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
-), 
-
-mx_case_exclusion_criteria_1A AS (
-SELECT m.person_id, cohort.standard_code_set AS code_set 
+  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12)  
+  INTERSECT DISTINCT  
+  (SELECT m.person_id, cohort.standard_code_set AS code_set 
 FROM
 (SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
   FROM 
@@ -382,7 +373,7 @@ FROM
     v.visit_occurrence_id = m.visit_occurrence_id
     AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
     AND cohort.phenotype_definition_number = 1 
-    AND cohort.standard_code_set = {code_set_group}
+   AND cohort.standard_code_set = {code_set_group}
     AND m.value_as_number > m.range_high
   GROUP BY 
     m.person_id, cohort.standard_code_set, v.visit_end_datetime
@@ -396,178 +387,172 @@ WHERE
   AND m.visit_occurrence_id = v.visit_occurrence_id
   AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
   AND cohort.phenotype_definition_number = 8
-  AND cohort.standard_code_set = {code_set_group}
+ AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
   COUNT(DISTINCT m.measurement_concept_id) > 0
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
-  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
-), 
-
-mx_case_exclusion_criteria_1B AS (
-SELECT m.person_id, cohort.standard_code_set AS code_set 
-FROM
-(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.measurement m, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
-    {database}.visit_occurrence v
-  WHERE 
-    v.visit_occurrence_id = m.visit_occurrence_id
-    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 2 
-    AND cohort.standard_code_set = {code_set_group}
-    AND m.value_as_number < m.range_low
-  GROUP BY 
-    m.person_id, cohort.standard_code_set, v.visit_end_datetime
-  HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) >= 1) cont1,
-  {database}.measurement m,
-  {database}.visit_occurrence v,
-  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
-WHERE 
-  cont1.person_id = m.person_id
-  AND m.visit_occurrence_id = v.visit_occurrence_id
-  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 8
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
-HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
-  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
-  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
-), 
-
-rx_case_exclusion_criteria_1A AS (
-SELECT de.person_id, cohort.standard_code_set AS code_set 
-FROM
-(SELECT de.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.drug_exposure de, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
-    {database}.visit_occurrence v
-  WHERE 
-    v.visit_occurrence_id = de.visit_occurrence_id
-    AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 3 
-    AND cohort.standard_code_set = {code_set_group}
-  GROUP BY 
-    de.person_id, cohort.standard_code_set, v.visit_end_datetime
-  HAVING 
-    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
-  {database}.drug_exposure de,
-  {database}.visit_occurrence v,
-  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
-WHERE 
-  cont1.person_id = de.person_id
-  AND de.visit_occurrence_id = v.visit_occurrence_id
-  AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 9
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
-HAVING
-  COUNT(DISTINCT de.drug_concept_id) > 0
-  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
-), 
-
-rx_case_exclusion_criteria_1B AS (
-SELECT de.person_id, cohort.standard_code_set AS code_set 
-FROM
-(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.measurement m, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
-    {database}.visit_occurrence v
-  WHERE 
-    v.visit_occurrence_id = m.visit_occurrence_id
-    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 4 
-    AND cohort.standard_code_set = {code_set_group}
-  GROUP BY 
-    m.person_id, cohort.standard_code_set, v.visit_end_datetime
-  HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
-  {database}.drug_exposure de,
-  {database}.visit_occurrence v,
-  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
-WHERE 
-  cont1.person_id = de.person_id
-  AND de.visit_occurrence_id = v.visit_occurrence_id
-  AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 9
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
-HAVING
-  COUNT(DISTINCT de.drug_concept_id) > 0
-  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
-), 
-
-mx_case_exclusion_criteria_2A AS (
-SELECT m.person_id, cohort.standard_code_set AS code_set 
-FROM
-(SELECT de.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.drug_exposure de, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
-    {database}.visit_occurrence v
-  WHERE 
-    v.visit_occurrence_id = de.visit_occurrence_id
-    AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 3 
-    AND cohort.standard_code_set = {code_set_group}
-  GROUP BY 
-    de.person_id, cohort.standard_code_set, v.visit_end_datetime
-  HAVING 
-    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
-  {database}.measurement m,
-  {database}.visit_occurrence v,
-  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
-WHERE 
-  cont1.person_id = m.person_id
-  AND m.visit_occurrence_id = v.visit_occurrence_id
-  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 10
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
-HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
-  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
-), 
-
-mx_case_exclusion_criteria_2B AS (
-SELECT m.person_id, cohort.standard_code_set AS code_set 
-FROM
-(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
-  FROM 
-    {database}.measurement m, 
-    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
-    {database}.visit_occurrence v
-  WHERE 
-    v.visit_occurrence_id = m.visit_occurrence_id
-    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.phenotype_definition_number = 4 
-    AND cohort.standard_code_set = {code_set_group}
-  GROUP BY 
-    m.person_id, cohort.standard_code_set, v.visit_end_datetime
-  HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
-  {database}.measurement m,
-  {database}.visit_occurrence v,
-  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
-WHERE 
-  cont1.person_id = m.person_id
-  AND m.visit_occurrence_id = v.visit_occurrence_id
-  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
-  AND cohort.phenotype_definition_number = 10
-  AND cohort.standard_code_set = {code_set_group}
-GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
-HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
-  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
-), 
-
-mx_control_inclusion_criteria_1A AS (
+  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12  
+  UNION ALL 
   SELECT m.person_id, cohort.standard_code_set AS code_set 
+FROM
+(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
+  FROM 
+    {database}.measurement m, 
+    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
+    {database}.visit_occurrence v
+  WHERE 
+    v.visit_occurrence_id = m.visit_occurrence_id
+    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
+    AND cohort.phenotype_definition_number = 2 
+  AND cohort.standard_code_set = {code_set_group}
+    AND m.value_as_number < m.range_low
+  GROUP BY 
+    m.person_id, cohort.standard_code_set, v.visit_end_datetime
+  HAVING 
+    COUNT(DISTINCT m.measurement_concept_id) >= 1) cont1,
+  {database}.measurement m,
+  {database}.visit_occurrence v,
+  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
+WHERE 
+  cont1.person_id = m.person_id
+  AND m.visit_occurrence_id = v.visit_occurrence_id
+  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 8
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
+HAVING
+  COUNT(DISTINCT m.measurement_concept_id) > 0
+  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
+  AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
+)),
+
+rxmx_case_exclusion_criteria_1 AS (
+SELECT * FROM
+(SELECT de.person_id, cohort.standard_code_set AS code_set 
+FROM
+(SELECT de.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
+  FROM 
+    {database}.drug_exposure de, 
+    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
+    {database}.visit_occurrence v
+  WHERE 
+    v.visit_occurrence_id = de.visit_occurrence_id
+    AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
+    AND cohort.phenotype_definition_number = 3 
+   AND cohort.standard_code_set = {code_set_group}
+  GROUP BY 
+    de.person_id, cohort.standard_code_set, v.visit_end_datetime
+  HAVING 
+    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
+  {database}.drug_exposure de,
+  {database}.visit_occurrence v,
+  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
+WHERE 
+  cont1.person_id = de.person_id
+  AND de.visit_occurrence_id = v.visit_occurrence_id
+  AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 9
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
+HAVING
+  COUNT(DISTINCT de.drug_concept_id) > 0
+  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
+ UNION ALL
+SELECT de.person_id, cohort.standard_code_set AS code_set 
+FROM
+(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
+  FROM 
+    {database}.measurement m, 
+    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
+    {database}.visit_occurrence v
+  WHERE 
+    v.visit_occurrence_id = m.visit_occurrence_id
+    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
+    AND cohort.phenotype_definition_number = 4 
+    AND cohort.standard_code_set = {code_set_group}
+  GROUP BY 
+    m.person_id, cohort.standard_code_set, v.visit_end_datetime
+  HAVING 
+    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
+  {database}.drug_exposure de,
+  {database}.visit_occurrence v,
+  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
+WHERE 
+  cont1.person_id = de.person_id
+  AND de.visit_occurrence_id = v.visit_occurrence_id
+  AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 9
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
+HAVING
+  COUNT(DISTINCT de.drug_concept_id) > 0
+  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6)
+UNION ALL
+(SELECT m.person_id, cohort.standard_code_set AS code_set 
+FROM
+(SELECT de.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
+  FROM 
+    {database}.drug_exposure de, 
+    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
+    {database}.visit_occurrence v
+  WHERE 
+    v.visit_occurrence_id = de.visit_occurrence_id
+    AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
+    AND cohort.phenotype_definition_number = 3 
+    AND cohort.standard_code_set = {code_set_group}
+  GROUP BY 
+    de.person_id, cohort.standard_code_set, v.visit_end_datetime
+  HAVING 
+    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
+  {database}.measurement m,
+  {database}.visit_occurrence v,
+  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
+WHERE 
+  cont1.person_id = m.person_id
+  AND m.visit_occurrence_id = v.visit_occurrence_id
+  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 10
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
+HAVING
+  COUNT(DISTINCT m.measurement_concept_id) > 0
+  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
+  UNION ALL
+ SELECT m.person_id, cohort.standard_code_set AS code_set 
+FROM
+(SELECT m.person_id, v.visit_end_datetime, cohort.standard_code_set AS code_set 
+  FROM 
+    {database}.measurement m, 
+    {database}.HYPOTHYROIDISM_COHORT_VARS cohort,
+    {database}.visit_occurrence v
+  WHERE 
+    v.visit_occurrence_id = m.visit_occurrence_id
+    AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64) 
+    AND cohort.phenotype_definition_number = 4 
+    AND cohort.standard_code_set = {code_set_group}
+  GROUP BY 
+    m.person_id, cohort.standard_code_set, v.visit_end_datetime
+  HAVING 
+    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
+  {database}.measurement m,
+  {database}.visit_occurrence v,
+  {database}.HYPOTHYROIDISM_COHORT_VARS cohort
+WHERE 
+  cont1.person_id = m.person_id
+  AND m.visit_occurrence_id = v.visit_occurrence_id
+  AND m.measurement_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 10
+  AND cohort.standard_code_set = {code_set_group}
+GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
+HAVING
+  COUNT(DISTINCT m.measurement_concept_id) > 0
+  AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6)
+),
+
+mx_control_inclusion_criteria_1 AS (
+SELECT * FROM (
+SELECT m.person_id, cohort.standard_code_set AS code_set 
   FROM 
     {database}.measurement m, 
     {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
@@ -581,10 +566,8 @@ mx_control_inclusion_criteria_1A AS (
     m.person_id, cohort.standard_code_set
   HAVING 
     COUNT(DISTINCT m.measurement_concept_id) > 0
-),
-
-mx_control_inclusion_criteria_1B AS (
-  SELECT m.person_id, cohort.standard_code_set AS code_set 
+ INTERSECT DISTINCT
+ SELECT m.person_id, cohort.standard_code_set AS code_set 
   FROM 
     {database}.measurement m, 
     {database}.HYPOTHYROIDISM_COHORT_VARS cohort  
@@ -597,7 +580,7 @@ mx_control_inclusion_criteria_1B AS (
   GROUP BY 
     m.person_id, cohort.standard_code_set
   HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0
+    COUNT(DISTINCT m.measurement_concept_id) > 0)
 ),
 
 visit_criteria_1 AS (
@@ -654,8 +637,8 @@ HAVING
 ),
 
 all_control_exclusion_criteria_1 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+SELECT person_id, code_set FROM
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort 
@@ -667,8 +650,8 @@ GROUP BY
   co.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) > 0
-UNION DISTINCT
-SELECT de.person_id
+UNION ALL
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort 
@@ -680,8 +663,8 @@ GROUP BY
   de.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) > 0
-UNION DISTINCT
-SELECT m.person_id
+UNION ALL
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort 
@@ -693,8 +676,8 @@ GROUP BY
   m.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) > 0
-UNION DISTINCT
-SELECT o.person_id
+UNION ALL
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort 
@@ -706,8 +689,8 @@ GROUP BY
   o.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) > 0
-UNION DISTINCT
-SELECT pr.person_id
+UNION ALL
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort 
@@ -768,46 +751,26 @@ HAVING
 
 SELECT * FROM
   (SELECT person_id, code_set, 'HYPOTHYROIDISM_CASE' AS cohort_type
-    FROM (
+    FROM (    
     ((SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
       UNION DISTINCT 
-    (SELECT person_id, code_set FROM mx_case_inclusion_criteria_1A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_inclusion_criteria_1B))
+    (SELECT person_id, code_set FROM mx_case_inclusion_criteria_1)) 
       INTERSECT DISTINCT
-    (SELECT person_id, code_set FROM rx_case_inclusion_criteria_1
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_inclusion_criteria_2
-      UNION DISTINCT
-    (SELECT person_id, code_set FROM mxrx_case_inclusion_criteria_1A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mxrx_case_inclusion_criteria_1B)))    
-      EXCEPT DISTINCT    
+    SELECT person_id, code_set FROM mxrx_case_inclusion_criteria_1)         
+      EXCEPT DISTINCT      
     (SELECT person_id, code_set FROM dx_case_exclusion_criteria_1
-      UNION DISTINCT
+      INTERSECT DISTINCT
      SELECT person_id, code_set FROM dx_case_exclusion_criteria_2
-      UNION DISTINCT
+      INTERSECT DISTINCT
      SELECT person_id, code_set FROM px_case_exclusion_criteria_1
-      UNION DISTINCT
+      INTERSECT DISTINCT
      SELECT person_id, code_set FROM px_case_exclusion_criteria_2
-      UNION DISTINCT
+      INTERSECT DISTINCT
      SELECT person_id, code_set FROM rx_case_exclusion_criteria_2
-      UNION DISTINCT
-     (SELECT person_id, code_set FROM dx_case_exclusion_criteria_3A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM dx_case_exclusion_criteria_3B
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_exclusion_criteria_1A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_exclusion_criteria_1B)
-      UNION DISTINCT
-     (SELECT person_id, code_set FROM rx_case_exclusion_criteria_1A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM rx_case_exclusion_criteria_1B
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_exclusion_criteria_2A
-      UNION DISTINCT
-     SELECT person_id, code_set FROM mx_case_exclusion_criteria_2B)))
+      INTERSECT DISTINCT
+     SELECT person_id, code_set FROM dxmx_case_exclusion_criteria_1
+      INTERSECT DISTINCT
+     SELECT person_id, code_set FROM rxmx_case_exclusion_criteria_1))
     GROUP BY person_id, code_set, cohort_type)
     
   UNION ALL
@@ -815,7 +778,7 @@ SELECT * FROM
   (SELECT p.person_id, {code_set_group} AS code_set, 'HYPOTHYROIDISM_CONTROL' AS cohort_type
     FROM {database}.person p
     WHERE p.person_id NOT IN (
-        SELECT person_id FROM dx_control_exclusion_criteria_1
+      SELECT person_id FROM dx_control_exclusion_criteria_1
           INTERSECT DISTINCT
         SELECT person_id FROM mx_control_exclusion_criteria_1
           INTERSECT DISTINCT
@@ -826,11 +789,10 @@ SELECT * FROM
         SELECT person_id FROM px_control_exclusion_criteria_2
           INTERSECT DISTINCT
         SELECT person_id FROM dx_control_exclusion_criteria_2)
-    AND p.person_id IN (SELECT person_id FROM visit_criteria_1)
     AND p.person_id IN (
-        (SELECT person_id FROM mx_control_inclusion_criteria_1A
+        (SELECT person_id FROM visit_criteria_1
          UNION DISTINCT
-        SELECT person_id FROM mx_control_inclusion_criteria_1B)
+        SELECT person_id FROM mx_control_inclusion_criteria_1)
          INTERSECT DISTINCT
         SELECT person_id FROM mx_control_inclusion_criteria_2)
   GROUP BY p.person_id, code_set, cohort_type)
