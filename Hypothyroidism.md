@@ -31,8 +31,8 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Hypothyroid
 
 **Control Criteria:**   
 - **mx_control_inclusion_criteria_1:** Have a normal TSH (0.5 – 5) and a normal FT4 (0.5-1.2; if checked) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=232:237) - criteria # 14 and criteria # 15) **_AND_**     
-- **visit_criteria_1:** Presence of >2 past medical history sections (`visit_admitting_source_concept_id == Ambulatory visit (44814672)`) **_AND_**   
-- **mx_control_inclusion_criteria_2:** Presence of >2 medication lists **_AND_**   
+- **visit_criteria_1:** Presence of >2 past medical history sections (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`) **_AND_**   
+- **mx_control_inclusion_criteria_2:** Presence of >2 medication lists (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`) **_AND_**   
 - **dx_control_exclusion_criteria_1:** NOT presence of ANY billing codes for hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=238:244) - criteria # 16) **_AND_**   
 - **mx_control_exclusion_criteria_1:** NOT presence of ANY evidence of thyroid altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=316:332) - criteria # 17) **_AND_**     
 - **all_control_exclusion_criteria_1:** NOT presence of ANY cause of hypothyroidism or hyperthyroidism ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=303:304); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=314:315); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=333:334); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=335:336); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=413:414) - criteria # 18) **_AND_**    
@@ -58,6 +58,7 @@ ______
 
 ### SQL Query
 ```sql
+
 WITH dx_case_inclusion_criteria_1 AS (
   SELECT co.person_id, cohort.standard_code_set AS code_set
   FROM 
@@ -584,26 +585,25 @@ SELECT m.person_id, cohort.standard_code_set AS code_set
 ),
 
 visit_criteria_1 AS (
-  SELECT co.person_id
+  SELECT v.person_id
   FROM
-    {database}.visit_occurrence v,
-    {database}.condition_occurrence co
+    {database}.visit_occurrence v
   WHERE
     v.admitting_source_concept_id = 44814672
   GROUP BY 
-    co.person_id, co.condition_concept_id
+    v.person_id
   HAVING
-    COUNT(DISTINCT co.condition_concept_id) > 0
+    COUNT(DISTINCT v.visit_occurrence_id) >= 2
 ),
 
 mx_control_inclusion_criteria_2 AS (
-  SELECT person_id
+  SELECT de.person_id
   FROM
-    {database}.drug_exposure 
+    {database}.drug_exposure de
   GROUP BY 
-    person_id, visit_occurrence_id
+    de.person_id
   HAVING
-    COUNT(DISTINCT drug_concept_id) > 0
+    COUNT(DISTINCT de.drug_concept_id) >= 2
 ),
 
 dx_control_exclusion_criteria_1 AS (
