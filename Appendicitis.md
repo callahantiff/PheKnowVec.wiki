@@ -64,12 +64,12 @@ CASE TYPE 2B | rx_case_exclusion_criteria_1 | ---
 CASE TYPE 3 | all_case_inclusion_criteria_1 | AND
 CASE TYPE 3 | px_case_exclusion_criteria_2 | ---  
   |  |  |     
-CONTROL_TYPE1 | all_control_exclusion_criteria_1 | AND
-CONTROL_TYPE1 |  px_control_exclusion_criteria_1 | ---  
+CONTROL_TYPE 1 | all_control_exclusion_criteria_1 | AND
+CONTROL_TYPE 1 |  px_control_exclusion_criteria_1 | ---  
   |  |  |   
-CONTROL_TYPE2 | visit_control_inclusion_criteria_1 | AND
-CONTROL_TYPE2 | all_control_exclusion_criteria_1 | AND
-CONTROL_TYPE2 | dx_control_exclusion_criteria_1 | ---
+CONTROL_TYPE 2 | visit_control_inclusion_criteria_1 | AND
+CONTROL_TYPE 2 | all_control_exclusion_criteria_1 | AND
+CONTROL_TYPE 2 | dx_control_exclusion_criteria_1 | ---
 
 ______
 
