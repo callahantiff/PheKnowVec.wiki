@@ -43,7 +43,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Steroid-Ind
 COHORT | CHUNK | LOGICAL OPERATOR   
  -- | :--: | :--: 
 CASE | rx_case_inclusion_criteria_1 | AND
-CASE | dx_case_inclusion_criteria_1 | OR
+CASE | dx_case_inclusion_criteria_1 | AND
 CASE | all_case_inclusion_criteria_1 | AND
 CASE | dx_case_exclusion_criteria_1 | AND
 CASE | dx_case_exclusion_criteria_2 | AND
