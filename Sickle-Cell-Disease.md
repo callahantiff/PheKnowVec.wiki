@@ -9,7 +9,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell
 
 ### Cohort Criteria
 **Case Criteria:**  
-- **dx_case_inclusion_criteria_1:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON 2 outpatient visits >30 days apart or one hospitalization **_OR_**  
+- **dx_case_inclusion_criteria_1:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON 2 outpatient visits >30 days apart or one hospitalization   
   - Other (`admitting_source_concept_id = 44814649`)
   - Ambulatory visit (`admitting_source_concept_id = 44814672`)
   - Hospice (`admitting_source_concept_id = 8546`)
@@ -18,7 +18,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell
   - Outpatient hospital (`place_of_service_concept_id = 8756`)
   - Urgent care facility (`place_of_service_concept_id = 8782`)
   - Other Place of Service (`place_of_service_concept_id = 8844`)    
-- **dx_case_inclusion_criteria_2:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON 1 hospitalization **_AND_**  
+- **dx_case_inclusion_criteria_2:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON 1 hospitalization   
   - Emergency Room - Hospital (`admitting_source_concept_id = 8870`)
   - Inpatient Hospital (`place_of_service_concept_id = 8717`)    
 - **dx_case_exclusion_criteria_1:** NOT greater presence of sickle cell trait diagnoses than qualifying sickle cell disease diagnoses ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=10:10) - criteria # 2)
@@ -27,6 +27,17 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell
 
 **Control Criteria:**   
 - No control group defined
+
+<br> 
+
+*** 
+**Cohort Logic Table**  
+
+COHORT | CHUNK | LOGICAL OPERATOR   
+ -- | :--: | :--: 
+CASE | dx_case_inclusion_criteria_1 | OR
+CASE | dx_case_inclusion_criteria_2 | AND
+CASE | dx_case_exclusion_criteria_1 | --- 
 ______
 
 ### Covariates  
