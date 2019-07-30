@@ -9,18 +9,18 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Hypothyroid
 
 ### Cohort Criteria
 **Case Criteria:**  
-- **dx_case_inclusion_criteria_1:** Presence of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=2:8) - criteria # 0) **_OR_**  
-- **mx_case_inclusion_criteria_1:** Presence of Abnormal TSH (>5.0)/FT4 (<0.5) - lab results ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=20:25) - criteria 1 and 2) **_AND_**   
+- **dx_case_inclusion_criteria_1:** Presence of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=2:8) - criteria # 0)   
+- **mx_case_inclusion_criteria_1:** Presence of Abnormal TSH (>5.0)/FT4 (<0.5) - lab results ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=20:25) - criteria 1 and 2)    
 - **mxrx_case_inclusion_criteria_1:** Require:  
-  - Greater than 2 instances of medication, with >3 months between the first and last instance of the medication occurrence ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3) **_OR_**   
-  - Greater than 2 instances of lab, with >3 months between the first and last instance of the lab occurrence ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4) **_OR_**      
+  - Greater than 2 instances of medication, with >3 months between the first and last instance of the medication occurrence ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3)    
+  - Greater than 2 instances of lab, with >3 months between the first and last instance of the lab occurrence ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4)       
   - 1 medication ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3) and 1 lab ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4), with >3 months between the first and last instance of the medication or lab occurrence   
-- **dx_case_exclusion_criteria_1:** NOT presence of secondary causes of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=87:90) - criteria # 5) **_AND_**    
-- **dx_case_exclusion_criteria_2:** NOT presence of other thyroid diseases ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=44:57); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=91:99) - criteria # 6) **_AND_**     
-- **px_case_exclusion_criteria_1:** NOT presence of ANY radiation therapy codes that proceeds hypothyroidism dx ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=157:217) - criteria # 11) **_AND_**    
-- **px_case_exclusion_criteria_2:** NOT presence of ANY Thyroidectomy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=218:231) - criteria # 12) **_AND_**
-- **rx_case_exclusion_criteria_2:** NOT presence of ANY thyroid-altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=100:116) - criteria # 13) **_AND_**   
-- **dxmx_case_exclusion_criteria_1:** NOT presence of abnormal TSH/FT4 within 6 months before pregnancy to one 1 year after pregnancy: **_AND_**   
+- **dx_case_exclusion_criteria_1:** NOT presence of secondary causes of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=87:90) - criteria # 5)     
+- **dx_case_exclusion_criteria_2:** NOT presence of other thyroid diseases ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=44:57); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=91:99) - criteria # 6)      
+- **px_case_exclusion_criteria_1:** NOT presence of ANY radiation therapy codes that proceeds hypothyroidism dx ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=157:217) - criteria # 11)     
+- **px_case_exclusion_criteria_2:** NOT presence of ANY Thyroidectomy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=218:231) - criteria # 12) 
+- **rx_case_exclusion_criteria_2:** NOT presence of ANY thyroid-altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=100:116) - criteria # 13)    
+- **dxmx_case_exclusion_criteria_1:** NOT presence of abnormal TSH/FT4 within 6 months before pregnancy to one 1 year after pregnancy:    
     - Pregnancy exclusion ICD 9 codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=58:86) - criteria # 7)     
     - Abnormally high b-HCG in urine or serum ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=151:156) - criteria # 8) 
 - **rxmx_case_exclusion_criteria_1:** NOT presence of ALL Abnormal Lab or Medication References Occur Within 6 Weeks of a Contrast Study:       
@@ -30,15 +30,43 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Hypothyroid
 <br>
 
 **Control Criteria:**   
-- **mx_control_inclusion_criteria_1:** Have a normal TSH (0.5 – 5) and a normal FT4 (0.5-1.2; if checked) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=232:237) - criteria # 14 and criteria # 15) **_AND_**     
-- **visit_criteria_1:** Presence of >2 past medical history sections (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`) **_AND_**   
-- **mx_control_inclusion_criteria_2:** Presence of >2 medication lists (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`) **_AND_**   
-- **dx_control_exclusion_criteria_1:** NOT presence of ANY billing codes for hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=238:244) - criteria # 16) **_AND_**   
-- **mx_control_exclusion_criteria_1:** NOT presence of ANY evidence of thyroid altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=316:332) - criteria # 17) **_AND_**     
-- **all_control_exclusion_criteria_1:** NOT presence of ANY cause of hypothyroidism or hyperthyroidism ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=303:304); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=314:315); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=333:334); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=335:336); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=413:414) - criteria # 18) **_AND_**    
-- **px_control_exclusion_criteria_1:** NOT presence of ANY radiation therapy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=337:397) - criteria # 19) **_AND_**    
-- **px_control_exclusion_criteria_2:** NOT presence of ANY thyroidectomy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=398:412) - criteria # 20) **_AND_**   
-- **dx_control_exclusion_criteria_2:** NOT presence of other thyroid diseases ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=245:302); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=305:313) - criteria # 21)
+- **mx_control_inclusion_criteria_1:** Have a normal TSH (0.5 – 5) and a normal FT4 (0.5-1.2; if checked) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=232:237) - criteria # 14 and criteria # 15)      
+- **visit_criteria_1:** Presence of >2 past medical history sections (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
+- **mx_control_inclusion_criteria_2:** Presence of >2 medication lists (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
+- **dx_control_exclusion_criteria_1:** NOT presence of ANY billing codes for hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=238:244) - criteria # 16)    
+- **mx_control_exclusion_criteria_1:** NOT presence of ANY evidence of thyroid altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=316:332) - criteria # 17)      
+- **all_control_exclusion_criteria_1:** NOT presence of ANY cause of hypothyroidism or hyperthyroidism ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=303:304); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=314:315); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=333:334); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=335:336); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=413:414) - criteria # 18)     
+- **px_control_exclusion_criteria_1:** NOT presence of ANY radiation therapy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=337:397) - criteria # 19)     
+- **px_control_exclusion_criteria_2:** NOT presence of ANY thyroidectomy codes ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=398:412) - criteria # 20)    
+- **dx_control_exclusion_criteria_2:** NOT presence of other thyroid diseases ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=245:302); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=305:313) - criteria # 21) 
+
+<br> 
+
+*** 
+**Cohort Logic Table**  
+
+COHORT | CHUNK | LOGICAL OPERATOR   
+ -- | :--: | :--: 
+CASE | dx_case_inclusion_criteria_1 | OR
+CASE | mx_case_inclusion_criteria_1 | AND
+CASE | mxrx_case_inclusion_criteria_1 | AND 
+CASE | dx_case_exclusion_criteria_1 | AND  
+CASE | dx_case_exclusion_criteria_2 | AND
+CASE | px_case_exclusion_criteria_1 | AND 
+CASE | px_case_exclusion_criteria_2 | AND
+CASE | rx_case_exclusion_criteria_2 | AND 
+CASE | dxmx_case_exclusion_criteria_1 | AND
+CASE | rxmx_case_exclusion_criteria_1 | --- 
+  |  |  |     
+CONTROL | mx_control_inclusion_criteria_1 | AND
+CONTROL | visit_criteria_1 | AND 
+CONTROL | mx_control_inclusion_criteria_2 | AND 
+CONTROL | dx_control_exclusion_criteria_1 | AND  
+CONTROL | mx_control_exclusion_criteria_1 | AND  
+CONTROL | all_control_exclusion_criteria_1 | AND
+CONTROL | px_control_exclusion_criteria_1 | AND
+CONTROL | px_control_exclusion_criteria_2 | AND
+CONTROL | dx_control_exclusion_criteria_2 | ---
 ______
 
 ### Covariates  
