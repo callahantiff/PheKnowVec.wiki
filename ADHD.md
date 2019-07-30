@@ -10,20 +10,20 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/ADHD#sql-qu
 ### Cohort Criteria
 **Case Criteria:**  
 _CASE TYPE 1_
-- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD) **_AND_**  
-- **dx_case_inclusion_criteria_1:** Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1) **_AND_**
+- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)  
+- **dx_case_inclusion_criteria_1:** Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1) 
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
     - Hospitals, General Acute Care Hospital (`38004279`)
     - Skilled Nursing Facility (`8863`)
     - Hospice (`8546`)   
-- **rx_case_inclusion_criteria_1:** Presence of >=1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2) **_AND_**  
+- **rx_case_inclusion_criteria_1:** Presence of >=1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2)   
 - **dx_case_exclusion_criteria_1:** NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
 
 _CASE TYPE 2_
-- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD) **_AND_**  
-- **dx_case_inclusion_criteria_2:** Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  **_AND_**
+- **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)   
+- **dx_case_inclusion_criteria_2:** Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
@@ -35,11 +35,34 @@ _CASE TYPE 2_
 <br>
                                                   	
 **Control Criteria:**
-- **age_criteria_2:** Patient is 1460 days or older (age at earliest diagnosis)  **_AND_**  
-- **visit_criteria_1:** Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)  **_AND_**  
-- **rx_control_exclusion_criteria_1:** NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4) **_AND/OR_**  
-- **dx_control_exclusion_criteria_1:** NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5) **_AND/OR_**  
-- **dx_control_exclusion_criteria_2:** NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)
+- **age_criteria_2:** Patient is 1460 days or older (age at earliest diagnosis)    
+- **visit_criteria_1:** Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)    
+- **rx_control_exclusion_criteria_1:** NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)   
+- **dx_control_exclusion_criteria_1:** NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)   
+- **dx_control_exclusion_criteria_2:** NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)  
+
+<br> 
+
+*** 
+**Cohort Logic Table**  
+
+COHORT | CHUNK | LOGICAL OPERATOR   
+ -- | :--: | :--: 
+CASE TYPE 1 | age_criteria_1 | AND
+CASE TYPE 1 | dx_case_inclusion_criteria_1 | AND
+CASE TYPE 1 | rx_case_inclusion_criteria_1 | AND
+CASE TYPE 1 | dx_case_exclusion_criteria_1 | ---
+  |  |  |   
+CASE TYPE 2 | age_criteria_1 | AND
+CASE TYPE 2 | dx_case_inclusion_criteria_2 | AND
+CASE TYPE 2 | dx_case_exclusion_criteria_1 | ---  
+  |  |  |   
+CONTROL | age_criteria_2 | AND
+CONTROL |  visit_criteria_1 | AND
+CONTROL | rx_control_exclusion_criteria_1 | OR
+CONTROL | dx_control_exclusion_criteria_1 | OR
+CONTROL | dx_control_exclusion_criteria_2 | ---  
+ 
 
 ______
 ### Covariates  
