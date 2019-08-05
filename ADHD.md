@@ -81,15 +81,15 @@ ______
 
 ### SQL Query
 ```sql
-
 WITH age_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.person p
-  JOIN {database}.condition_occurrence co ON (p.person_id = co.person_id) 
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64)) 
-WHERE
-  cohort.phenotype_definition_number = 1
+  {database}.person p, 
+  {database}.condition_occurrence co, 
+  {database}.ADHD_COHORT_VARS cohort 
+WHERE p.person_id = co.person_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 1
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY
   co.person_id, p.birth_datetime, cohort.standard_code_set
@@ -100,11 +100,13 @@ HAVING
 dx_case_inclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.condition_occurrence co
-  JOIN {database}.visit_occurrence v ON (co.person_id = v.person_id) 
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64))  
+  {database}.condition_occurrence co, 
+  {database}.ADHD_COHORT_VARS cohort, 
+  {database}.visit_occurrence v 
 WHERE 
-  v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
+  co.visit_occurrence_id = v.visit_occurrence_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
   AND cohort.phenotype_definition_number = 1 
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
@@ -117,10 +119,11 @@ HAVING
 rx_case_inclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.drug_exposure de
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (de.drug_concept_id = CAST(cohort.standard_concept_id AS int64))
+  {database}.drug_exposure de, 
+  {database}.ADHD_COHORT_VARS cohort 
 WHERE 
-  cohort.phenotype_definition_number = 2 
+  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND cohort.phenotype_definition_number = 2 
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
   de.person_id, cohort.standard_code_set
@@ -131,10 +134,11 @@ HAVING
 dx_case_exclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
-  {database}.condition_occurrence co
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64))  
+  {database}.condition_occurrence co,
+  {database}.ADHD_COHORT_VARS cohort
 WHERE 
-  cohort.phenotype_definition_number = 3
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 3
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
@@ -144,11 +148,13 @@ HAVING
 dx_case_inclusion_criteria_2 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set 
 FROM 
-  {database}.condition_occurrence co 
-  JOIN {database}.visit_occurrence v ON (co.visit_occurrence_id = v.visit_occurrence_id) 
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64)) 
+  {database}.condition_occurrence co, 
+  {database}.ADHD_COHORT_VARS cohort, 
+  {database}.visit_occurrence v 
 WHERE 
-  v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
+  co.visit_occurrence_id = v.visit_occurrence_id 
+  AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
+  AND v.admitting_source_concept_id IN (44814672, 8870, 38004279, 8863, 8546) 
   AND cohort.phenotype_definition_number = 1 
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY 
@@ -161,8 +167,9 @@ HAVING
 age_criteria_2 AS (
 SELECT co.person_id, {code_set_group} AS code_set 
 FROM 
-  {database}.person p
-  JOIN {database}.condition_occurrence co ON (p.person_id = co.person_id)
+  {database}.person p,
+  {database}.condition_occurrence co
+WHERE p.person_id = co.person_id 
 GROUP BY
   co.person_id, p.birth_datetime
 HAVING
@@ -182,10 +189,11 @@ HAVING
 rx_control_exclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
-  {database}.drug_exposure de
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (de.drug_concept_id = CAST(cohort.standard_concept_id as int64)) 
+  {database}.drug_exposure de,
+  {database}.ADHD_COHORT_VARS cohort
 WHERE 
-  cohort.phenotype_definition_number = 4
+  de.drug_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 4
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set
 HAVING 
@@ -195,10 +203,11 @@ HAVING
 dx_control_exclusion_criteria_1 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
-  {database}.condition_occurrence co
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64)) 
+  {database}.condition_occurrence co,
+  {database}.ADHD_COHORT_VARS cohort
 WHERE 
-  cohort.phenotype_definition_number = 5
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 5
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
@@ -208,10 +217,11 @@ HAVING
 dx_control_exclusion_criteria_2 AS (
 SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
-  {database}.condition_occurrence co
-  JOIN {database}.ADHD_COHORT_VARS cohort ON (co.condition_concept_id = CAST(cohort.standard_concept_id as int64)) 
+  {database}.condition_occurrence co,
+  {database}.ADHD_COHORT_VARS cohort
 WHERE 
-  cohort.phenotype_definition_number = 6
+  co.condition_concept_id = CAST(cohort.standard_concept_id AS int64)
+  AND cohort.phenotype_definition_number = 6
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
