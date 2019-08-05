@@ -10,17 +10,12 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell
 ### Cohort Criteria
 **Case Criteria:**  
 - **dx_case_inclusion_criteria_1:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON <u>2 outpatient visits >30 days apart or one hospitalization</u>   
-  - Other (`admitting_source_concept_id = 44814649`)
-  - Ambulatory visit (`admitting_source_concept_id = 44814672`)
-  - Hospice (`admitting_source_concept_id = 8546`)
-  - Skilled nursing facility (`admitting_source_concept_id = 8863`)
-  - Home/self care (`admitting_source_concept_id = 44814675`)
-  - Outpatient hospital (`place_of_service_concept_id = 8756`)
-  - Urgent care facility (`place_of_service_concept_id = 8782`)
-  - Other Place of Service (`place_of_service_concept_id = 8844`)    
+  - Outpatient (`visit_concept_id = 9202`) 
+  - Emergency Room - Hospital (`visit_concept_id = 9203`)
+  - Inpatient Hospital (`place_of_service_concept_id = 9201`)     
 - **dx_case_inclusion_criteria_2:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1) ON <u>1 hospitalization</u>   
-  - Emergency Room - Hospital (`admitting_source_concept_id = 8870`)
-  - Inpatient Hospital (`place_of_service_concept_id = 8717`)    
+  - Emergency Room - Hospital (`visit_concept_id = 9203`)
+  - Inpatient Hospital (`place_of_service_concept_id = 9201`)    
 - **dx_case_exclusion_criteria_1:** NOT greater presence of sickle cell trait diagnoses than qualifying sickle cell disease diagnoses ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=10:10) - criteria # 2)
 
 <br>
@@ -47,7 +42,6 @@ ______
 
 ### SQL Query
 ```sql
-
 WITH dx_case_inclusion_criteria_1 AS (
   SELECT person_id, code_set
   FROM
@@ -62,16 +56,11 @@ WITH dx_case_inclusion_criteria_1 AS (
       {database}.SICKLECELLDISEASE_COHORT_VARS cohort 
     WHERE co.visit_occurrence_id = v.visit_occurrence_id  
       AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
-      AND (v.visit_occurrence_id IN (SELECT visit_occurrence_id
-                                    FROM {database}.visit_occurrence
-                                    WHERE visit_concept_id IN (9201, 9203)
-                                    GROUP BY visit_occurrence_id
-                                    HAVING COUNT(DISTINCT visit_occurrence_id) >= 2)
-          OR v.visit_occurrence_id IN (SELECT visit_occurrence_id
+      AND v.visit_occurrence_id IN (SELECT visit_occurrence_id
                                     FROM {database}.visit_occurrence
                                     WHERE visit_concept_id IN (9202)
                                     GROUP BY visit_occurrence_id
-                                    HAVING COUNT(DISTINCT visit_occurrence_id) >= 1))
+                                    HAVING COUNT(DISTINCT visit_occurrence_id) >= 2)
       AND cohort.phenotype_definition_number = 1
       AND cohort.standard_code_set = {code_set_group}
     GROUP BY
@@ -81,6 +70,11 @@ WITH dx_case_inclusion_criteria_1 AS (
   WHERE
     DATETIME_DIFF(DATETIME(visit_start_datetime), DATETIME(lag), DAY) >= 30
     AND lag is not NULL
+    AND visit_occurrence_id IN (SELECT visit_occurrence_id
+                                    FROM {database}.visit_occurrence
+                                    WHERE visit_concept_id IN (9201, 9203)
+                                    GROUP BY visit_occurrence_id
+                                    HAVING COUNT(DISTINCT visit_occurrence_id) >= 1)
   GROUP BY person_id, code_set),
 
 dx_case_inclusion_criteria_2 AS (
@@ -98,7 +92,7 @@ dx_case_inclusion_criteria_2 AS (
   GROUP BY 
     v.person_id, code_set
   HAVING 
-    COUNT(v.visit_concept_id) >= 1
+    COUNT(v.visit_occurrence_id) >= 1
     AND COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
@@ -133,7 +127,8 @@ dx_case_exclusion_criteria_1 AS (
 )
   
 SELECT * FROM
-(SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE_TYPE1' AS cohort_type FROM ((SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
+(SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE_TYPE1' AS cohort_type FROM (
+(SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
   UNION DISTINCT 
  SELECT person_id, code_set FROM dx_case_inclusion_criteria_2)
   EXCEPT DISTINCT
