@@ -98,7 +98,7 @@ dx_case_exclusion_criteria_1 AS (
    GROUP BY
       co.person_id, code_set
    HAVING
-     COUNT(DISTINCT co.condition_concept_id) >= 3
+     COUNT(DISTINCT co.condition_concept_id) > 1
 )
 
 SELECT * FROM
