@@ -7,7 +7,11 @@ _Informatics Team_
 [Sara Deakyne Davies](https://github.com/saradeakyne), [Michael G. Kahn](https://github.com/mgkahn), [Lawrence E. Hunter](https://github.com/LEHunter)
 
 _Clinical Team_  
-[Tellen D. Bennett](https://github.com/tdbennett), [Jordan Wyrwa](https://github.com/jwyrwa), [Katy Trinkley](https://github.com/trinklek), [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Amanda Van Matre](https://github.com/avanmatre), [Catherine Derington](https://github.com/deringtonc), [Emily Swenson](https://github.com/emswen), [Kelsey Andrews](https://github.com/kandrews11), Stanley J. Szefler
+- Clinicians  
+[Tellen D. Bennett](https://github.com/tdbennett), [Jordan Wyrwa](https://github.com/jwyrwa), [James A. Feinstein](https://github.com/jamesfeinstein), Blake Martin, Jessica Sinclair, [Amanda Van Matre](https://github.com/avanmatre), [Catherine Derington](https://github.com/deringtonc), [Emily Swenson](https://github.com/emswen), [Kelsey Andrews](https://github.com/kandrews11), Stanley J. Szefler  
+
+- Pharmacists  
+[Katy Trinkley](https://github.com/trinklek), [Catherine Derington](https://github.com/deringtonc), [Whitley Yi](https://github.com/WhitleyMcCall), Jessica Sinclair, and [Amanda Van Matre](https://github.com/avanmatre) 
 
 _Translational Research Team_  
 [Adrianne L. Stefanski](https://github.com/stefanskial), [Nicole Vasilevsky](https://github.com/nicolevasilevsky),
