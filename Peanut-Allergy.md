@@ -10,13 +10,13 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/eanut-Aller
 ### Cohort Criteria
 **Case Criteria:**  
 _CASE TYPE 1_
-- **all_case_inclusion_criteria_1:** Presence of ANY mention of "peanut" ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=2:2); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=3:3); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=4:4); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=7:7); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=16:16) - criteria # 1)     
+- **all_case_inclusion_criteria_1:** Presence of >=1 mention of "peanut" ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=2:2); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=3:3); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=4:4); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=7:7); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=16:16) - criteria # 1)     
 - **mx_case_inclusion_criteria_1:** Presence of quantitative immunoassay testing performed (RAST) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=5:6) - criteria # 2)      
-- **px_inclusion_criteria_1:** Presence of Allergen specific IgE, quantitative ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=15:15) - criteria # 3)
+- **px_inclusion_criteria_1:** Presence of >=1 Allergen specific IgE, quantitative ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=15:15) - criteria # 3)
 
 _CASE TYPE 2_
-- **all_case_inclusion_criteria_1:** Presence of ANY mention of "peanut" ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=2:2); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=3:3); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=4:4); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=7:7); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=16:16) - criteria # 1)      
-- Presence of >1 of various allergy testing procedures:
+- **all_case_inclusion_criteria_1:** Presence of >= 1 mention of "peanut" ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=2:2); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=3:3); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=4:4); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=7:7); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=16:16) - criteria # 1)      
+- Presence of >= 1 of various allergy testing procedures:
   - **px_inclusion_criteria_2:** Percutaneous (scratch, prick, or puncture test) ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=13:14) - criteria # 4)    
   - **px_inclusion_criteria_3:** Intracutaneous or intradermal test ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=9:12) - criteria # 5)   
   - **px_inclusion_criteria_4:** Food ingestion challenge ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750&range=8:8) - criteria # 6)   
@@ -157,7 +157,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 1
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 px_case_inclusion_criteria_3 AS (
@@ -171,7 +171,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 1
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 px_case_inclusion_criteria_4 AS (
@@ -185,7 +185,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 1
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )
 
 SELECT * FROM
