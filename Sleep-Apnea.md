@@ -12,7 +12,9 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sleep-Apnea
 
 > "The computable phenotype can be cross-referenced against the following to increase specificity: AHI (sleep lab report) >= 5 or HCPCS code E0601 (CPAP) or E0470 or E0471 (BIPAP) or A7034 (CPAP mask) or HCPCS A9270 or E)486 (Mandibular devices) or CPT 95811 (CPAP titration) or CPT 95811 (Split night CPAP titration)" [Phenotype Definition](https://phekb.org/phenotype/240).
 
-   [**GitHub issue #13:**](https://github.com/callahantiff/PheKnowVec/issues/13) - _"Do not use CPT codes in cohort selection, instead use them for performing a sensitivity analysis looking at requiring the HCPCS codes with the goal of improving the phenotype for subsequent users"_
+   [**GitHub issue #13:**](https://github.com/callahantiff/PheKnowVec/issues/13)  
+   > Do not use CPT codes in cohort selection, instead use them for performing a sensitivity analysis looking at 
+   > requiring the HCPCS codes with the goal of improving the phenotype for subsequent users
 
 <br>
 
