@@ -287,8 +287,8 @@ Given the definitions above, the following code sets will be constructed and com
 To demonstrate the [generalizability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#generalizability), [translatability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#translatability), and [scalability](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript:-Analysis-and-Evaluation-Plan#scalability) of PheKnowVec, we will perform several experiments drawing from the following four categories:
  
 - <u>Phenotype Cohort Assignment</u>: patients will be assigned to a cohorts in two ways:  
-    1. Having <u>>=</u>1 occurrence of 1 or more codes specified by the inclusion criteria in the phenotype definition (_Phenotype Codes_)   
-        - **Exception:** If the phenotype has a control group, then the presence <u>>=</u>1 occurrence of 1 or more exclusion criteria in the phenotype definition is also used.    
+    1. Having <u>></u>=1 occurrence of 1 or more codes specified by the inclusion criteria in the phenotype definition (_Phenotype Codes_)   
+        - **Exception:** If the phenotype has a control group, then the presence <u>></u>=1 occurrence of 1 or more exclusion criteria in the phenotype definition is also used.    
     2. Having the codes and meeting logic specified in the phenotype definition (_Phenotype Definitions_)
 - <u>Cohort Group</u>: cases vs. controls 
 - <u>Code Sets</u>: each of the code sets defined in [Table 2](https://github.com/callahantiff/PheKnowVec/wiki/Initial-Manuscript%3A-Analysis-and-Evaluation-Plan/_edit#code-sets)
