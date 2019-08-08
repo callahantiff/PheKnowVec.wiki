@@ -8,7 +8,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sleep-Apnea
 
 ### Cohort Criteria
 **Case Criteria:**  
-- Presence of >1 specific sleep apnea codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=2122319888&range=2:5) - criteria # 1)
+- Presence of >= 1 specific sleep apnea codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=2122319888&range=2:5) - criteria # 1)
 
 > "The computable phenotype can be cross-referenced against the following to increase specificity: AHI (sleep lab report) >= 5 or HCPCS code E0601 (CPAP) or E0470 or E0471 (BIPAP) or A7034 (CPAP mask) or HCPCS A9270 or E)486 (Mandibular devices) or CPT 95811 (CPAP titration) or CPT 95811 (Split night CPAP titration)" [Phenotype Definition](https://phekb.org/phenotype/240).
 
@@ -40,7 +40,7 @@ WITH dx_case_inclusion_criteria_1 AS (
    GROUP BY
       co.person_id, code_set
    HAVING
-     COUNT(DISTINCT co.condition_concept_id) > 1
+     COUNT(DISTINCT co.condition_concept_id) >= 1
 )
   
 SELECT person_id, code_set, 'SLEEPAPNEA_CASE' AS cohort_type FROM (
