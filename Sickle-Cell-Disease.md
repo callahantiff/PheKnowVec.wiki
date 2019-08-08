@@ -122,7 +122,7 @@ dx_case_exclusion_criteria_1 AS (
     COUNT(DISTINCT co.condition_concept_id) > b.trait_count
 )
   
-SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE_TYPE1' AS cohort_type FROM (
+SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE' AS cohort_type FROM (
   SELECT person_id, code_set FROM dx_case_inclusion_criteria_1
    WHERE person_id IN (SELECT person_id FROM visit_inclusion_criteria_1)
   EXCEPT DISTINCT
