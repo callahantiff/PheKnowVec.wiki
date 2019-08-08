@@ -8,6 +8,7 @@ ______
 _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell-Disease/#sql-query) to identify the cohort below and note that the mapping between the bolded words at the beginning of each of the case criteria and the named query chunks_
 
 ### Cohort Criteria
+### Cohort Criteria
 **Case Criteria:**  
 - **dx_case_inclusion_criteria_1:** Presence of codes for sickle cell disease in the problem list, medical history, as a primary diagnosis at encounter, non-primary diagnosis at encounter, or as a discharge diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=285207213&range=2:9) - criteria # 1)  
   - Outpatient (`visit_concept_id = 9202`) 
@@ -33,7 +34,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Sickle-Cell
 
 COHORT | CHUNK | LOGICAL OPERATOR   
  -- | :--: | :--: 
-CASE | dx_case_inclusion_criteria_1 | OR
+CASE | dx_case_inclusion_criteria_1 | AND
 CASE | visit_inclusion_criteria_1 | AND
 CASE | dx_case_exclusion_criteria_1 | --- 
 ______
@@ -52,7 +53,7 @@ WITH dx_case_inclusion_criteria_1 AS (
     CHCO_DeID_Oct2018.SICKLECELLDISEASE_COHORT_VARS cohort
   WHERE 
     co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
-    AND cohort.standard_code_set = 'fuzzy_syn_desc_stand_none_desc'
+    AND cohort.standard_code_set = {code_set_group}
     GROUP BY co.person_id, cohort.standard_code_set
   HAVING
     COUNT(DISTINCT co.condition_concept_id) >= 1
@@ -108,7 +109,7 @@ dx_case_exclusion_criteria_1 AS (
      WHERE co.visit_occurrence_id = v.visit_occurrence_id 
       AND co.condition_concept_id = CAST(cohort.standard_concept_id AS int64) 
       AND cohort.phenotype_definition_number = 2 
-      AND cohort.standard_code_set = 'fuzzy_syn_desc_stand_none_desc'
+      AND cohort.standard_code_set = {code_set_group}
      GROUP BY 
       v.person_id, code_set) b
     ON v.person_id = b.person_id
@@ -128,4 +129,5 @@ SELECT person_id, code_set, 'SICKLECELLDISEASE_CASE_TYPE1' AS cohort_type FROM (
   SELECT person_id, code_set FROM dx_case_exclusion_criteria_1)
 ;
 ```
+
 This query can can also be accessed via a GitHub Gist [here](https://gist.github.com/callahantiff/c65b07dd8bb5ec0575701ce02d8cb750)
