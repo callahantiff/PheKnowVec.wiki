@@ -21,7 +21,7 @@ _CASE TYPE 2B: No pathology report, treatment is interventional radiology_
 - **dx_case_inclusion_criteria_1:** Presence of an appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A2:J5) - criteria # 1)     
 - **px_case_inclusion_criteria_1:** Presence of an interventional Radiology code ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A89:J93) - criteria # 5)      
 - **dx_case_exclusion_criteria_1:** NOT presence of an appendicitis comorbidity in same encounter as appendicitis diagnosis ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A57:J88) - criteria # 3)      
-- **rx_case_exclusion_criteria_2:** NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40) - criteria # 6)
+- **rx_case_exclusion_criteria_1:** NOT Presence of systemic antibiotics (>2 days treatment, starting on encounter of appendicitis diagnosis) ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A12:J40) - criteria # 6)
 
 _CASE TYPE 3: Reported history of appendicitis/appendectomy, without history of incidental appendectomy_
 - **all_case_inclusion_criteria_1:** Presence of history of appendicitis reported ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A6:J8); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A9:J11);[measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A41:J43); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A44:J46);[procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A54:J56) - criteria # 7)       
@@ -35,7 +35,7 @@ _CONTROL TYPE 1: Pediatric patients_
 - **dx_control_exclusion_criteria_1:** NOT presence of exclusionary codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=368505361&range=A94:J114) - criteria # 10)
 
 _CONTROL TYPE 2: Adult patients_
-- **visit_control_inclusion_criteria_1:** Presence of at least 2 primary care/medical home visits between ages 20-40 years (inclusive)   
+- **visit_criteria_1:** Presence of at least 2 primary care/medical home visits between ages 20-40 years (inclusive)   
   - Visit_occurrence (`visit_admitting_type`)
     - Home/Self-Care (`44814675`)  
     - Ambulatory visit (`44814672`)  
@@ -67,7 +67,7 @@ CASE TYPE 3 | px_case_exclusion_criteria_2 | ---
 CONTROL_TYPE 1 | all_control_exclusion_criteria_1 | AND
 CONTROL_TYPE 1 |  px_control_exclusion_criteria_1 | ---  
   |  |  |   
-CONTROL_TYPE 2 | visit_control_inclusion_criteria_1 | AND
+CONTROL_TYPE 2 | visit_criteria_1 | AND
 CONTROL_TYPE 2 | all_control_exclusion_criteria_1 | AND
 CONTROL_TYPE 2 | dx_control_exclusion_criteria_1 | ---
 
@@ -137,7 +137,7 @@ GROUP BY
   de.person_id, cohort.standard_code_set, de.drug_exposure_end_datetime, de.drug_exposure_order_datetime
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
-  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), DAY) >= 2
+  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), DAY) > 2
 ),
 
 dx_case_exclusion_criteria_1 AS (
