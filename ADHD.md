@@ -11,19 +11,19 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/ADHD#sql-qu
 **Case Criteria:**  
 _CASE TYPE 1_
 - **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)  
-- **dx_case_inclusion_criteria_1:** Presence of at least 1 relevant code in >1 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1) 
+- **dx_case_inclusion_criteria_1:** Presence of at least 1 relevant code in 1 or more in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1) 
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
     - Hospitals, General Acute Care Hospital (`38004279`)
     - Skilled Nursing Facility (`8863`)
     - Hospice (`8546`)   
-- **rx_case_inclusion_criteria_1:** Presence of >=1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2)   
+- **rx_case_inclusion_criteria_1:** Presence of >= 1 prescriptions of ADHD-related medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A10:J140) - criteria # 2)   
 - **dx_case_exclusion_criteria_1:** NOT presence of ANY exclusionary diagnosis codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A141:J640) - criteria # 3)
 
 _CASE TYPE 2_
 - **age_criteria_1:** Patient is 1460 days or older (age at earliest diagnosis of ADHD)   
-- **dx_case_inclusion_criteria_2:** Presence of at least 1 relevant code >2 in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  
+- **dx_case_inclusion_criteria_2:** Presence of at least 1 relevant code on 2 or more in-person visits, on separate calendar days ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2:J9) - criteria # 1)  
   - In-person visits (`visit_admitting_source_concept_id`):
     - Ambulatory visit (`44814672`)
     - Emergency Room - Hospital (`8870`)
@@ -36,10 +36,10 @@ _CASE TYPE 2_
                                                   	
 **Control Criteria:**
 - **age_criteria_2:** Patient is 1460 days or older (age at earliest diagnosis)    
-- **visit_criteria_1:** Presence of ANY visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)    
-- **rx_control_exclusion_criteria_1:** NOT presence of ANY medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)   
-- **dx_control_exclusion_criteria_1:** NOT presence of ANY codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)   
-- **dx_control_exclusion_criteria_2:** NOT presence of ANY ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)  
+- **visit_criteria_1:** Presence of 2 or more visits in the last five years (of last day in record -- latest `visit_end_date` in EHR)    
+- **rx_control_exclusion_criteria_1:** NOT presence of >= 1 medication addressing psychiatric, neurological or related disorders ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A2034:J2151) - criteria # 4)   
+- **dx_control_exclusion_criteria_1:** NOT presence of >= 1 codes addressing psychiatric, neurological or related disorders ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=A641:J2025) - criteria # 5)   
+- **dx_control_exclusion_criteria_2:** NOT presence of >= 1 ADHD or hyperkinesias codes ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=0&range=2026:2033) - criteria # 6)  
 
 <br> 
 
@@ -113,7 +113,7 @@ GROUP BY
   co.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1 
-  AND COUNT(DISTINCT v.visit_start_date) > 1
+  AND COUNT(DISTINCT v.visit_start_date) >= 1
 ),
 
 rx_case_inclusion_criteria_1 AS (
@@ -142,7 +142,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_case_inclusion_criteria_2 AS (
@@ -161,7 +161,7 @@ GROUP BY
   co.person_id, cohort.standard_code_set
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1 
-  AND COUNT(DISTINCT v.visit_start_date) > 2
+  AND COUNT(DISTINCT v.visit_start_date) >= 2
 ),
 
 age_criteria_2 AS (
@@ -184,6 +184,7 @@ GROUP BY
   v.person_id, v.visit_end_datetime 
 HAVING
   DATETIME(visit_end_datetime) >= DATETIME_ADD((SELECT DATETIME(MAX(visit_end_datetime)) FROM {database}.visit_occurrence), INTERVAL -5 YEAR)
+  AND COUNT(DISTINCT v.visit_start_date) >= 2
 ),
 
 rx_control_exclusion_criteria_1 AS (
@@ -197,7 +198,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_1 AS (
@@ -211,7 +212,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_2 AS (
@@ -225,7 +226,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 )
 
 SELECT * FROM
