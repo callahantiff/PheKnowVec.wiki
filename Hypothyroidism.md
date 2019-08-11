@@ -12,9 +12,9 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Hypothyroid
 - **dx_case_inclusion_criteria_1:** Presence of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=2:8) - criteria # 0)   
 - **mx_case_inclusion_criteria_1:** Presence of Abnormal TSH (>5.0)/FT4 (<0.5) - lab results ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=20:25) - criteria 1 and 2)    
 - **mxrx_case_inclusion_criteria_1:** Require:  
-  - Greater than 2 instances of medication, with >3 months between the first and last instance of the medication occurrence ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3)    
-  - Greater than 2 instances of lab, with >3 months between the first and last instance of the lab occurrence ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4)       
-  - 1 medication ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3) and 1 lab ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4), with >3 months between the first and last instance of the medication or lab occurrence   
+  - At least 2 instances of medication, with >= 3 months between the first and last instance of the medication occurrence ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3)    
+  - At least 2 instances of lab, with >= 3 months between the first and last instance of the lab occurrence ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4)       
+  - At least 1 medication ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=9:19) - criteria # 3) and at least 1 lab ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=26:43) - criteria # 4), with >= 3 months between the first and last instance of the medication or lab occurrence   
 - **dx_case_exclusion_criteria_1:** NOT presence of secondary causes of hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=87:90) - criteria # 5)     
 - **dx_case_exclusion_criteria_2:** NOT presence of other thyroid diseases ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=44:57); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=91:99) - criteria # 6)      
 - **px_case_exclusion_criteria_1:** NOT presence of ANY radiation therapy codes that proceeds hypothyroidism dx ([CPT codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=157:217) - criteria # 11)     
@@ -31,8 +31,8 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Hypothyroid
 
 **Control Criteria:**   
 - **mx_control_inclusion_criteria_1:** Have a normal TSH (0.5 – 5) and a normal FT4 (0.5-1.2; if checked) ([measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=232:237) - criteria # 14 and criteria # 15)      
-- **visit_criteria_1:** Presence of >2 past medical history sections (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
-- **mx_control_inclusion_criteria_2:** Presence of >2 medication lists (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
+- **visit_criteria_1:** Presence of >= 2 past medical history sections (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
+- **mx_control_inclusion_criteria_2:** Presence of >= 2 medication lists (could substitute two non-acute clinic visits or requirement for annual physical; `visit_admitting_source_concept_id == Ambulatory visit (44814672)`)    
 - **dx_control_exclusion_criteria_1:** NOT presence of ANY billing codes for hypothyroidism ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=238:244) - criteria # 16)    
 - **mx_control_exclusion_criteria_1:** NOT presence of ANY evidence of thyroid altering medications ([drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=316:332) - criteria # 17)      
 - **all_control_exclusion_criteria_1:** NOT presence of ANY cause of hypothyroidism or hyperthyroidism ([condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=303:304); [drug strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=314:315); [measurement strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=333:334); [observation strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=335:336); [procedure strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=910431339&range=413:414) - criteria # 18)     
@@ -86,7 +86,6 @@ ______
 
 ### SQL Query
 ```sql
-
 WITH dx_case_inclusion_criteria_1 AS (
   SELECT co.person_id, cohort.standard_code_set AS code_set
   FROM 
@@ -264,7 +263,7 @@ dx_case_exclusion_criteria_2 AS (
     AND cohort.standard_code_set = {code_set_group}
   GROUP BY co.person_id, cohort.standard_code_set
   HAVING
-    COUNT(DISTINCT co.condition_concept_id) > 0
+    COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 px_case_exclusion_criteria_1 AS (
@@ -308,7 +307,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 rx_case_exclusion_criteria_2 AS (
@@ -322,7 +321,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set
 HAVING
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 ),
 
 dxmx_case_exclusion_criteria_1 AS (
@@ -355,7 +354,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
   UNION ALL
@@ -387,7 +386,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12)  
   INTERSECT DISTINCT  
@@ -419,7 +418,7 @@ WHERE
  AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12  
   UNION ALL 
@@ -451,7 +450,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), MONTH) <= 6
   AND DATETIME_DIFF(DATETIME(cont1.visit_end_datetime), DATETIME(v.visit_end_datetime), MONTH) >= 12
 )),
@@ -473,7 +472,7 @@ FROM
   GROUP BY 
     de.person_id, cohort.standard_code_set, v.visit_end_datetime
   HAVING 
-    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
+    COUNT(DISTINCT de.drug_concept_id) >= 1) cont1,
   {database}.drug_exposure de,
   {database}.visit_occurrence v,
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort
@@ -485,7 +484,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
  UNION ALL
 SELECT de.person_id, cohort.standard_code_set AS code_set 
@@ -503,7 +502,7 @@ FROM
   GROUP BY 
     m.person_id, cohort.standard_code_set, v.visit_end_datetime
   HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
+    COUNT(DISTINCT m.measurement_concept_id) >= 1) cont1,
   {database}.drug_exposure de,
   {database}.visit_occurrence v,
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort
@@ -515,7 +514,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6)
 UNION ALL
 (SELECT m.person_id, cohort.standard_code_set AS code_set 
@@ -533,7 +532,7 @@ FROM
   GROUP BY 
     de.person_id, cohort.standard_code_set, v.visit_end_datetime
   HAVING 
-    COUNT(DISTINCT de.drug_concept_id) > 0) cont1,
+    COUNT(DISTINCT de.drug_concept_id) >= 1) cont1,
   {database}.measurement m,
   {database}.visit_occurrence v,
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort
@@ -545,7 +544,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6
   UNION ALL
  SELECT m.person_id, cohort.standard_code_set AS code_set 
@@ -563,7 +562,7 @@ FROM
   GROUP BY 
     m.person_id, cohort.standard_code_set, v.visit_end_datetime
   HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0) cont1,
+    COUNT(DISTINCT m.measurement_concept_id) >= 1) cont1,
   {database}.measurement m,
   {database}.visit_occurrence v,
   {database}.HYPOTHYROIDISM_COHORT_VARS cohort
@@ -575,7 +574,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY m.person_id, cohort.standard_code_set, v.visit_end_datetime, cont1.visit_end_datetime
 HAVING
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(v.visit_end_datetime), DATETIME(cont1.visit_end_datetime), WEEK) <= 6)
 ),
 
@@ -594,7 +593,7 @@ SELECT m.person_id, cohort.standard_code_set AS code_set
   GROUP BY 
     m.person_id, cohort.standard_code_set
   HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0
+    COUNT(DISTINCT m.measurement_concept_id) >= 1
  INTERSECT DISTINCT
  SELECT m.person_id, cohort.standard_code_set AS code_set 
   FROM 
@@ -609,7 +608,7 @@ SELECT m.person_id, cohort.standard_code_set AS code_set
   GROUP BY 
     m.person_id, cohort.standard_code_set
   HAVING 
-    COUNT(DISTINCT m.measurement_concept_id) > 0)
+    COUNT(DISTINCT m.measurement_concept_id) >= 1)
 ),
 
 visit_criteria_1 AS (
@@ -646,7 +645,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 mx_control_exclusion_criteria_1 AS (
@@ -661,7 +660,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 ),
 
 all_control_exclusion_criteria_1 AS (
@@ -677,7 +676,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION ALL
 SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
@@ -690,7 +689,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION ALL
 SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
@@ -703,7 +702,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION ALL
 SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
@@ -716,7 +715,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION ALL
 SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
@@ -729,7 +728,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 px_control_exclusion_criteria_1 AS (
@@ -744,7 +743,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 px_control_exclusion_criteria_2 AS (
@@ -759,7 +758,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_2 AS (
@@ -774,7 +773,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 )
 
 SELECT * FROM
