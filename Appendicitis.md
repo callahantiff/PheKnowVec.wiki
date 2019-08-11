@@ -151,7 +151,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 px_case_exclusion_criteria_1 AS (
@@ -165,7 +165,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 px_case_inclusion_criteria_1 AS (
@@ -276,7 +276,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ),
 
 all_control_exclusion_criteria_1 AS (
@@ -292,7 +292,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -305,7 +305,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -318,7 +318,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -331,7 +331,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -344,7 +344,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 dx_control_exclusion_criteria_1 AS (
@@ -358,7 +358,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 visit_criteria_1 AS (
