@@ -26,6 +26,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Steroid-Ind
 <br>
 
 **Control Criteria:**   
+- Not a case  
 - **rx_control_inclusion_criteria_1:** Presence of ANY corticosteroid (no minimum dose, IV (`de.route_concept_id==4171047`), IM (`de.route_concept_id==4302612`) or PO (`de.route_concept_id==4132161`) ≥ 14 days cumulative) ([medication strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273&range=255:277) - criteria # 10)     
 - **rx_control_exclusion_criteria_1:** NOT presence of bisphosphonates ([medication strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273&range=375:396) - criteria # 11)   
 - **dx_control_exclusion_criteria_1:** NOT presence of Alcohol Abuse ([ICD9 codes](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273&range=347:374); [condition strings](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=840834273&range=482:482) - criteria # 12)   
@@ -43,7 +44,7 @@ _See the [SQL query](https://github.com/callahantiff/PheKnowVec/wiki/Steroid-Ind
 COHORT | CHUNK | LOGICAL OPERATOR   
  -- | :--: | :--: 
 CASE | rx_case_inclusion_criteria_1 | AND
-CASE | dx_case_inclusion_criteria_1 | AND
+CASE | dx_case_inclusion_criteria_1 | OR
 CASE | all_case_inclusion_criteria_1 | AND
 CASE | dx_case_exclusion_criteria_1 | AND
 CASE | dx_case_exclusion_criteria_2 | AND
@@ -194,7 +195,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_case_exclusion_criteria_2 AS (
@@ -208,7 +209,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_case_exclusion_criteria_3 AS (
@@ -222,7 +223,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 all_case_exclusion_criteria_1 AS (
@@ -238,7 +239,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -251,7 +252,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -264,7 +265,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -277,7 +278,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -290,7 +291,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 all_case_exclusion_criteria_2 AS (
@@ -306,7 +307,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -319,7 +320,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -332,7 +333,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -345,7 +346,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -358,7 +359,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 all_case_exclusion_criteria_3 AS (
@@ -374,7 +375,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -387,7 +388,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -400,7 +401,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -413,7 +414,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -426,7 +427,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 rx_control_inclusion_criteria_1 AS (
@@ -458,7 +459,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_1 AS (
@@ -472,7 +473,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_2 AS (
@@ -486,7 +487,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 dx_control_exclusion_criteria_3 AS (
@@ -500,7 +501,7 @@ WHERE
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 ),
 
 all_control_exclusion_criteria_1 AS (
@@ -516,7 +517,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -529,7 +530,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -542,7 +543,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -555,7 +556,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -568,7 +569,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 all_control_exclusion_criteria_2 AS (
@@ -584,7 +585,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -597,7 +598,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -610,7 +611,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -623,7 +624,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -636,7 +637,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 )),
 
 all_control_exclusion_criteria_3 AS (
@@ -652,7 +653,7 @@ WHERE
 GROUP BY 
   co.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT co.condition_concept_id) > 0
+  COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
 SELECT de.person_id
 FROM 
@@ -665,7 +666,7 @@ WHERE
 GROUP BY 
   de.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT de.drug_concept_id) > 0
+  COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
 SELECT m.person_id
 FROM 
@@ -678,7 +679,7 @@ WHERE
 GROUP BY 
   m.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT m.measurement_concept_id) > 0
+  COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
 SELECT o.person_id
 FROM 
@@ -691,7 +692,7 @@ WHERE
 GROUP BY 
   o.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT o.observation_concept_id) > 0
+  COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
 SELECT pr.person_id
 FROM 
@@ -704,7 +705,7 @@ WHERE
 GROUP BY 
   pr.person_id, cohort.standard_code_set
 HAVING 
-  COUNT(DISTINCT pr.procedure_concept_id) > 0
+  COUNT(DISTINCT pr.procedure_concept_id) >= 1
 ))
 
 SELECT * FROM
@@ -748,6 +749,24 @@ SELECT * FROM
       SELECT person_id, code_set FROM all_control_exclusion_criteria_2
       INTERSECT DISTINCT
       SELECT person_id, code_set FROM all_control_exclusion_criteria_3))
+WHERE person_id NOT IN (
+    (SELECT person_id FROM rx_case_inclusion_criteria_1
+      INTERSECT DISTINCT 
+     (SELECT person_id FROM dx_case_inclusion_criteria_1
+      UNION DISTINCT 
+     SELECT person_id FROM all_case_inclusion_criteria_1))
+       EXCEPT DISTINCT
+     (SELECT person_id FROM dx_case_exclusion_criteria_1
+       INTERSECT DISTINCT
+      SELECT person_id FROM dx_case_exclusion_criteria_2
+       INTERSECT DISTINCT
+      SELECT person_id FROM dx_case_exclusion_criteria_3
+       INTERSECT DISTINCT
+      SELECT person_id FROM all_case_exclusion_criteria_1
+       INTERSECT DISTINCT
+      SELECT person_id FROM all_case_exclusion_criteria_2
+       INTERSECT DISTINCT
+      SELECT person_id FROM all_case_exclusion_criteria_3))
    GROUP BY person_id, code_set, cohort_type)
 ;
 ```
