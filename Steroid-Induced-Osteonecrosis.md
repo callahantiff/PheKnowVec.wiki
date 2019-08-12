@@ -80,10 +80,10 @@ WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND cohort.phenotype_definition_number = 1
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY
-  de.person_id, code_set, de.drug_exposure_order_datetime, de.drug_exposure_end_datetime
+  de.person_id, code_set, de.drug_exposure_start_datetime, de.drug_exposure_end_datetime
 HAVING
   COUNT(DISTINCT de.drug_concept_id) >= 1
-  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), day) >= 14
+  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_start_datetime), day) >= 14
 ),
 
 dx_case_inclusion_criteria_1 AS (
@@ -107,10 +107,10 @@ WHERE
   AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 1
   AND cohort.standard_code_set = {code_set_group}
-GROUP BY de.person_id, code_set, de.drug_exposure_end_datetime, de.drug_exposure_order_datetime, cont.cond_start_date
+GROUP BY de.person_id, code_set, de.drug_exposure_start_datetime, de.drug_exposure_end_datetime, cont.cond_start_date
 HAVING
   COUNT(DISTINCT de.drug_concept_id) >= 1
-  AND cont.cond_start_date >= min(DATETIME(de.drug_exposure_order_datetime))
+  AND cont.cond_start_date >= min(DATETIME(de.drug_exposure_start_datetime))
   AND cont.cond_start_date <= DATETIME_ADD(DATETIME(max(de.drug_exposure_end_datetime)), INTERVAL 1 YEAR)
 ),
 
@@ -438,10 +438,10 @@ WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND cohort.phenotype_definition_number = 10
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY
-  de.person_id, code_set, de.drug_exposure_order_datetime, de.drug_exposure_end_datetime
+  de.person_id, code_set, de.drug_exposure_start_datetime, de.drug_exposure_end_datetime
 HAVING
   COUNT(DISTINCT de.drug_concept_id) >= 1
-  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), day) >= 14
+  AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_start_datetime), day) >= 14
 ),
 
 rx_control_exclusion_criteria_1 AS (
