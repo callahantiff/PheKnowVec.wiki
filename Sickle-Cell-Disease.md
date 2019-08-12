@@ -74,8 +74,6 @@ visit_inclusion_criteria_1 AS (
       AND v1.visit_start_datetime < v2.visit_start_datetime
       AND DATETIME_DIFF(DATETIME(v2.visit_start_datetime), DATETIME(v1.visit_start_datetime), DAY) >= 30
       GROUP BY v1.person_id, v1.visit_start_datetime, v2.visit_start_datetime
-    HAVING
-      COUNT(DISTINCT v1.visit_occurrence_id) >= 2
     ORDER BY
       v1.visit_start_datetime, v2.visit_start_datetime)
   
