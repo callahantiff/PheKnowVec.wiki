@@ -74,7 +74,6 @@ WITH rx_case_inclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
 FROM 
   {database}.drug_exposure de, 
-  {database}.concept c, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
 WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
@@ -433,7 +432,6 @@ rx_control_inclusion_criteria_1 AS (
 SELECT de.person_id, cohort.standard_code_set AS code_set 
 FROM 
   {database}.drug_exposure de, 
-  {database}.concept c, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
 WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
