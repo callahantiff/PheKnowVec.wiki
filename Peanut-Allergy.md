@@ -191,12 +191,12 @@ HAVING
 SELECT * FROM
   (SELECT person_id, code_set, 'PEANUTALLERGY_CASE_TYPE1' AS cohort_type
     FROM (
-    (SELECT person_id, code_set FROM all_case_inclusion_criteria_1
+    SELECT person_id, code_set FROM all_case_inclusion_criteria_1
       INTERSECT DISTINCT 
-     SELECT person_id, code_set FROM mx_case_inclusion_criteria_1)
+     (SELECT person_id, code_set FROM mx_case_inclusion_criteria_1
       UNION DISTINCT
       SELECT person_id, code_set FROM px_case_inclusion_criteria_1)
-   GROUP BY person_id, code_set, cohort_type)
+   GROUP BY person_id, code_set, cohort_type))
 
   UNION ALL
 
