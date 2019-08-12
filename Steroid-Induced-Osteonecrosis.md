@@ -116,7 +116,7 @@ HAVING
 ),
 
 all_case_inclusion_criteria_1 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -226,7 +226,7 @@ HAVING
 ),
 
 all_case_exclusion_criteria_1 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -294,7 +294,7 @@ HAVING
 )),
 
 all_case_exclusion_criteria_2 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -362,7 +362,7 @@ HAVING
 )),
 
 all_case_exclusion_criteria_3 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -503,7 +503,7 @@ HAVING
 ),
 
 all_control_exclusion_criteria_1 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -571,7 +571,7 @@ HAVING
 )),
 
 all_control_exclusion_criteria_2 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
@@ -639,7 +639,7 @@ HAVING
 )),
 
 all_control_exclusion_criteria_3 AS (
-SELECT person_id, {code_set_group} AS code_set FROM
+SELECT person_id, code_set FROM
 (SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
