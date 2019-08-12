@@ -716,15 +716,15 @@ SELECT * FROM
      SELECT person_id, code_set FROM all_case_inclusion_criteria_1))
        EXCEPT DISTINCT
      (SELECT person_id, code_set FROM dx_case_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM dx_case_exclusion_criteria_2
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM dx_case_exclusion_criteria_3
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM all_case_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM all_case_exclusion_criteria_2
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM all_case_exclusion_criteria_3))
    GROUP BY person_id, code_set, cohort_type)
 
@@ -735,17 +735,17 @@ SELECT * FROM
     (SELECT person_id, code_set FROM rx_control_inclusion_criteria_1)
        EXCEPT DISTINCT
      (SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
-       UINTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_2
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_3
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM all_control_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id, code_set FROM all_control_exclusion_criteria_2
-      INTERSECT UNION
+      UNION DISTINCT
       SELECT person_id, code_set FROM all_control_exclusion_criteria_3))
 
 -- making sure no control patient is also a case
@@ -757,15 +757,15 @@ WHERE person_id NOT IN (
      SELECT person_id FROM all_case_inclusion_criteria_1))
        EXCEPT DISTINCT
      (SELECT person_id FROM dx_case_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id FROM dx_case_exclusion_criteria_2
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id FROM dx_case_exclusion_criteria_3
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id FROM all_case_exclusion_criteria_1
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id FROM all_case_exclusion_criteria_2
-       INTERSECT UNION
+       UNION DISTINCT
       SELECT person_id FROM all_case_exclusion_criteria_3))
    GROUP BY person_id, code_set, cohort_type)
 ;
