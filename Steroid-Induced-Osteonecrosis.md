@@ -76,13 +76,12 @@ FROM
   {database}.drug_exposure de, 
   {database}.concept c, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
-WHERE de.route_concept_id = c.concept_id 
-  AND de.route_concept_id IN (4132161, 4171047, 4302612)
+WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 1
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY
-  de.person_id, code_set, de.drug_exposure_end_datetime, de.drug_exposure_order_datetime
+  de.person_id, code_set, de.drug_exposure_order_datetime, de.drug_exposure_end_datetime
 HAVING
   COUNT(DISTINCT de.drug_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), day) >= 14
@@ -118,7 +117,7 @@ HAVING
 
 all_case_inclusion_criteria_1 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -131,7 +130,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -144,7 +143,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -157,7 +156,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -170,7 +169,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -228,7 +227,7 @@ HAVING
 
 all_case_exclusion_criteria_1 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -241,7 +240,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -254,7 +253,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -267,7 +266,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -280,7 +279,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -296,7 +295,7 @@ HAVING
 
 all_case_exclusion_criteria_2 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -309,7 +308,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -322,7 +321,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -335,7 +334,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -348,7 +347,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -364,7 +363,7 @@ HAVING
 
 all_case_exclusion_criteria_3 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -377,7 +376,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -390,7 +389,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -403,7 +402,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -416,7 +415,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -436,13 +435,12 @@ FROM
   {database}.drug_exposure de, 
   {database}.concept c, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
-WHERE de.route_concept_id = c.concept_id 
-  AND de.route_concept_id IN (4132161, 4171047, 4302612)
+WHERE de.route_concept_id IN (4132161, 4171047, 4302612)
   AND de.drug_concept_id = CAST(cohort.standard_concept_id AS int64) 
   AND cohort.phenotype_definition_number = 10
   AND cohort.standard_code_set = {code_set_group}
 GROUP BY
-  de.person_id, code_set, de.drug_exposure_end_datetime, de.drug_exposure_order_datetime
+  de.person_id, code_set, de.drug_exposure_order_datetime, de.drug_exposure_end_datetime
 HAVING
   COUNT(DISTINCT de.drug_concept_id) >= 1
   AND DATETIME_DIFF(DATETIME(de.drug_exposure_end_datetime), DATETIME(de.drug_exposure_order_datetime), day) >= 14
@@ -506,7 +504,7 @@ HAVING
 
 all_control_exclusion_criteria_1 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -519,7 +517,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -532,7 +530,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -545,7 +543,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -558,7 +556,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -574,7 +572,7 @@ HAVING
 
 all_control_exclusion_criteria_2 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -587,7 +585,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -600,7 +598,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -613,7 +611,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -626,7 +624,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -642,7 +640,7 @@ HAVING
 
 all_control_exclusion_criteria_3 AS (
 SELECT person_id, {code_set_group} AS code_set FROM
-(SELECT co.person_id
+(SELECT co.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.condition_occurrence co, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -655,7 +653,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT co.condition_concept_id) >= 1
 UNION DISTINCT
-SELECT de.person_id
+SELECT de.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.drug_exposure de, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -668,7 +666,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT de.drug_concept_id) >= 1
 UNION DISTINCT
-SELECT m.person_id
+SELECT m.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.measurement m, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -681,7 +679,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT m.measurement_concept_id) >= 1
 UNION DISTINCT
-SELECT o.person_id
+SELECT o.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.observation o, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -694,7 +692,7 @@ GROUP BY
 HAVING 
   COUNT(DISTINCT o.observation_concept_id) >= 1
 UNION DISTINCT
-SELECT pr.person_id
+SELECT pr.person_id, cohort.standard_code_set AS code_set
 FROM 
   {database}.procedure_occurrence pr, 
   {database}.STEROIDINDUCEDOSTEONECROSIS_COHORT_VARS cohort 
@@ -718,15 +716,15 @@ SELECT * FROM
      SELECT person_id, code_set FROM all_case_inclusion_criteria_1))
        EXCEPT DISTINCT
      (SELECT person_id, code_set FROM dx_case_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM dx_case_exclusion_criteria_2
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM dx_case_exclusion_criteria_3
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM all_case_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM all_case_exclusion_criteria_2
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM all_case_exclusion_criteria_3))
    GROUP BY person_id, code_set, cohort_type)
 
@@ -737,18 +735,20 @@ SELECT * FROM
     (SELECT person_id, code_set FROM rx_control_inclusion_criteria_1)
        EXCEPT DISTINCT
      (SELECT person_id, code_set FROM rx_control_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_1
-       UINTERSECT DISTINCT
+       UINTERSECT UNION
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_2
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM dx_control_exclusion_criteria_3
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM all_control_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id, code_set FROM all_control_exclusion_criteria_2
-      INTERSECT DISTINCT
+      INTERSECT UNION
       SELECT person_id, code_set FROM all_control_exclusion_criteria_3))
+
+-- making sure no control patient is also a case
 WHERE person_id NOT IN (
     (SELECT person_id FROM rx_case_inclusion_criteria_1
       INTERSECT DISTINCT 
@@ -757,15 +757,15 @@ WHERE person_id NOT IN (
      SELECT person_id FROM all_case_inclusion_criteria_1))
        EXCEPT DISTINCT
      (SELECT person_id FROM dx_case_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id FROM dx_case_exclusion_criteria_2
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id FROM dx_case_exclusion_criteria_3
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id FROM all_case_exclusion_criteria_1
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id FROM all_case_exclusion_criteria_2
-       INTERSECT DISTINCT
+       INTERSECT UNION
       SELECT person_id FROM all_case_exclusion_criteria_3))
    GROUP BY person_id, code_set, cohort_type)
 ;
