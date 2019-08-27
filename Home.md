@@ -36,4 +36,5 @@ PheKnowVec leverages [standardized clinical terminologies](https://www.ohdsi.org
 ***
 
 #### Publications  
-- We recently presented a [talk](https://docs.google.com/presentation/d/1X-eQegrwdyAy2QP0NCp5Clh47-H0XuzHud2nsSUbXEU/edit?usp=sharing) ([abstract](https://docs.google.com/document/d/1cJfGMCvjelRLUK7ZwG0Jwf1kY0GUIkrhoVLYK7kpWKI)) at the National Library of Medicine's [Bioinformatics Training Conference](https://nlminformatics2019.iu.edu/), which will be held June 24-25, 2019 at Indiana University and the Regenstrief Institute.
+- We recently presented a [talk](https://docs.google.com/presentation/d/1X-eQegrwdyAy2QP0NCp5Clh47-H0XuzHud2nsSUbXEU/edit?usp=sharing) ([abstract](https://docs.google.com/document/d/1cJfGMCvjelRLUK7ZwG0Jwf1kY0GUIkrhoVLYK7kpWKI)) at the National Library of Medicine's [Bioinformatics Training Conference](https://nlminformatics2019.iu.edu/), which will be held June 24-25, 2019 at Indiana University and the Regenstrief Institute.  
+- A [podium abstract](https://www.overleaf.com/read/dkztgwrnjftk) was submitted to the [American Medical Informatics Joint Summits Meeting](https://www.amia.org/summit2020), which will be held March 23-26, 2020 in Houston, Texas.  
