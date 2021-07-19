@@ -1,7 +1,7 @@
 ### Documentation  
 - [eMERGE Documentation](https://phekb.org/phenotype/609)  
   - 📄 [Peanut_Allergy_algorithm_0.pdf](https://phekb.org/sites/phenotype/files/Peanut_Allergy_algorithm_0.pdf) _(Downloaded: 03/21/19)_
-- [Code Set](https://docs.google.com/spreadsheets/d/1ufcJQc5D6Gs9i9kuPbavRUYxM2h0hDT1aW0RxHkNLNc/edit#gid=1069535750)
+- [Code Set](https://github.com/callahantiff/PheKnowVec/blob/master/output/PheKnowVec_CP_Definitions.xlsx)
 - [GitHub Issue #16](https://github.com/callahantiff/PheKnowVec/issues/16)
 ______
 
